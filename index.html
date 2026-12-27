@@ -655,12 +655,17 @@ input[type="range"]::-moz-range-thumb{
 .ar-exit-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;justify-content:center;}
 .ar-step-counter{font-family:var(--font-display);font-weight:700;font-size:12.5px;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);padding:7px 14px;border-radius:var(--r-full);}
 .ar-center-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:1;}
-.ar-arrow-wrap{width:280px;height:340px;display:flex;align-items:center;justify-content:center;transition:transform .35s ease-out;}
-.ar-path-svg{filter:drop-shadow(0 4px 14px rgba(0,0,0,.4));}
-.ar-path-ribbon{fill:rgba(104,156,108,.38);stroke:rgba(255,255,255,.5);stroke-width:1.5;}
+.ar-arrow-wrap{width:280px;height:340px;display:flex;align-items:center;justify-content:center;}
+.ar-floor{transform-origin:50% 62%;transition:transform .25s ease-out;}
+.ar-floor svg{overflow:visible;transition:transform .12s linear;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));}
+.ar-floor-body{fill:rgba(82,130,88,.78);stroke:#fff;stroke-width:5;stroke-linejoin:round;transition:fill .25s;}
+.ahead .ar-floor-body{fill:rgba(56,142,70,.92);}
+.ar-path-chevron{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;}
+#here-sheet-overlay{z-index:95;}
+.ar-orientation-hint:empty{display:none;}
+.ar-realign{font-size:12.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:9px 15px;border-radius:var(--r-full);text-decoration:underline;text-underline-offset:3px;}
 .ar-path-chevron{animation:arChevronPulse 1.8s ease-in-out infinite;}
 @keyframes arChevronPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
-.ar-arrow-svg{filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));transition:transform .35s ease-out;}
 .ar-arrived-badge{width:100px;height:100px;border-radius:50%;background:linear-gradient(155deg,var(--sage-400),var(--sage-600));display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px -10px rgba(0,0,0,.5);}
 .ar-orientation-hint{font-size:12.5px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:7px 14px;border-radius:var(--r-full);}
 .ar-bottom-bar{position:absolute;bottom:0;left:0;right:0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));z-index:2;}
@@ -786,6 +791,36 @@ body:not(.real-facility) .real-only{display:none !important;}
 .import-box .btn-row{margin-top:12px;}
 .item-title,.item-meta,.loc-row-name,.step-text,.body-text,.happening-title,.happening-desc,.protocol-body-inner,.ar-instruction-text,.ar-precision-note,#detail-name{unicode-bidi:plaintext;}
 .sheet{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;}
+.no-map .map-off{display:none;}
+.map-box{position:relative;border-radius:22px;overflow:hidden;background:var(--cream-bg-2);height:46vh;min-height:280px;box-shadow:var(--shadow-soft);}
+#nav-map{height:300px;min-height:0;margin-top:16px;}
+#level-map{height:320px;min-height:0;margin-top:14px;}
+.map-svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
+.map-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;}
+.map-zoom button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(43,41,37,.16);font-size:19px;color:var(--ink-900);line-height:1;}
+.m-line,.m-way,.m-hall{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;}
+.m-line{stroke:#53815A;stroke-width:4px;opacity:.75;}
+.m-hall{stroke:#EFE6D6;vector-effect:none;}
+.m-way{stroke:#9EC79C;stroke-width:6px;}
+.m-way.on{stroke:#2F6B3A;stroke-width:8px;}
+.m-dot circle{fill:#fff;stroke:#53815A;stroke-width:2.5px;}
+.m-dot.on circle{fill:#53815A;}
+.m-pin circle{fill:#726B5E;stroke:#fff;stroke-width:2px;}
+.m-pin.quiet{opacity:.45;}
+.m-pin.on circle,.m-pin.dest circle{fill:#B8453F !important;}
+.m-pin.here circle{fill:#2F6FB0 !important;}
+.m-pin.dest circle,.m-pin.here circle{r:9px;}
+.m-name{font:600 11.5px var(--font-body);text-anchor:middle;fill:#2B2925;stroke:#fff;stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round;}
+.m-glyph{font:700 11px var(--font-body);text-anchor:middle;fill:#fff;}
+#map-panel{padding:14px 16px;margin-top:12px;min-height:74px;}
+#map-tools,#map-levels{padding:0 0 2px;}
+.found-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid rgba(0,0,0,.06);}
+.found-row input{width:20px;height:20px;flex-shrink:0;accent-color:#53815A;}
+.found-name{flex:1;font-weight:500;font-size:14.5px;color:var(--ink-900);}
+.found-row .caption{text-align:right;}
+#found-list{max-height:46vh;overflow-y:auto;}
+#nav-start{width:100%;text-align:left;padding:12px 16px;align-items:center;gap:12px;margin-top:14px;}
+@media (min-width:900px){#map-box{height:58vh;}}
 .wrap-chips{flex-wrap:wrap;overflow:visible;}
 #admin-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
 #admin-tabs::-webkit-scrollbar{display:none;}
@@ -1220,6 +1255,7 @@ body:not(.real-facility) .real-only{display:none !important;}
 
       <div id="directory-map-view" style="margin-top:4px;display:none;">
         <div class="chip-row hide-scrollbar" id="floor-chips" style="padding-top:14px;"></div>
+        <div class="map-box" id="level-map" style="display:none;"></div>
         <div class="floor-map glass" id="floor-map-panel"></div>
       </div>
     </div>
@@ -1298,6 +1334,8 @@ body:not(.real-facility) .real-only{display:none !important;}
         <div class="nav-eta-row">
           <div class="eta-chip glass demo-only"><div class="caption">Distance</div><div class="h3" id="nav-distance">120 m</div></div>
           <div class="eta-chip glass demo-only"><div class="caption">Time</div><div class="h3" id="nav-time">2 min</div></div>
+          <div class="eta-chip glass real-only"><div class="caption">Distance</div><div class="h3" id="nav-real-dist"></div></div>
+          <div class="eta-chip glass real-only"><div class="caption">Walk</div><div class="h3" id="nav-real-time"></div></div>
           <div class="eta-chip glass"><div class="caption" id="nav-floor-label">Floor</div><div class="h3" id="nav-floor">G</div></div>
         </div>
       </div>
@@ -1307,6 +1345,12 @@ body:not(.real-facility) .real-only{display:none !important;}
         <div style="flex:1;"><div class="label-strong">View in AR</div><div class="caption" style="margin-top:2px;">See directions overlaid on your camera</div></div>
         <span class="item-chevron"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span>
       </button>
+
+      <button class="glass" id="nav-start" data-action="open-here" style="display:none;">
+        <div style="flex:1;"><div class="caption">Starting from</div><div class="label-strong" id="nav-start-name" style="margin-top:2px;"></div></div>
+        <span class="caption" style="color:var(--sage-700);font-weight:700;">Change</span>
+      </button>
+      <div class="map-box" id="nav-map" style="display:none;"></div>
 
       <div class="route-panel glass demo-only">
         <svg class="route-svg" id="route-svg" viewBox="0 0 300 110" fill="none"></svg>
@@ -1343,7 +1387,8 @@ body:not(.real-facility) .real-only{display:none !important;}
       <div class="ar-arrived-badge" id="ar-arrived-badge" style="display:none;">
         <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
       </div>
-      <span class="ar-orientation-hint" id="ar-orientation-hint">Turn your phone to follow the path</span>
+      <span class="ar-orientation-hint" id="ar-orientation-hint"></span>
+      <button class="ar-realign" id="ar-realign" data-action="ar-realign" style="display:none;">Arrow looks wrong?</button>
     </div>
 
     <div class="ar-precision-wrap" id="ar-precision-wrap">
@@ -1361,7 +1406,7 @@ body:not(.real-facility) .real-only{display:none !important;}
       <div class="ar-instruction-card">
         <div class="ar-instruction-text" id="ar-instruction-text">Head inside.</div>
         <div class="ar-next-row">
-          <button class="btn ar-btn-light" data-action="close-ar-view" style="width:auto;padding:13px 18px;">Exit AR</button>
+          <button class="btn ar-btn-light" id="ar-back-btn" data-action="ar-back" style="width:auto;padding:13px 18px;">Exit AR</button>
           <button class="btn btn-primary" id="ar-next-btn" data-action="ar-next-step">Next Step</button>
         </div>
       </div>
@@ -1438,7 +1483,7 @@ body:not(.real-facility) .real-only{display:none !important;}
     </header>
 
     <div class="page-scroll">
-      <div class="section demo-only" style="margin-top:6px;">
+      <div class="section map-off" style="margin-top:6px;">
         <div class="section-title">Accessibility</div>
         <div class="glass" style="padding:4px 16px;">
           <div class="switch-row">
@@ -1722,6 +1767,26 @@ body:not(.real-facility) .real-only{display:none !important;}
         <button class="chip" data-action="set-menu-dietary-filter" data-value="gluten-free">Gluten-Free</button>
       </div>
       <div id="menu-course-list" style="margin-top:6px;"></div>
+    </div>
+  </section>
+
+  <!-- ============== MAP EDITOR ============== -->
+  <section id="screen-admin-map" class="screen">
+    <header class="top-bar"><div class="top-bar-left"><button class="icon-btn" data-action="go-back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button><div class="top-bar-info"><div class="top-bar-name">Map</div><div class="top-bar-sub" id="map-status">Changes save by themselves</div></div></div>
+      <button class="btn btn-glass btn-sm" data-action="map-undo" style="width:auto;padding:9px 15px;">Undo</button></header>
+    <div class="page-scroll" style="padding-top:12px;">
+      <div class="chip-row hide-scrollbar" id="map-levels"></div>
+      <div id="map-empty" class="glass" style="padding:22px 20px;margin-top:14px;">
+        <div class="h3">Start with a floor plan</div>
+        <p class="body-text" style="margin-top:8px;">Add the plan, tap where things are, and trace the corridors. find-me then works out the way from any spot to any other, on every level.</p>
+        <button class="btn btn-primary" data-action="map-add-level" style="margin-top:16px;">Add a floor plan</button>
+      </div>
+      <div id="map-work">
+        <div class="map-box" id="map-box" style="margin-top:12px;"></div>
+        <div class="chip-row hide-scrollbar" id="map-tools" style="margin-top:12px;"></div>
+        <div class="glass" id="map-panel"></div>
+        <button class="btn btn-primary" data-action="map-check" style="margin-top:14px;">Check the map</button>
+      </div>
     </div>
   </section>
 
@@ -2147,6 +2212,12 @@ body:not(.real-facility) .real-only{display:none !important;}
         <span class="item-chevron"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span>
       </button>
 
+      <div class="real-only"><button class="glass" data-action="open-map" style="width:100%;text-align:left;padding:16px 18px;display:flex;align-items:center;gap:12px;margin-top:10px;">
+        <div class="item-icon" id="admin-map-icon"></div>
+        <div style="flex:1;"><div class="label-strong">Map &amp; Directions</div><div class="caption" style="margin-top:2px;" id="admin-map-sub"></div></div>
+        <span class="item-chevron" id="admin-map-chevron"></span>
+      </button></div>
+
       <div class="admin-stat-row" id="admin-stat-row"></div>
 
       <div class="tabs" id="admin-tabs" style="margin-top:22px;" role="tablist" aria-label="Manage">
@@ -2287,7 +2358,7 @@ body:not(.real-facility) .real-only{display:none !important;}
         <input type="tel" id="admin-item-phone" class="plain-input" placeholder="Guests tap to call">
         <span class="field-label">How to get there from the main entrance (optional)</span>
         <textarea id="admin-item-directions" class="glass-textarea" placeholder="One step per line, for example:&#10;Take the escalator to Level 2&#10;Turn left at the fountain"></textarea>
-        <p class="field-hint">Guests see exactly what you write here, and can follow it in AR. Leave it blank to show just the level and number.</p>
+        <p class="field-hint">You can skip this: once the place is on your map, find-me works out the way by itself. Anything written here is used only until then.</p>
       </div>
 
       <span class="field-label">Description</span>
@@ -2560,6 +2631,57 @@ body:not(.real-facility) .real-only{display:none !important;}
       </div>
       <input type="text" id="planner-picker-input" class="plain-input" placeholder="Search locations…" autocomplete="off">
       <div id="planner-picker-list" style="margin-top:12px;max-height:340px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div class="sheet-overlay" id="level-sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div><div class="sheet-title" id="level-title">Add level</div><div class="sheet-sub" id="level-sub">What is this level called, and what does it look like?</div></div><button class="icon-btn" data-action="close-sheet" data-id="level" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div>
+      <span class="field-label" style="margin-top:0;">Name or number</span>
+      <input type="text" id="level-name" class="plain-input" maxlength="50" placeholder="e.g. G, 1, Club Level">
+      <input type="file" id="level-file" accept=".pdf,application/pdf,image/*" style="display:none;">
+      <button class="btn btn-primary" data-action="level-plan" id="level-plan" style="margin-top:16px;">Choose a floor plan</button>
+      <p class="caption" id="level-status" style="margin-top:10px;" aria-live="polite"></p>
+      <button class="btn btn-glass" data-action="level-blank" id="level-blank" style="margin-top:12px;"></button>
+      <button class="btn btn-glass" data-action="level-delete" id="level-delete" style="margin-top:10px;color:var(--rose-700);"></button>
+    </div>
+  </div>
+
+  <div class="sheet-overlay" id="found-sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div><div class="sheet-title" id="found-title">Found names</div><div class="sheet-sub" id="found-sub">Untick anything visitors shouldn't see, such as plant rooms or staff-only areas.</div></div><button class="icon-btn" data-action="close-sheet" data-id="found" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div>
+      <div id="found-list"></div>
+      <div class="btn-row" style="margin-top:14px;"><button class="btn btn-glass" data-action="found-none">Tick or untick all</button><button class="btn btn-primary" data-action="found-add" id="found-add">Add</button></div>
+    </div>
+  </div>
+
+  <div class="sheet-overlay" id="check-sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div><div class="sheet-title" id="check-title">Check</div><div class="sheet-sub" id="check-sub"></div></div><button class="icon-btn" data-action="close-sheet" data-id="check" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div>
+      <div id="check-list"></div>
+      <button class="btn btn-primary" data-action="map-preview" style="margin-top:14px;">See it as a visitor</button>
+    </div>
+  </div>
+
+  <div class="sheet-overlay" id="pick-sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div><div class="sheet-title" id="pick-title">Choose a place</div><div class="sheet-sub" id="pick-sub">Then tap where it is.</div></div><button class="icon-btn" data-action="close-sheet" data-id="pick" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div>
+      <input type="text" id="pick-search" class="plain-input" placeholder="Name or number" autocomplete="off">
+      <div id="pick-list" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="sheet-overlay" id="here-sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div><div class="sheet-title" id="here-title">Where are you now?</div><div class="sheet-sub" id="here-sub">Pick the nearest entrance, sign or door you can see.</div></div><button class="icon-btn" data-action="close-sheet" data-id="here" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div>
+      <button class="btn btn-glass" data-action="scan-here">Scan a sign near you</button>
+      <input type="text" id="here-search" class="plain-input" placeholder="Search" autocomplete="off" style="margin-top:12px;">
+      <div id="here-list" style="margin-top:12px;"></div>
     </div>
   </div>
 
@@ -5650,6 +5772,7 @@ const state = {
   arActive:false, arOrientationBaseline:null, arCurrentBearing:0, arCameraStream:null, arOrientationSupported:false, arOrientationTimeout:null,
   shoppingList:[], shoppingTripActive:false, shoppingTripOrder:[], shoppingTripIndex:0,
   shoppingTripSteps:[], shoppingTripStepIndex:0, shoppingTripPrecision:false,
+  hereId:null, tripFrom:null, navRoute:null, tripRoute:null, resumeDest:null,
   goodsId:null, goodsEditId:null, goodsRows:null, goodsQuery:'',
   kind:'all', shareUrl:'', resetToken:null, importRows:null, adminStaffToday:'in',
   authToken:null, authOrgId:null, authOrgName:null, myFacilities:[],
@@ -5860,13 +5983,15 @@ function priceText(p){ return typeof p === 'number' ? '$'+p.toFixed(2) : (p || '
 async function loadBackendFacilityIntoBuildings(slug){
   const facility = await apiGetFacilityBySlug(slug);
   const base = '/facilities/'+facility.id;
-  const [directoryItems, staffItems, cautionItems, happenings, guides, goods] = await Promise.all([
+  const [directoryItems, staffItems, cautionItems, happenings, guides, goods, map] = await Promise.all([
     apiGetDirectory(facility.id), apiGetStaff(facility.id), apiGetCautions(facility.id),
     apiRequest(base+'/happenings'), apiRequest(base+'/guides'),
-    apiRequest(base+'/products')
+    apiRequest(base+'/products'), apiRequest(base+'/map')
   ]);
   BUILDINGS[facility.slug] = transformBackendFacility(facility, directoryItems, staffItems, cautionItems, happenings, guides);
   setGoods(BUILDINGS[facility.slug], goods);
+  BUILDINGS[facility.slug].map = map.data;
+  BUILDINGS[facility.slug].mapVersion = map.version;
   if (!state.favoritesByBuilding[facility.slug]) state.favoritesByBuilding[facility.slug] = new Set();
   return facility.slug;
 }
@@ -5951,6 +6076,7 @@ function syncFacilityMode(screen){
   const b = /^admin/.test(screen) ? BUILDINGS[state.adminBuildingId] : currentBuilding();
   document.body.classList.toggle('real-facility', isReal(b));
   document.body.classList.toggle('owner', !!state.authToken);
+  document.body.classList.toggle('no-map', isReal(b) && !hasRoutes(b));
 }
 function emptyStateHTML(title, sub){
   return '<div class="empty-state"><div class="empty-icon">'+icon('pin')+'</div>'
@@ -6020,6 +6146,7 @@ function buildingDeepLink(buildingId, extra){
   let url = APP_URL_BASE + '/?facility=' + encodeURIComponent(buildingId);
   if (extra && extra.staffId) url += '&staff=' + encodeURIComponent(extra.staffId);
   if (extra && extra.dept) url += '&dept=' + encodeURIComponent(extra.dept);
+  if (extra && extra.at) url += '&at=' + encodeURIComponent(extra.at);
   if (extra && extra.itemId) url += '&item=' + encodeURIComponent(extra.itemId);
   return url;
 }
@@ -6045,6 +6172,7 @@ function switchScreen(name, opts){
   if (!opts.isBack && state.screen && state.screen !== name){
     state.screenHistory.push(state.screen);
   }
+  if (state.screen === 'admin-map' && name !== 'admin-map' && ed && ed.dirty) saveMap();
   state.screen = name;
   document.querySelectorAll('.screen').forEach(function(el){ el.classList.remove('active'); });
   const target = document.getElementById('screen-'+name);
@@ -6073,6 +6201,7 @@ function switchScreen(name, opts){
   if (name === 'getme-menu') renderMenuScreen();
   if (name === 'getme-shoplist') renderShoplistScreen();
   if (name === 'goods') renderGoodsScreen();
+  if (name === 'admin-map') renderMapScreen();
   if (name === 'getme-happening') renderGetMeHappening();
   if (name === 'getme-caution') renderGetMeCaution();
   if (name === 'getme-help') renderGetMeHelp();
@@ -6217,6 +6346,7 @@ function selectBuilding(id, opts){
     state.staffMode = false;
     state.screenHistory = [];
     state.shoppingList = [];
+    state.hereId = opts.at || null;
     state.kind = 'all';
     state.recentlyVisited = [id].concat(state.recentlyVisited.filter(function(x){ return x !== id; })).slice(0,5);
     switchScreen('home');
@@ -6251,7 +6381,7 @@ function renderHome(){
   if (hasGoods(b)){
     document.getElementById('home-goods-icon').innerHTML = icon('bag');
     document.getElementById('home-goods-chevron').innerHTML = icon('chevron');
-    document.getElementById('home-goods-sub').textContent = 'Search '+b.goods.length.toLocaleString()+' item'+(b.goods.length===1?'':'s')+(b.directory.some(function(d){ return d.products.length && d.directions; }) ? ' and follow the arrows to it' : ' and see where it is');
+    document.getElementById('home-goods-sub').textContent = 'Search '+b.goods.length.toLocaleString()+' item'+(b.goods.length===1?'':'s')+(b.directory.some(function(d){ return d.products.length && canGuide(b, d); }) ? ' and follow the arrows to it' : ' and see where it is');
   }
   if (isReal(b)) renderRealHome(b);
 
@@ -6390,6 +6520,7 @@ function setDirTab(val){
   document.getElementById('directory-list-view').style.display = val === 'list' ? '' : 'none';
   document.getElementById('directory-map-view').style.display = val === 'map' ? '' : 'none';
   renderKindChips(currentBuilding());
+  if (val === 'map') drawLevelMap();
 }
 function renderFloorChips(){
   const b = currentBuilding();
@@ -6411,6 +6542,7 @@ function setFloor(val){
 function renderFloorMap(){
   const b = currentBuilding();
   if (!b) return;
+  if (state.dirTab === 'map') drawLevelMap();
   const panel = document.getElementById('floor-map-panel');
   const items = b.directory.filter(function(d){ return d.floor === state.selectedFloor; });
   if (items.length === 0){
@@ -6693,7 +6825,9 @@ function startNavigation(){
   const b = currentBuilding();
   const d = b.directory.find(function(x){ return x.id === state.selectedDestId; });
   if (!d) return;
-  state.navSteps = buildDirections(b, d);
+  state.navRoute = routeFor(b, d);
+  if (isReal(b) && !state.navRoute && state.settings.accessible && planRoute(b, d, currentStart(b), false)) showToast('No step-free route is marked here. Please ask a member of staff.');
+  state.navSteps = state.navRoute ? state.navRoute.steps : buildDirections(b, d);
   state.navStepIndex = 0;
 
   const baseDist = 40 + (hashStr(d.id+'|dist') % 220);
@@ -6703,16 +6837,17 @@ function startNavigation(){
   state.navTotalTime = baseTime;
 
   document.getElementById('nav-dest-name').textContent = d.name;
-  document.getElementById('nav-dest-from').textContent = 'from the '+b.name+' entrance';
+  document.getElementById('nav-dest-from').textContent = state.navRoute ? placeLabel(b, d) : 'from the '+b.name+' entrance';
   document.getElementById('nav-floor-label').textContent = locPrefix(b);
   document.getElementById('nav-floor').textContent = d.floor || '–';
   document.getElementById('nav-next-btn').textContent = state.navSteps.length > 1 ? 'Next Step' : "I've Arrived";
   // AR follows written turns; with none written there is nothing to point at.
-  document.getElementById('open-ar-btn').style.display = (isReal(b) && !d.directions) ? 'none' : 'flex';
+  document.getElementById('open-ar-btn').style.display = (isReal(b) && !state.navRoute && !d.directions) ? 'none' : 'flex';
   updateNavProgress();
   renderRouteSVG();
   renderStepList();
-  switchScreen('navigating');
+  if (state.screen !== 'navigating') switchScreen('navigating');
+  if (isReal(b)){ renderNavStart(b, d); drawNavMap(false); }
   speakStep(0);
 }
 function updateNavProgress(){
@@ -6757,6 +6892,7 @@ function nextStep(){
     renderStepList();
     moveRouteMarker();
     updateNavProgress();
+    if (isReal(currentBuilding())) drawNavMap(false);
     speakStep(state.navStepIndex);
     if (state.arActive) renderARStep();
     if (state.navStepIndex === state.navSteps.length - 1){
@@ -6774,7 +6910,7 @@ function cancelNavigation(){
 function speakStep(i){
   announceStep(i);
   const step = state.navSteps[i];
-  if (step) say((i === 0 && isReal(currentBuilding()) ? START_LINE+'\n' : '')+stepSpeech(step));
+  if (step) say((i === 0 && isReal(currentBuilding()) ? startLine(state.navRoute) : '')+stepSpeech(step));
 }
 /* ---- Spoken help. Off for the whole app with the Voice guidance switch. ---- */
 /* Text the facility wrote is read in its own language; the app's own words in English. */
@@ -6839,7 +6975,7 @@ function sayTripStep(){
     say(["You've reached "+item.storeName+'.', own(b, [item.productName, priceText(item.price)].filter(Boolean).join(', ')),
       item.shelf ? 'Look here:' : document.getElementById('ar-precision-note').textContent, own(b, item.shelf)].filter(Boolean).join('\n'));
   } else if (step){
-    say((state.tripArrows && !state.shoppingTripStepIndex && isReal(currentBuilding()) ? START_LINE+'\n' : '')+stepSpeech(step));
+    say((state.tripArrows && !state.shoppingTripStepIndex && (!state.shoppingTripIndex || state.tripRoute) && !(state.arMapped && state.arOrientationSupported) && isReal(currentBuilding()) ? startLine(state.tripRoute) : '')+stepSpeech(step));
   }
 }
 function announceStep(i){
@@ -6858,6 +6994,7 @@ function showArrived(){
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   const b = currentBuilding();
   const d = b.directory.find(function(x){ return x.id === state.selectedDestId; });
+  if (isReal(b) && pinOf(b, d)) state.hereId = 'p'+d.backendId; // the next route starts here
   document.getElementById('arrived-dest-text').textContent = 'This is '+d.name+(d.room ? (' — '+unitLabel(b, d.room)) : '')+'.';
 
   const note = document.getElementById('arrived-notify-note');
@@ -8191,6 +8328,7 @@ async function performAdminListDelete(type, id){
         b.directory = b.directory.filter(function(d){ return d.id !== id; });
         b.floors = floorsIn(b.directory);
         setGoods(b);
+        if (b.map){ delete b.map.pins[id.slice(1)]; b._graph = null; }
         showToast('Deleted');
       } else if (type === 'staff'){
         const p = b.getme.staff.find(function(x){ return x.id === id; });
@@ -8320,6 +8458,12 @@ function renderAdminDashboard(){
   ['directory','goods','staff','notices','updates','guides'].forEach(function(t){
     document.getElementById('admin-tab-'+t).style.display = (t === state.adminTab) ? '' : 'none';
   });
+  if (isReal(b)){
+    const pinned = b.directory.filter(function(d){ return pinOf(b, d); }).length;
+    document.getElementById('admin-map-icon').innerHTML = icon('compass');
+    document.getElementById('admin-map-chevron').innerHTML = icon('chevron');
+    document.getElementById('admin-map-sub').textContent = pinned ? pinned+' of '+b.directory.length+' places on the map' : 'Tap where things are. Directions write themselves';
+  }
   renderAdminDirectoryList();
   renderAdminStaffList();
   renderAdminNoticesList();
@@ -9076,6 +9220,202 @@ function cameraHeading(e){
   return Math.hypot(east, north) < 0.3 ? null : Math.atan2(east, north)/r;
 }
 function turnLeft180(deg){ return ((deg % 360) + 540) % 360 - 180; }
+/* ============================================================
+   AR: KNOWING WHICH WAY TO POINT
+   On a mapped facility every leg has a true direction on the plan. The
+   visitor lines up once at the start; from then on the phone's own turning is
+   compared with the plan, so the arrow is right however early or late they
+   tap Next, and all the way round a curve. Footsteps move the route along.
+   ============================================================ */
+const STRIDE = 0.7; // metres, until a leg of known length teaches us better
+function spin(deg){ return ((deg % 360)+540) % 360-180; }
+function Track(){ this.head = null; this.offset = null; this.stride = STRIDE; this.dirs = []; this.after = null; this.reset(); }
+Track.prototype = {
+  reset:function(){ this.seg = 0; this.walked = 0; this.turned = 0; this.even = 0; this.total = 0; this.warned = this.soon = this.near = false; },
+  turnedTo:function(h){ this.head = this.head === null ? h : spin(this.head+0.35*spin(h-this.head)); },
+  align:function(dir){ if (this.head === null) return false; this.offset = spin(this.head-dir); return true; },
+  leg:function(step, next){
+    this.reset(); this.dirs = step.dirs || []; this.total = step.metres || 0;
+    this.after = next && next.icon !== 'pin' && next.turn !== null && next.dirs && next.dirs.length ? next.dirs[0].dir : null; // the way after the coming corner
+  },
+  plan:function(){ return this.head === null || this.offset === null ? null : spin(this.head-this.offset); }, // facing, on the plan
+  left:function(){
+    const p = this.plan();
+    if (p === null || !this.dirs.length) return null;
+    // Round the corner already, at about the right distance: point on, not back.
+    if (this.total && this.walked > this.total*0.65 && this.walked <= this.total*1.35+6 && this.after !== null && Math.abs(spin(this.after-p)) < 32) return spin(this.after-p);
+    const now = spin(this.dirs[this.seg].dir-p), bend = this.dirs[this.seg+1];
+    // following a bend: what matters is the stretch they have just turned into
+    return bend && Math.abs(spin(bend.dir-p)) < Math.abs(now) ? spin(bend.dir-p) : now;
+  },
+  toGo:function(){ return this.total ? Math.max(0, this.total-this.walked) : null; },
+  /* Counts footsteps from the shake of walking. A lone bump isn't a step. */
+  shake:function(x, y, z, t){
+    const m = Math.hypot(x, y, z);
+    if (!isFinite(m)) return 0;
+    this.g = this.g === undefined ? m : this.g+0.03*(m-this.g);
+    this.v = (this.v || 0)+0.35*((m-this.g)-(this.v || 0));
+    if (this.v < -0.35) this.low = true;
+    if (!(this.low && this.v > 0.6) || t-(this.last || -9999) < 270) return 0;
+    this.run = t-(this.last || -9999) < 1300 ? this.run+1 : 1;
+    this.last = t; this.low = false;
+    return this.run < 3 ? 0 : this.run === 3 ? 3 : 1;
+  },
+  /*
+   * After n footsteps: 'next' to move on, 'near', 'missed', 'turned' or ''.
+   * It only moves on by itself when the plan has a scale. Without one, a turn
+   * into the wrong corridor would look just like the right one, so it asks.
+   */
+  walk:function(n, next){
+    this.walked += n*this.stride;
+    if (this.offset === null){ // never lined up: walking steadily along the leg does it
+      if (this.head === null || !this.dirs.length) return '';
+      if (this.even && Math.abs(spin(this.head-this.from)) > 15) this.even = 0;
+      if (!this.even) this.from = this.head;
+      this.even += n;
+      if (this.even >= 7){ this.align(this.dirs[0].dir); this.even = 0; }
+      return '';
+    }
+    const p = this.plan(), off = function(d){ return Math.abs(spin(d-p)); };
+    if (this.dirs.length){
+      while (this.seg < this.dirs.length-1 && off(this.dirs[this.seg+1].dir) <= off(this.dirs[this.seg].dir)) this.seg++;
+      // people look where they walk, so a small steady error is the sensor drifting
+      const e = spin(this.dirs[this.seg].dir-p);
+      if (Math.abs(e) < 25) this.offset = spin(this.offset-e*0.06*Math.min(n, 3));
+    }
+    if (!next) return '';
+    const far = this.total ? this.walked/this.total : null;
+    if (this.after !== null && this.dirs.length){
+      this.turned = off(this.after) < 32 && off(this.dirs[this.dirs.length-1].dir) > 32 ? this.turned+n : 0;
+      const past = this.total && this.walked > this.total*1.35+6; // too far on: this is some other corridor
+      if (this.turned >= 2 && far > 0.65 && !past) return 'next';
+      if (this.turned >= 3 && far === null) return 'turned';
+    } else if (far > 0.85 && !this.near){ this.near = true; return 'near'; }
+    if (far !== null && this.walked > this.total*1.35+6 && !this.warned){ this.warned = true; return 'missed'; }
+    return '';
+  },
+  /* The leg just finished was this long: how far does this person go in a step? */
+  learn:function(){ if (this.total > 15 && this.walked > this.total*0.6 && this.walked < this.total*1.6) this.stride = Math.max(0.45, Math.min(0.95, this.stride*(0.5+0.5*this.total/this.walked))); }
+};
+
+/* ---- The AR screen on a mapped route ---- */
+let track = null, wakeLock = null;
+function arRoute(){ // the route AR is showing, or null when it is following written or demo steps
+  if (state.shoppingTripActive) return state.tripRoute && !state.shoppingTripPrecision ? { route:state.tripRoute, steps:state.shoppingTripSteps, i:state.shoppingTripStepIndex } : null;
+  return state.navRoute ? { route:state.navRoute, steps:state.navSteps, i:state.navStepIndex } : null;
+}
+function pointAR(step, turn){
+  const r = arRoute();
+  state.arMapped = !!r;
+  document.getElementById('ar-back-btn').textContent = (r ? r.i : state.shoppingTripActive ? state.shoppingTripStepIndex : state.navStepIndex) > 0 ? 'Back' : 'Exit AR';
+  document.getElementById('ar-realign').style.display = 'none';
+  if (!r){ showARArrow(turn); return; }
+  if (!track) track = new Track();
+  if (track.step !== step){ track.step = step; track.leg(step, r.steps[r.i+1]); } // lining up again keeps the distance walked
+  if (step.loose && track.level !== step.level) track.offset = null; // that level's plan may be drawn another way round
+  track.level = step.level;
+  state.arTurned = false;
+  if (track.offset === null && step.dirs.length && state.arOrientationSupported !== false) startAligning(); else updateARPointer();
+}
+/* One moment of standing the right way is what makes every arrow after it right. */
+function startAligning(){
+  const r = arRoute();
+  if (!r) return;
+  const step = r.steps[r.i];
+  clearTimeout(state.arWaiting); state.arWaiting = null;
+  state.arAligning = true;
+  const text = r.i === 0 && !state.arRealign ? facingHint(currentBuilding(), r.route.from)+'. Hold your phone up in front of you, then tap Ready.'
+    : state.arRealign ? 'Hold your phone up and face the way you should walk now. Then tap Ready.'
+    : step.text+' Face that way with your phone held up, then tap Ready.';
+  document.getElementById('ar-instruction-text').textContent = text;
+  document.getElementById('ar-next-btn').textContent = 'Ready';
+  document.getElementById('ar-arrow-wrap').style.display = 'none';
+  document.getElementById('ar-arrived-badge').style.display = 'none';
+  document.getElementById('ar-realign').style.display = 'none';
+  document.getElementById('ar-orientation-hint').textContent = '';
+  say(text);
+}
+function finishAligning(){
+  if (track.head === null && state.arOrientationSupported !== false && !state.arWaiting){ // tapped before the phone's first reading
+    state.arWaiting = setTimeout(finishAligning, 900);
+    return;
+  }
+  clearTimeout(state.arWaiting); state.arWaiting = null;
+  const r = arRoute(), step = r.steps[r.i];
+  const first = r.i === 0 && !state.arRealign && step.align !== undefined;
+  if (!track.align(first ? step.align : step.dirs[track.seg].dir)) state.arOrientationSupported = false; // no sensor has spoken
+  state.arAligning = state.arRealign = false;
+  if (navigator.vibrate) navigator.vibrate(40);
+  renderARStep();
+  if (!state.shoppingTripActive) say(stepSpeech(step));
+}
+function realignAR(){
+  if (track && track.warned){ openHereSheet(); return; } // lost: say what's nearby and get a new route
+  if (track) track.offset = null; state.arRealign = true; startAligning();
+}
+function updateARPointer(){
+  const r = arRoute(), wrapEl = document.getElementById('ar-arrow-wrap'), hint = document.getElementById('ar-orientation-hint');
+  if (!r || state.arAligning) return;
+  const step = r.steps[r.i], left = track.left(), sensed = state.arOrientationSupported !== false;
+  const shown = sensed ? left : step.icon === 'pin' ? null : step.turn;
+  wrapEl.style.display = shown === null ? 'none' : '';
+  document.getElementById('ar-arrived-badge').style.display = step.icon === 'pin' && shown === null ? '' : 'none';
+  const fix = document.getElementById('ar-realign');
+  fix.style.display = sensed && step.dirs.length ? '' : 'none';
+  fix.textContent = track.warned ? 'Find me again' : 'Arrow looks wrong?';
+  if (shown !== null) drawARArrow(shown);
+  const go = track.toGo();
+  hint.textContent = !sensed ? (step.dirs.length ? "This phone can't sense turns. Follow the words below." : '')
+    : !step.dirs.length ? '' : left === null ? 'Hold your phone up and start walking'
+    : step.icon === 'pin' ? '' : track.warned ? 'You may have gone past it' : state.arTurned ? 'Taken the turn? Tap Next Step' : track.near ? 'Nearly there. '+(r.steps[r.i+1] || step).text : Math.abs(left) > 120 ? 'Turn around' : Math.abs(left) > 35 ? 'Turn '+clockWord(left)
+    : go !== null && track.last ? (go > 4 ? 'About '+roundMetres(go)+' m to go' : 'Nearly there') : 'Follow the arrow';
+}
+function handleDeviceMotion(e){
+  const a = e.accelerationIncludingGravity;
+  if (!state.arActive || !a || !track || state.arAligning) return;
+  const r = arRoute(), n = track.shake(a.x, a.y, a.z, e.timeStamp || performance.now());
+  if (!r || !n) return;
+  const next = r.steps[r.i+1], what = track.walk(n, next);
+  if (what === 'next'){
+    track.learn();
+    if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+    handleARNextStep();
+    return;
+  }
+  if (what === 'near') say('Nearly there. '+next.text, { queue:true });
+  if (what === 'turned') state.arTurned = true;
+  if (what === 'missed') say('You may have walked past the '+(next.icon === 'pin' ? 'place' : next.icon === 'elevator' ? 'lift or stairs' : 'turn')+'. Tap Find me again, and pick what you can see.');
+  const go = track.toGo();
+  if (go !== null && go < 9 && track.total > 18 && next && next.turn && !track.soon){ track.soon = true; say('Get ready to '+next.title.toLowerCase()+'.', { queue:true }); }
+  updateARPointer();
+}
+function arBack(){
+  if (state.arAligning){ state.arAligning = state.arRealign = false; }
+  if (state.shoppingTripActive){
+    if (state.shoppingTripPrecision && state.shoppingTripSteps.length){ state.shoppingTripPrecision = false; renderShoppingTripLeg(); return; }
+    if (state.shoppingTripStepIndex > 0){ state.shoppingTripStepIndex--; renderShoppingTripLeg(); return; }
+  } else if (state.navStepIndex > 0){
+    state.navStepIndex--;
+    document.getElementById('nav-next-btn').textContent = 'Next Step';
+    renderStepList(); updateNavProgress(); moveRouteMarker();
+    if (isReal(currentBuilding())) drawNavMap(false);
+    renderARStep(); speakStep(state.navStepIndex);
+    return;
+  }
+  closeARView();
+}
+/* The phone slept or another app was open: its sense of direction starts over. */
+document.addEventListener('visibilitychange', function(){
+  if (!state.arActive) return;
+  if (document.hidden){ if (track){ track.offset = null; track.head = null; } return; }
+  keepAwake();
+  if (state.arMapped && arRoute() && state.arOrientationSupported){ state.arRealign = true; startAligning(); }
+});
+function keepAwake(){
+  if (!navigator.wakeLock) return;
+  navigator.wakeLock.request('screen').then(function(l){ if (state.arActive) wakeLock = l; else l.release(); }).catch(function(){});
+}
+
 /* bearing null = nothing to point at */
 function showARArrow(bearing){
   const wrapEl = document.getElementById('ar-arrow-wrap');
@@ -9089,50 +9429,31 @@ function showARArrow(bearing){
 }
 /* left = how far there still is to turn, clockwise */
 function drawARArrow(left){
-  const variant = left < -30 ? 'left' : left > 30 ? 'right' : 'straight';
   const wrapEl = document.getElementById('ar-arrow-wrap');
-  if (variant !== state.arVariant){
-    wrapEl.innerHTML = pathRibbonSVG(variant);
-    if (state.arVariant && variant === 'straight'){
-      if (navigator.vibrate) navigator.vibrate(40);
-      if (!state.arSaidStraight){ state.arSaidStraight = true; say('Good. Straight ahead.', { queue:true }); }
-    }
-    state.arVariant = variant;
+  if (!wrapEl.firstChild) wrapEl.innerHTML = floorArrowHTML();
+  if (Math.abs(left) > 35) state.arVariant = 'off';
+  else if (Math.abs(left) <= 15 && state.arVariant === 'off'){
+    state.arVariant = 'ahead';
+    if (navigator.vibrate) navigator.vibrate(40);
+    if (!state.arSaidStraight){ state.arSaidStraight = true; say('Good. Straight ahead.', { queue:true }); }
   }
-  wrapEl.style.transform = variant === 'straight' ? 'rotate('+Math.round(left)+'deg)' : '';
+  state.arAngle = state.arAngle === undefined ? left : state.arAngle+turnLeft180(left-state.arAngle); // the short way round
+  wrapEl.dataset.left = Math.round(left);
+  wrapEl.classList.toggle('ahead', Math.abs(left) <= 15);
+  wrapEl.querySelector('.ar-floor').style.transform = 'perspective(620px) rotateX('+Math.round(state.arTilt || 58)+'deg)';
+  wrapEl.querySelector('svg').style.transform = 'rotate('+state.arAngle.toFixed(1)+'deg)';
 }
-const AR_RIBBON_GEOMETRY = {
-  straight: {
-    fill: 'M130,500 C140,380 175,240 190,135 L210,135 C225,240 260,380 270,500 Z',
-    centerline: [[200,460],[200,395],[200,330],[200,265],[200,200],[200,145]]
-  },
-  left: {
-    fill: 'M130,500 C110,380 70,260 55,135 L100,135 C130,260 210,380 270,500 Z',
-    centerline: [[195,460],[165,395],[135,330],[108,265],[88,200],[78,145]]
-  },
-  right: {
-    fill: 'M270,500 C290,380 330,260 345,135 L300,135 C270,260 190,380 130,500 Z',
-    centerline: [[205,460],[235,395],[265,330],[292,265],[312,200],[322,145]]
-  }
-};
-function pathRibbonSVG(variant){
-  const geo = AR_RIBBON_GEOMETRY[variant] || AR_RIBBON_GEOMETRY.straight;
-  const chevrons = geo.centerline.map(function(pt, i){
-    const scale = 1 - i * 0.11;
-    const delay = (i * 0.18).toFixed(2);
-    return '<polyline class="ar-path-chevron" points="-9,7 0,-8 9,7" stroke="#ffffff" stroke-width="4" fill="none" '
-      + 'stroke-linecap="round" stroke-linejoin="round" '
-      + 'transform="translate('+pt[0]+','+pt[1]+') scale('+scale.toFixed(2)+')" '
-      + 'style="animation-delay:'+delay+'s;"></polyline>';
-  }).join('');
-  return '<svg class="ar-path-svg" width="280" height="340" viewBox="0 0 400 520">'
-    + '<path class="ar-path-ribbon" d="'+geo.fill+'"></path>'
-    + chevrons
-    + '</svg>';
+/* An arrow lying on the floor in front of the visitor. */
+function floorArrowHTML(){
+  return '<div class="ar-floor"><svg viewBox="0 0 300 300" width="300" height="300"><path class="ar-floor-body" d="M150 8 L240 118 L188 118 L188 286 L112 286 L112 118 L60 118 Z"></path>'
+    + [238, 190, 142].map(function(y, i){ return '<polyline class="ar-path-chevron" points="126,'+(y+14)+' 150,'+(y-10)+' 174,'+(y+14)+'" style="animation-delay:'+(i*0.2)+'s"></polyline>'; }).join('')+'</svg></div>';
 }
 function openARView(){
   state.arActive = true;
-  state.arOrientationSupported = null; // not known yet
+  if (!track || track.head === null) state.arOrientationSupported = null; // not known yet
+  state.arAligning = state.arRealign = false;
+  state.arAngle = undefined;
+  keepAwake();
   document.getElementById('ar-overlay').classList.add('show');
   renderARStep();
   startARCamera();
@@ -9141,7 +9462,8 @@ function openARView(){
   state.arOrientationTimeout = setTimeout(function(){
     if (state.arActive && state.arOrientationSupported === null){
       state.arOrientationSupported = false;
-      updateAROrientationHint();
+      if (state.arAligning){ state.arAligning = state.arRealign = false; renderARStep(); } // nothing to line up with: show the turn itself
+      else updateAROrientationHint();
     }
   }, 1800);
 }
@@ -9156,8 +9478,14 @@ function closeARView(){
   document.getElementById('ar-overlay').classList.remove('show');
   stopARCamera();
   window.removeEventListener('deviceorientation', handleDeviceOrientation);
+  window.removeEventListener('devicemotion', handleDeviceMotion);
+  if (track){ track.offset = null; track.head = null; }
+  clearTimeout(state.arWaiting); state.arWaiting = null;
+  state.arAligning = state.arRealign = state.arMapped = false;
+  if (wakeLock){ wakeLock.release().catch(function(){}); wakeLock = null; }
 }
 function startARCamera(){
+  if (state.arCameraStream) return; // still running from the last item
   const video = document.getElementById('ar-camera-feed');
   const fallback = document.getElementById('ar-gradient-fallback');
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
@@ -9187,6 +9515,10 @@ function stopARCamera(){
   video.srcObject = null;
 }
 function requestOrientationPermission(){
+  const motion = function(){ window.addEventListener('devicemotion', handleDeviceMotion); };
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'){
+    DeviceMotionEvent.requestPermission().then(function(r){ if (r === 'granted') motion(); }).catch(function(){});
+  } else motion();
   if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
     DeviceOrientationEvent.requestPermission().then(function(response){
       if (response === 'granted'){
@@ -9207,17 +9539,30 @@ function requestOrientationPermission(){
   }
 }
 function updateAROrientationHint(){
+  if (state.arMapped){ updateARPointer(); return; }
   const trip = state.shoppingTripActive;
-  const first = trip ? !state.shoppingTripIndex && !state.shoppingTripStepIndex : !state.navStepIndex;
+  const first = trip ? (!state.shoppingTripIndex || state.tripRoute) && !state.shoppingTripStepIndex : !state.navStepIndex;
   document.getElementById('ar-orientation-hint').textContent = state.arTarget === null || state.shoppingTripPrecision && trip ? ''
-    : isReal(currentBuilding()) && first ? 'Start at the main entrance, facing in'
+    : isReal(currentBuilding()) && first ? facingHint(currentBuilding(), ((trip ? state.tripRoute : state.navRoute) || {}).from)
     : state.arOrientationSupported === false ? 'This phone can\'t sense turns. Follow the words below.'
     : 'Hold your phone up and turn until the arrow is straight';
 }
 function handleDeviceOrientation(event){
-  if (!state.arActive || state.arTarget === null || event.alpha === null || event.alpha === undefined || isNaN(event.alpha)) return;
+  if (!state.arActive || event.alpha === null || event.alpha === undefined || isNaN(event.alpha)) return;
+  // the flatter the phone, the flatter the arrow
+  if (typeof event.beta === 'number') state.arTilt = Math.max(38, Math.min(66, Math.abs(event.beta)-18));
   const heading = cameraHeading(event);
   if (heading === null) return;
+  if (state.arMapped){
+    const late = state.arOrientationSupported === false;
+    state.arOrientationSupported = true;
+    track.turnedTo(heading);
+    if (state.arWaiting) finishAligning();
+    else if (late && track.offset === null && !state.arAligning && arRoute() && track.dirs.length) startAligning();
+    else updateARPointer();
+    return;
+  }
+  if (state.arTarget === null) return;
   if (state.arOrientationBaseline === null){
     state.arOrientationBaseline = heading;
     if (!state.arOrientationSupported){ state.arOrientationSupported = true; updateAROrientationHint(); }
@@ -9235,11 +9580,12 @@ function renderARStep(){
   document.getElementById('ar-instruction-text').textContent = step.text;
   document.getElementById('ar-step-counter').textContent = 'Step '+(state.navStepIndex+1)+' of '+state.navSteps.length;
   document.getElementById('ar-next-btn').textContent = (state.navStepIndex === state.navSteps.length-1) ? "I've Arrived" : 'Next Step';
-  const bearing = bearingForIcon(step.icon);
-  document.getElementById('ar-arrived-badge').style.display = bearing === null ? '' : 'none';
-  showARArrow(bearing);
+  const bearing = stepTurn(step);
+  document.getElementById('ar-arrived-badge').style.display = step.icon === 'pin' ? '' : 'none';
+  pointAR(step, bearing);
 }
 function handleARNextStep(){
+  if (state.arAligning){ finishAligning(); return; }
   if (state.shoppingTripActive){
     if (state.shoppingTripPrecision) confirmShoppingItemGot();
     else advanceShoppingTripStep();
@@ -9247,6 +9593,1111 @@ function handleARNextStep(){
   }
   nextStep();
 }
+
+const APP_BUILD = '1.3.1';
+/* ============================================================
+   MAP: ROUTES
+   The owner marks walkways, entrances, lifts and where things are. From
+   that, every route is worked out here: nobody writes directions.
+   b.map = { levels, points, links, pins }, as stored on the server.
+   Pins are keyed by the entry's server id.
+   ============================================================ */
+const WALK_UNITS = 100; // a level with no scale is treated as this many metres wide, only to compare routes
+const VERTICAL = ['lift', 'stairs', 'escalator'];
+
+function pinOf(b, d){ return b.map && b.map.pins[d.backendId]; }
+function levelById(map, id){ return map.levels.find(function(l){ return l.id === id; }); }
+function hasRoutes(b){ return !!(b && b.map && b.map.links.length && Object.keys(b.map.pins).length); }
+
+function projectOn(p, a, b){
+  const dx = b.x-a.x, dy = b.y-a.y, len2 = dx*dx+dy*dy;
+  const t = len2 ? Math.max(0, Math.min(1, ((p.x-a.x)*dx+(p.y-a.y)*dy)/len2)) : 0;
+  const x = a.x+t*dx, y = a.y+t*dy;
+  return { t:t, x:x, y:y, dist:Math.hypot(p.x-x, p.y-y) };
+}
+function crossing(a, b, c, d){ // where two walkways cross, as a position along each
+  const r = {x:b.x-a.x, y:b.y-a.y}, s = {x:d.x-c.x, y:d.y-c.y}, den = r.x*s.y-r.y*s.x;
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((c.x-a.x)*s.y-(c.y-a.y)*s.x)/den, u = ((c.x-a.x)*r.y-(c.y-a.y)*r.x)/den;
+  return (t < -1e-6 || t > 1+1e-6 || u < -1e-6 || u > 1+1e-6) ? null : { t:t, u:u };
+}
+
+/* Every walkway, joined up, with each place and lift attached to the nearest one. */
+function buildGraph(map){
+  const nodes = {}, adj = {};
+  const add = function(id, n){ nodes[id] = n; adj[id] = []; return id; };
+  const join = function(a, b, cost, via){ adj[a].push({ to:b, cost:cost, via:via }); adj[b].push({ to:a, cost:cost, via:via }); };
+  const unit = {}, segs = {}, linked = {};
+  map.levels.forEach(function(l){ unit[l.id] = l.metres || WALK_UNITS/l.w; segs[l.id] = []; });
+  map.points.forEach(function(p){ add(p.id, p); });
+  map.links.forEach(function(k){
+    const a = nodes[k[0]], b = nodes[k[1]];
+    if (!a || !b || a.l !== b.l) return;
+    linked[k[0]] = linked[k[1]] = 1;
+    segs[a.l].push({ a:a, b:b, ids:k, cuts:[{t:0, id:k[0]}, {t:1, id:k[1]}] });
+  });
+  let made = 0;
+  map.levels.forEach(function(l){
+    const list = segs[l.id], near = l.w*0.004;
+    // walkways that cross, or that stop on another one, are joined
+    for (let i=0;i<list.length;i++) for (let j=i+1;j<list.length;j++){
+      const p = list[i], q = list[j];
+      if (p.ids.indexOf(q.ids[0]) !== -1 || p.ids.indexOf(q.ids[1]) !== -1) continue;
+      if (Math.max(p.a.x,p.b.x)+near < Math.min(q.a.x,q.b.x) || Math.max(q.a.x,q.b.x)+near < Math.min(p.a.x,p.b.x)
+        || Math.max(p.a.y,p.b.y)+near < Math.min(q.a.y,q.b.y) || Math.max(q.a.y,q.b.y)+near < Math.min(p.a.y,p.b.y)) continue;
+      const c = crossing(p.a, p.b, q.a, q.b);
+      if (c){
+        const id = add('x'+(made++), { l:l.id, x:p.a.x+c.t*(p.b.x-p.a.x), y:p.a.y+c.t*(p.b.y-p.a.y) });
+        p.cuts.push({ t:c.t, id:id }); q.cuts.push({ t:c.u, id:id });
+        continue;
+      }
+      [[p,q],[q,p]].forEach(function(o){ [[o[0].a,o[0].ids[0]],[o[0].b,o[0].ids[1]]].forEach(function(end){
+        const on = projectOn(end[0], o[1].a, o[1].b);
+        if (on.dist <= near) o[1].cuts.push({ t:on.t, id:end[1] });
+      }); });
+    }
+    const attach = function(id, p){
+      let best = null;
+      list.forEach(function(s){ const on = projectOn(p, s.a, s.b); if (!best || on.dist < best.on.dist) best = { s:s, on:on }; });
+      if (!best) return;
+      const at = add('x'+(made++), { l:l.id, x:best.on.x, y:best.on.y, joins:id });
+      best.s.cuts.push({ t:best.on.t, id:at });
+      join(id, at, best.on.dist*unit[l.id]);
+      nodes[id].gap = best.on.dist/l.w;
+    };
+    map.points.forEach(function(p){ if (p.l === l.id && p.kind !== 'walk' && !linked[p.id]) attach(p.id, p); });
+    Object.keys(map.pins).forEach(function(k){
+      const p = map.pins[k];
+      if (p.l === l.id) attach(add('p'+k, { l:p.l, x:p.x, y:p.y, pin:k }), p);
+    });
+    list.forEach(function(s){
+      const len = Math.hypot(s.b.x-s.a.x, s.b.y-s.a.y)*unit[l.id];
+      s.cuts.sort(function(a, b){ return a.t-b.t; });
+      for (let i=1;i<s.cuts.length;i++) if (s.cuts[i].id !== s.cuts[i-1].id) join(s.cuts[i-1].id, s.cuts[i].id, Math.max(0, s.cuts[i].t-s.cuts[i-1].t)*len);
+    });
+  });
+  // the same lift or stairs, marked under the same name on several levels
+  const order = {}; map.levels.forEach(function(l, i){ order[l.id] = i; });
+  const shafts = {};
+  map.points.forEach(function(p){ if (VERTICAL.indexOf(p.kind) !== -1 && p.name) (shafts[p.kind+'|'+p.name.trim().toLowerCase()] = shafts[p.kind+'|'+p.name.trim().toLowerCase()] || []).push(p); });
+  Object.keys(shafts).forEach(function(k){
+    const s = shafts[k];
+    for (let i=0;i<s.length;i++) for (let j=i+1;j<s.length;j++) if (s[i].l !== s[j].l){
+      const floors = Math.abs(order[s[i].l]-order[s[j].l]);
+      join(s[i].id, s[j].id, s[i].kind === 'lift' ? 25+4*floors : 18*floors, { kind:s[i].kind, name:s[i].name });
+    }
+  });
+  return { nodes:nodes, adj:adj };
+}
+function graphOf(b){ return b._graph || (b._graph = buildGraph(b.map)); }
+
+function shortestPath(g, from, to, stepFree){
+  if (!g.nodes[from] || !g.nodes[to]) return null;
+  const dist = {}, prev = {}, done = {}, heap = [[0, from]];
+  dist[from] = 0;
+  const push = function(e){ let i = heap.push(e)-1; while (i){ const p = (i-1)>>1; if (heap[p][0] <= heap[i][0]) break; const t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } };
+  const pop = function(){
+    const top = heap[0], last = heap.pop();
+    if (heap.length){ heap[0] = last; let i = 0; for (;;){ let m = i; const l = 2*i+1, r = l+1; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; const t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; } }
+    return top;
+  };
+  while (heap.length){
+    const u = pop()[1];
+    if (done[u]) continue;
+    done[u] = 1;
+    if (u === to) break;
+    g.adj[u].forEach(function(e){
+      if (stepFree && e.via && e.via.kind !== 'lift') return;
+      const d = dist[u]+e.cost;
+      if (dist[e.to] === undefined || d < dist[e.to]){ dist[e.to] = d; prev[e.to] = { id:u, via:e.via }; push([d, e.to]); }
+    });
+  }
+  if (dist[to] === undefined) return null;
+  const path = [{ id:to, via:null }];
+  for (let at = to; at !== from;){ const p = prev[at]; path[0].via = p.via || null; path.unshift({ id:p.id, via:null }); at = p.id; }
+  path.cost = dist[to];
+  return path; // path[i].via = how you got from i-1 to i, when that was a lift or stairs
+}
+
+/* ---- From a line on a plan to something a person can follow ---- */
+function angleAt(a, b, c){ // clockwise turn at b, in degrees (y points down)
+  const d = (Math.atan2(c.y-b.y, c.x-b.x)-Math.atan2(b.y-a.y, b.x-a.x))*180/Math.PI;
+  return ((d%360)+540)%360-180;
+}
+function simplify(pts, eps){
+  if (pts.length < 3) return pts;
+  let far = 0, at = 0;
+  for (let i=1;i<pts.length-1;i++){ const d = projectOn(pts[i], pts[0], pts[pts.length-1]).dist; if (d > far){ far = d; at = i; } }
+  return far <= eps ? [pts[0], pts[pts.length-1]] : simplify(pts.slice(0, at+1), eps).slice(0, -1).concat(simplify(pts.slice(at), eps));
+}
+function bearingTo(a, b){ return Math.atan2(b.x-a.x, a.y-b.y)*180/Math.PI; } // clockwise from the top of the plan
+/* The true direction of each stretch of a line, for the AR arrow. */
+function lineDirs(pts, w){
+  const out = []; let a = pts[0];
+  for (let i=1;i<pts.length;i++) if (Math.hypot(pts[i].x-a.x, pts[i].y-a.y) > w*0.004){ out.push({ dir:bearingTo(a, pts[i]) }); a = pts[i]; }
+  return out;
+}
+function lengthOf(pts){ let n = 0; for (let i=1;i<pts.length;i++) n += Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y); return n; }
+function roundMetres(m){ return m < 12 ? Math.max(1, Math.round(m)) : Math.round(m/5)*5; }
+function clockWord(angle){ return angle < 0 ? 'left' : 'right'; }
+
+/* Cuts one level's line at real corners. A gentle bend, like a stadium concourse, isn't a turn. */
+function cutLegs(pts, w){
+  const legs = [], corners = [];
+  for (let i=1;i<pts.length-1;i++){
+    const a = angleAt(pts[i-1], pts[i], pts[i+1]), last = corners[corners.length-1];
+    // a corner drawn as two or three short bends is one corner
+    const gap = last ? lengthOf(pts.slice(last.end, i+1)) : 0;
+    if (last && last.angle*a > 0 && (gap < w*0.04 || (gap < w*0.1 && Math.abs(last.angle) >= 30 && Math.abs(a) >= 30 && Math.abs(last.angle+a) <= 110))){ last.angle += a; last.end = i; }
+    else corners.push({ start:i, end:i, angle:a });
+  }
+  let from = 0, turn = null, skip = 0;
+  corners.filter(function(c){ return Math.abs(c.angle) >= 50; }).forEach(function(c){
+    legs.push({ turn:turn, pts:pts.slice(from, c.start+1), skip:skip });
+    turn = c.angle; from = c.start; skip = c.end-c.start; // a corner cut in two still has its short side
+  });
+  legs.push({ turn:turn, pts:pts.slice(from), skip:skip });
+  legs.forEach(function(leg){ leg.bend = 0; for (let i=1+leg.skip;i<leg.pts.length-1;i++) leg.bend += angleAt(leg.pts[i-1], leg.pts[i], leg.pts[i+1]); });
+  return legs;
+}
+function landmarkNear(b, at, levelId, skip, w){
+  let best = null;
+  b.directory.forEach(function(d){
+    const p = pinOf(b, d);
+    if (!p || p.l !== levelId || skip.indexOf(d.id) !== -1) return;
+    const dist = Math.hypot(p.x-at.x, p.y-at.y);
+    if (dist < w*0.06 && (!best || dist < best.dist)) best = { d:d, dist:dist };
+  });
+  return best ? best.d.name : '';
+}
+function turnTitle(angle){ return Math.abs(angle) > 150 ? 'Turn around' : 'Turn '+clockWord(angle); }
+function turnIcon(angle){ return angle < 0 ? 'turnleft' : 'turnright'; }
+
+/* Where a visitor can say they are: an entrance, a lift, or any place on the map. */
+function startNodeName(b, id){
+  if (!id) return '';
+  const p = b.map.points.find(function(x){ return x.id === id; });
+  if (p) return p.name || 'the entrance';
+  const d = b.directory.find(function(x){ return 'p'+x.backendId === id; });
+  return d ? d.name : '';
+}
+function defaultStart(b){ return (entrancesOf(b)[0] || {}).id || null; }
+function entrancesOf(b){ // the main one first
+  const main = function(p){ return /main/i.test(p.name) ? 0 : 1; };
+  return b.map ? b.map.points.filter(function(p){ return p.kind === 'entrance'; }).sort(function(x, y){ return main(x)-main(y) || byName(x, y); }) : [];
+}
+/*
+ * from: a start node id. Returns null when there is no way there, otherwise
+ * { from, steps, metres, minutes }. Each step has the line it covers, so the
+ * map can show it, and "turn": degrees for the AR arrow, or null when the map
+ * can't know which way the person faces (just out of a lift).
+ */
+function planRoute(b, d, from, stepFree){
+  if (!hasRoutes(b) || !pinOf(b, d) || !from) return null;
+  const g = graphOf(b), to = 'p'+d.backendId;
+  if (from === to || !g.nodes[from]) return null;
+  const path = shortestPath(g, from, to, stepFree);
+  if (!path) return null;
+  const start = g.nodes[from], fromPin = !!start.pin, skip = [d.id].concat(fromPin ? ['d'+start.pin] : []);
+  const steps = [], runs = [[]];
+  path.forEach(function(p){
+    if (p.via) runs.push(Object.assign([], { via:p.via }));
+    runs[runs.length-1].push(g.nodes[p.id]);
+  });
+  // two levels in one lift ride read as one
+  for (let i=runs.length-2;i>0;i--) if (runs[i].length === 1 && runs[i+1].via && runs[i].via && runs[i+1].via.name === runs[i].via.name) runs.splice(i, 1);
+  let metres = 0, scaled = true;
+  runs.forEach(function(run, r){
+    const level = levelById(b.map, run[0].l), w = level.w, last = r === runs.length-1;
+    if (run.via) steps.push({ title:'Go to '+floorLabel(b, level.name).replace(/^Ground /, 'the ground '), text:'Take '+run.via.name+' to '+floorLabel(b, level.name).replace(/^Ground /, 'the ground ')+'.', icon:'elevator', turn:null, dirs:[], level:level.id, pts:[run[0]] });
+    if (level.metres) metres += lengthOf(run)*level.metres; else if (lengthOf(run) > 0) scaled = false;
+    const far = function(units){ return level.metres && units*level.metres >= 8 ? ' for about '+roundMetres(units*level.metres)+' m' : ''; };
+    // The last hop, from the walkway to the door, only decides "on your left".
+    let line = run.slice(), side = null, door = null;
+    if (last && line.length > 1){
+      const hop = lengthOf(line.slice(-2));
+      if (hop < w*0.07){
+        door = line.pop();
+        if (line.length > 1 && hop > w*0.002){
+          let k = line.length-2; while (k > 0 && lengthOf(line.slice(k)) < w*0.004) k--;
+          side = angleAt(line[k], line[line.length-1], door);
+        }
+      }
+    }
+    line = simplify(line.filter(function(p, i){ return !i || Math.hypot(p.x-line[i-1].x, p.y-line[i-1].y) > w*0.0005; }), w*0.005);
+    const legs = line.length > 1 ? cutLegs(line, w) : [];
+    legs.forEach(function(leg, i){
+      const len = lengthOf(leg.pts), corner = leg.pts[0];
+      const bend = Math.abs(leg.bend) > 60 ? ', following the walkway round to the '+clockWord(leg.bend) : Math.abs(leg.bend) > 25 ? ', bearing '+clockWord(leg.bend) : '';
+      if (!i){
+        if (run.via){
+          const ahead = landmarkNear(b, leg.pts[leg.pts.length-1], level.id, skip, w);
+          steps.push({ title:'Continue', text:(ahead ? 'Head towards '+ahead+far(len)+bend : 'Follow the walkway'+(Math.abs(leg.bend) > 60 ? ' round to the '+clockWord(leg.bend) : '')+far(len))+'.', icon:'straight', turn:null, dirs:lineDirs(leg.pts, w), metres:len*(level.metres || 0), level:level.id, pts:leg.pts });
+          return;
+        }
+        // Out of a shop door and straight into a turn is one instruction.
+        if (fromPin && len < w*0.07 && legs[1]){ legs[1].outOf = leg.pts; return; }
+        steps.push({ title:'Go straight', text:(fromPin ? 'With '+startNodeName(b, from)+' behind you, walk straight ahead' : 'Walk straight ahead')+far(len)+bend+'.', icon:'straight', turn:0, dirs:lineDirs(leg.pts, w), metres:len*(level.metres || 0), level:level.id, pts:leg.pts });
+        return;
+      }
+      const mark = leg.outOf ? '' : landmarkNear(b, corner, level.id, skip, w), t = turnTitle(leg.turn);
+      steps.push({ title:t, text:(leg.outOf ? 'With '+startNodeName(b, from)+' behind you, '+t.charAt(0).toLowerCase()+t.slice(1) : t+(mark ? ' at '+mark : ''))
+        +(len > w*0.02 ? ', then go straight'+far(len)+bend : '')+'.', icon:turnIcon(leg.turn), turn:Math.round(leg.turn), dirs:lineDirs(leg.pts, w), metres:len*(level.metres || 0), level:level.id, pts:(leg.outOf || []).concat(leg.pts) });
+    });
+    if (last){
+      const where = side === null || Math.abs(side) < 30 || Math.abs(side) > 150 ? 'is right in front of you' : 'is on your '+clockWord(side);
+      const end = line[line.length-1];
+      steps.push({ title:'Arrive', text:dotJoin([unitLabel(b, d.room), d.name]).replace(' · ', ', ')+' '+where+'.', icon:'pin', turn:null, dirs:door ? lineDirs([end, door], w) : [], level:level.id, pts:door ? [end, door] : [end] });
+    }
+  });
+  // The way to face when lining up, and levels whose plan may be turned another way
+  const one = levelById(b.map, start.l), begin = runs[0].find(function(p){ return Math.hypot(p.x-start.x, p.y-start.y) > one.w*0.002; });
+  if (begin && steps[0].dirs.length) steps[0].align = bearingTo(start, begin);
+  steps.forEach(function(s){ const l = levelById(b.map, s.level); s.loose = Math.abs(l.w/l.h-one.w/one.h) > 0.02; });
+  return { from:from, steps:steps, metres:scaled ? metres : 0, minutes:scaled ? Math.max(1, Math.round(metres/70)) : 0, to:to };
+}
+/* Things a visitor couldn't be guided to, so the owner can fix them before opening. */
+function checkMap(b){
+  const out = { missing:[], cut:[], far:[], lonely:[], noStairFree:[], gates:0 };
+  const g = graphOf(b);
+  out.gates = b.map.points.filter(function(p){ return p.kind === 'entrance'; }).length;
+  const reach = function(stepFree){
+    const seen = {}, todo = entrancesOf(b).map(function(p){ return p.id; });
+    while (todo.length){ const u = todo.pop(); if (seen[u]) continue; seen[u] = 1; g.adj[u].forEach(function(e){ if (!(stepFree && e.via && e.via.kind !== 'lift')) todo.push(e.to); }); }
+    return seen;
+  };
+  const any = reach(false), free = reach(true);
+  // an entrance on its own island of corridors: visitors coming in there get stuck
+  const gates = entrancesOf(b), main = {}, todo = gates.length ? [gates[0].id] : [];
+  while (todo.length){ const u = todo.pop(); if (main[u]) continue; main[u] = 1; g.adj[u].forEach(function(e){ todo.push(e.to); }); }
+  out.apart = gates.filter(function(p){ return !main[p.id]; });
+  b.directory.forEach(function(d){
+    if (!pinOf(b, d)){ out.missing.push(d); return; }
+    const id = 'p'+d.backendId;
+    if (!any[id]) out.cut.push(d);
+    else if (!free[id]) out.noStairFree.push(d);
+    if (g.nodes[id].gap > 0.12) out.far.push(d);
+  });
+  const count = {};
+  b.map.points.forEach(function(p){ if (VERTICAL.indexOf(p.kind) !== -1) (count[p.kind+'|'+p.name.trim().toLowerCase()] = count[p.kind+'|'+p.name.trim().toLowerCase()] || []).push(p); });
+  Object.keys(count).forEach(function(k){ if (new Set(count[k].map(function(p){ return p.l; })).size < 2) out.lonely.push(count[k][0]); });
+  return out;
+}
+
+/* ============================================================
+   MAP: DRAWING IT, with drag, pinch and zoom. Used by the owner's editor
+   and by the visitor's route and level views.
+   ============================================================ */
+const MAP_COLOURS = { entrance:'#43684A', lift:'#7C4B4F', stairs:'#7C4B4F', escalator:'#7C4B4F' };
+const MAP_GLYPHS = { entrance:'\u2192', lift:'\u21C5', stairs:'\u2261', escalator:'\u2197' };
+function planURL(b, imageId){ return API_BASE_URL+'/facilities/'+b._backendFacilityId+'/map/images/'+imageId; }
+
+function MapView(box, opts){
+  this.box = box; this.opts = opts || {}; this.level = null; this.vb = null; this.route = null;
+  box.innerHTML = '<svg class="map-svg" xmlns="http://www.w3.org/2000/svg"><g class="m-plan"></g><g class="m-walk"></g><g class="m-route"></g><g class="m-pins"></g></svg>'
+    + '<div class="map-zoom"><button type="button" data-z="0.6" aria-label="Zoom in">+</button><button type="button" data-z="1.67" aria-label="Zoom out">\u2212</button><button type="button" data-z="0" aria-label="Show the whole level">\u2922</button></div>';
+  this.svg = box.querySelector('svg');
+  const self = this;
+  box.querySelector('.map-zoom').addEventListener('click', function(e){
+    const z = e.target.dataset.z;
+    if (z === undefined) return;
+    if (z === '0') self.fit(); else self.zoom(+z, self.vb.x+self.vb.w/2, self.vb.y+self.vb.h/2);
+  });
+  this.listen();
+}
+MapView.prototype = {
+  show:function(b, levelId, keepView){
+    const changed = this.level !== levelId || this.b !== b;
+    this.b = b; this.level = levelId;
+    this.draw();
+    if (changed || !this.vb || !keepView) this.fit(); else this.place();
+  },
+  size:function(){ return { w:this.box.clientWidth || 340, h:this.box.clientHeight || 300 }; },
+  setBox:function(x, y, w){ const s = this.size(); this.vb = { x:x, y:y, w:w, h:w*s.h/s.w }; this.place(); },
+  fit:function(){
+    const l = levelById(this.b.map, this.level), s = this.size();
+    if (!l) return;
+    const pts = this.route ? [].concat.apply([], this.route.steps.filter(function(x){ return x.level === l.id; }).map(function(x){ return x.pts; })) : [];
+    let x0 = 0, y0 = 0, x1 = l.w, y1 = l.h;
+    if (pts.length > 1){ // a visitor cares about their route, with some room round it
+      const pad = l.w*0.09;
+      x0 = Math.min.apply(null, pts.map(function(p){ return p.x; }))-pad; x1 = Math.max.apply(null, pts.map(function(p){ return p.x; }))+pad;
+      y0 = Math.min.apply(null, pts.map(function(p){ return p.y; }))-pad; y1 = Math.max.apply(null, pts.map(function(p){ return p.y; }))+pad;
+    }
+    const w = Math.max(x1-x0, (y1-y0)*s.w/s.h, l.w*0.12)*1.04;
+    this.setBox((x0+x1-w)/2, (y0+y1-w*s.h/s.w)/2, w);
+  },
+  zoom:function(f, cx, cy){
+    const l = levelById(this.b.map, this.level), w = Math.max(l.w*0.02, Math.min(l.w*4, this.vb.w*f)), k = w/this.vb.w;
+    this.setBox(cx-(cx-this.vb.x)*k, cy-(cy-this.vb.y)*k, w);
+  },
+  k:function(){ return this.vb.w/this.size().w; }, // map units in one screen pixel
+  place:function(){
+    this.svg.setAttribute('viewBox', [this.vb.x, this.vb.y, this.vb.w, this.vb.h].join(' '));
+    this.svg.style.setProperty('--k', this.k());
+    clearTimeout(this.tidy);
+    const self = this;
+    this.tidy = setTimeout(function(){ self.labels(); }, 90);
+  },
+  at:function(e){ const r = this.svg.getBoundingClientRect(); return { x:this.vb.x+(e.clientX-r.left)*this.k(), y:this.vb.y+(e.clientY-r.top)*this.k() }; },
+  /* The nearest thing to a tap: a place, or a point on a walkway. */
+  hit:function(p, px, kinds){
+    const max = (px||22)*this.k(), lvl = this.level; let best = null;
+    const test = function(kind, id, q){ const d = Math.hypot(q.x-p.x, q.y-p.y); if (d <= max && (!best || d < best.d)) best = { kind:kind, id:id, d:d }; };
+    if (!kinds || kinds.indexOf('pin') !== -1) Object.keys(this.b.map.pins).forEach(function(id){ const q = this.b.map.pins[id]; if (q.l === lvl) test('pin', id, q); }, this);
+    if (!kinds || kinds.indexOf('point') !== -1) this.b.map.points.forEach(function(q){ if (q.l === lvl) test('point', q.id, q); });
+    return best;
+  },
+  listen:function(){
+    const self = this, fingers = {}; let start = null, held = null, moved = false;
+    const list = function(){ return Object.keys(fingers).map(function(k){ return fingers[k]; }); };
+    this.svg.addEventListener('pointerdown', function(e){
+      if (!self.vb) return;
+      try{ self.svg.setPointerCapture(e.pointerId); }catch(x){}
+      fingers[e.pointerId] = e;
+      const f = list();
+      if (f.length === 1){ moved = false; start = { e:e, vb:Object.assign({}, self.vb) }; held = self.opts.grab ? self.opts.grab(self.at(e)) : null; }
+      else { moved = true; held = null; start = { gap:Math.hypot(f[0].clientX-f[1].clientX, f[0].clientY-f[1].clientY) }; }
+    });
+    this.svg.addEventListener('pointermove', function(e){
+      if (!fingers[e.pointerId] || !start) return;
+      fingers[e.pointerId] = e;
+      const f = list();
+      if (f.length === 2){
+        const gap = Math.hypot(f[0].clientX-f[1].clientX, f[0].clientY-f[1].clientY);
+        if (start.gap && gap){ const m = self.at({ clientX:(f[0].clientX+f[1].clientX)/2, clientY:(f[0].clientY+f[1].clientY)/2 }); self.zoom(start.gap/gap, m.x, m.y); start.gap = gap; }
+        return;
+      }
+      if (f.length !== 1 || !start.e) return;
+      const dx = e.clientX-start.e.clientX, dy = e.clientY-start.e.clientY;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true;
+      if (held) self.opts.drag(held, self.at(e), false);
+      else self.setBox(start.vb.x-dx*self.k(), start.vb.y-dy*self.k(), self.vb.w);
+    });
+    const up = function(e){
+      if (!fingers[e.pointerId]) return;
+      delete fingers[e.pointerId];
+      if (list().length){ start = null; return; }
+      if (e.type === 'pointerup'){
+        if (held && moved) self.opts.drag(held, self.at(e), true);
+        else if (!moved && self.opts.tap) self.opts.tap(self.at(e));
+      }
+      start = held = null;
+    };
+    this.svg.addEventListener('pointerup', up);
+    this.svg.addEventListener('pointercancel', up);
+    this.svg.addEventListener('wheel', function(e){ e.preventDefault(); const p = self.at(e); self.zoom(e.deltaY > 0 ? 1.18 : 0.85, p.x, p.y); }, { passive:false });
+  },
+  draw:function(){
+    const b = this.b, map = b.map, l = levelById(map, this.level), o = this.opts, part = function(c){ return this.svg.querySelector('.'+c); }.bind(this);
+    if (!l) return;
+    const plan = l.image ? planURL(b, l.image) : '';
+    if (part('m-plan').dataset.now !== l.id+plan+l.w){ // don't reload the picture on every tap
+      part('m-plan').dataset.now = l.id+plan+l.w;
+      part('m-plan').innerHTML = '<rect width="'+l.w+'" height="'+l.h+'" fill="#fff" rx="'+l.w*0.01+'"></rect>'+(plan ? '<image href="'+plan+'" width="'+l.w+'" height="'+l.h+'"></image>' : '');
+    }
+    const by = {}; map.points.forEach(function(p){ by[p.id] = p; });
+    const lines = map.links.filter(function(k){ return by[k[0]] && by[k[0]].l === l.id && by[k[1]]; })
+      .map(function(k){ return 'M'+by[k[0]].x+' '+by[k[0]].y+'L'+by[k[1]].x+' '+by[k[1]].y; }).join('');
+    const mine = map.points.filter(function(p){ return p.l === l.id; });
+    part('m-walk').innerHTML = o.edit
+      ? '<path class="m-line" d="'+lines+'"></path>'+mine.filter(function(p){ return p.kind === 'walk'; }).map(function(p){ return '<g class="m-dot'+(o.last && o.last() === p.id ? ' on' : '')+'" style="transform:translate('+p.x+'px,'+p.y+'px) scale(var(--k))"><circle r="4.5"></circle></g>'; }).join('')
+      : (l.image ? '' : '<path class="m-hall" d="'+lines+'" stroke-width="'+l.w*0.035+'"></path>');
+    const r = this.route, step = r && r.steps[r.now];
+    part('m-route').innerHTML = r ? r.steps.map(function(s){
+      return s.level === l.id && s.pts.length > 1 ? '<polyline class="m-way'+(s === step ? ' on' : '')+'" points="'+s.pts.map(function(p){ return p.x+','+p.y; }).join(' ')+'"></polyline>' : '';
+    }).sort(function(x){ return x.indexOf(' on"') === -1 ? -1 : 1; }).join('') : '';
+    const pin = function(cls, key, p, name, glyph, colour){
+      return '<g class="m-pin '+cls+'" data-key="'+key+'" style="transform:translate('+p.x+'px,'+p.y+'px) scale(var(--k))"><circle r="'+(glyph ? 9 : 6)+'"'+(colour ? ' style="fill:'+colour+'"' : '')+'></circle>'
+        + (glyph ? '<text class="m-glyph" y="4">'+glyph+'</text>' : '')+'<text class="m-name" y="'+(glyph ? -13 : -10)+'">'+name+'</text></g>';
+    };
+    const ends = r ? [r.from, r.to] : [], picked = o.picked ? o.picked() : null;
+    part('m-pins').innerHTML = b.directory.map(function(d){
+      const p = map.pins[d.backendId], id = 'p'+d.backendId;
+      return p && p.l === l.id ? pin(id === ends[1] ? 'dest' : id === ends[0] ? 'here' : id === picked ? 'on' : r ? 'quiet' : '', id, p, d.name) : '';
+    }).join('')+mine.filter(function(p){ return p.kind !== 'walk'; }).map(function(p){
+      return pin((p.id === ends[0] ? 'here' : p.id === picked ? 'on' : '')+' big', p.id, p, p.name, MAP_GLYPHS[p.kind], MAP_COLOURS[p.kind]);
+    }).join('')+(o.extra ? o.extra() : '');
+  },
+  /* Show as many names as fit without touching. Zooming in shows more. */
+  labels:function(){
+    if (!this.vb) return;
+    const taken = [], k = this.k(), s = this.size(), vb = this.vb;
+    const rank = function(g){ const c = g.getAttribute('class'); return /dest|here|\bon\b/.test(c) ? 0 : /big/.test(c) ? 1 : 2; };
+    Array.from(this.svg.querySelectorAll('.m-pin')).map(function(g){
+      const m = /translate\(([-\d.e]+)px, ?([-\d.e]+)px\)/.exec(g.style.transform);
+      return { g:g, r:rank(g), x:(m[1]-vb.x)/k, y:(m[2]-vb.y)/k, t:g.querySelector('.m-name') };
+    }).sort(function(a, b){ return a.r-b.r; }).forEach(function(o, i, all){
+      const w = o.t.textContent.length*6.3+6, box = [o.x-w/2, o.y-24, o.x+w/2, o.y-6];
+      const seen = o.x > -20 && o.y > -10 && o.x < s.w+20 && o.y < s.h+20;
+      const covered = o.r && all.some(function(q){ return q !== o && q.x+8 > box[0] && q.x-8 < box[2] && q.y+8 > box[1] && q.y-8 < box[3]; }); // by another dot
+      const free = seen && !covered && !taken.some(function(q){ return box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]; });
+      o.t.style.display = free ? '' : 'none';
+      if (free) taken.push(box);
+    });
+  }
+};
+
+/* ============================================================
+   MAP: THE VISITOR'S SIDE
+   ============================================================ */
+function currentStart(b){
+  if (!hasRoutes(b)) return null;
+  const g = graphOf(b);
+  return state.hereId && g.nodes[state.hereId] ? state.hereId : defaultStart(b);
+}
+function routeFor(b, d, from){
+  if (!isReal(b)) return null;
+  const at = from || currentStart(b), r = planRoute(b, d, at, state.settings.accessible);
+  if (r || !at || from || at === state.hereId) return r;
+  // we only guessed the entrance: use one that leads there
+  for (const p of entrancesOf(b)){ const o = planRoute(b, d, p.id, state.settings.accessible); if (o) return o; }
+  return null;
+}
+/* AR needs turns: from the map, or written by the facility. */
+function canGuide(b, d){ return !!(d.directions || routeFor(b, d)); }
+function stepTurn(step){ return step.turn !== undefined ? step.turn : bearingForIcon(step.icon); }
+function facingHint(b, from){
+  if (!from) return 'Start at the main entrance, facing in';
+  return /^p/.test(from) && !b.map.points.some(function(p){ return p.id === from; }) ? 'Stand with '+startNodeName(b, from)+' behind you' : 'Start at '+startNodeName(b, from)+', facing in';
+}
+/* Said before the first step. From a shop door, the step itself already says it. */
+function startLine(route){ return !route ? START_LINE+'\n' : /behind you/.test(route.steps[0].text) ? '' : facingHint(currentBuilding(), route.from)+'.\n'; }
+let navMap = null, levelMap = null;
+function drawNavMap(moved){
+  const b = currentBuilding(), r = state.navRoute, box = document.getElementById('nav-map');
+  box.style.display = r ? '' : 'none';
+  if (!r) return;
+  if (!navMap) navMap = new MapView(box, {});
+  const step = r.steps[Math.min(state.navStepIndex, r.steps.length-1)];
+  navMap.route = { steps:r.steps, now:r.steps.indexOf(step), from:r.from, to:r.to };
+  navMap.show(b, step.level, moved);
+}
+function renderNavStart(b, d){
+  const can = hasRoutes(b) && !!pinOf(b, d), r = state.navRoute;
+  document.getElementById('nav-start').style.display = can ? 'flex' : 'none';
+  if (can) document.getElementById('nav-start-name').textContent = r ? startNodeName(b, r.from) : 'Tell us where you are';
+  ['nav-real-dist','nav-real-time'].forEach(function(id){ document.getElementById(id).parentNode.style.display = r && r.metres ? '' : 'none'; });
+  if (r && r.metres){
+    document.getElementById('nav-real-dist').textContent = roundMetres(r.metres)+' m';
+    document.getElementById('nav-real-time').textContent = r.minutes+' min';
+  }
+}
+function openHereSheet(){ document.getElementById('here-search').value = ''; renderHereList(); openSheet('here'); }
+function renderHereList(){
+  const b = currentBuilding(), q = fold(document.getElementById('here-search').value.trim());
+  const rows = b.map.points.filter(function(p){ return p.kind === 'entrance'; }).sort(byName).map(function(p){ return { id:p.id, name:p.name, where:floorLabel(b, levelById(b.map, p.l).name), icon:'door' }; })
+    .concat(b.directory.filter(function(d){ return pinOf(b, d) && d.id !== state.selectedDestId; }).map(function(d){ return { id:'p'+d.backendId, name:d.name, where:placeLabel(b, d), icon:d.icon }; }))
+    .filter(function(r){ return !q || fold(r.name+' '+r.where).indexOf(q) !== -1; });
+  document.getElementById('here-list').innerHTML = rows.slice(0, 40).map(function(r){
+    return '<button class="list-item glass" data-action="set-here" data-id="'+r.id+'" style="width:100%;text-align:left;"><div class="item-icon">'+icon(r.icon)+'</div><div class="item-body"><div class="item-title">'+r.name+'</div><div class="item-meta">'+r.where+'</div></div></button>';
+  }).join('') || emptyStateHTML('Nothing found', 'Look for a sign or shop near you and type its name.');
+}
+function setHere(id){
+  state.hereId = id;
+  closeSheet('here');
+  if (state.arActive && state.shoppingTripActive){ state.tripFrom = id; beginShoppingTripLeg(); return; }
+  if (state.screen === 'navigating'){ startNavigation(); if (state.arActive) renderARStep(); }
+}
+/* From the "where are you" list: scan a sign, then carry on to the same place. */
+function scanForHere(){
+  closeSheet('here');
+  closeARView();
+  state.resumeDest = { b:state.buildingId, d:state.selectedDestId };
+  state.screenHistory = [];
+  switchScreen('scan');
+  tryCamera();
+}
+function drawLevelMap(){
+  const b = currentBuilding(), box = document.getElementById('level-map');
+  const l = isReal(b) && b.map && b.map.levels.find(function(x){ return x.name === state.selectedFloor; });
+  box.style.display = l ? '' : 'none';
+  if (!l) return;
+  if (!levelMap) levelMap = new MapView(box, { tap:function(p){ const h = levelMap.hit(p, 24, ['pin']); if (h) openDetail('d'+h.id); } });
+  levelMap.show(b, l.id);
+}
+
+/* ============================================================
+   MAP: THE OWNER'S EDITOR
+   ============================================================ */
+const MAP_TOOLS = [['place','Places'],['walk','Walkways'],['entrance','Entrances'],['vertical','Lifts & stairs'],['row','Add a row'],['move','Move'],['erase','Erase'],['scale','Set scale'],['sign','Signs']];
+const MAP_KINDS = { lift:'Lift', stairs:'Stairs', escalator:'Escalator' };
+let ed = null; // the open editor: { b, level, tool, last, picked, undo, version, dirty, saving, blocked, newAt, first, target, kind, view, found }
+function mapBuilding(){ return BUILDINGS[state.adminBuildingId]; }
+function newId(prefix){
+  let id; const used = {}; ed.b.map.points.forEach(function(p){ used[p.id] = 1; }); ed.b.map.levels.forEach(function(l){ used[l.id] = 1; });
+  do { id = prefix+Math.random().toString(36).slice(2, 9); } while (used[id]);
+  return id;
+}
+function openMapEditor(){
+  const b = mapBuilding();
+  if (!b.map) b.map = { levels:[], points:[], links:[], pins:{} };
+  if (!ed || ed.b !== b){
+    ed = { b:b, level:b.map.levels[0] ? b.map.levels[0].id : null, tool:'place', undo:[], version:b.mapVersion || 0, kind:'lift', found:{} };
+  }
+  switchScreen('admin-map');
+}
+function renderMapScreen(){
+  if (!ed.view){
+    ed.view = new MapView(document.getElementById('map-box'), {
+      edit:true, tap:mapTap, last:function(){ return ed.tool === 'walk' ? ed.last : null; }, picked:function(){ return ed.picked; },
+      grab:function(p){ return ed.tool === 'move' ? ed.view.hit(p, 24) : null; },
+      drag:function(h, p, done){
+        const q = h.kind === 'pin' ? ed.b.map.pins[h.id] : ed.b.map.points.find(function(x){ return x.id === h.id; });
+        if (!h.began){ h.began = true; remember(); }
+        q.x = tidy(p.x); q.y = tidy(p.y);
+        ed.view.draw();
+        if (done) mapChanged();
+      },
+      extra:function(){ const at = ed.newAt || ed.first; return at && at.l === ed.level ? '<g class="m-pin on" data-key="new" style="transform:translate('+at.x+'px,'+at.y+'px) scale(var(--k))"><circle r="8"></circle><text class="m-name" y="-12">'+(ed.newAt ? 'New' : 'First')+'</text></g>' : ''; }
+    });
+  }
+  refreshMap();
+}
+function refreshMap(keepView){
+  const b = ed.b, has = b.map.levels.length > 0;
+  document.getElementById('map-empty').style.display = has ? 'none' : '';
+  document.getElementById('map-work').style.display = has ? '' : 'none';
+  document.getElementById('map-levels').innerHTML = b.map.levels.map(function(l){
+    return '<button class="chip'+(l.id === ed.level ? ' chip-active' : '')+'" data-action="map-level" data-id="'+l.id+'">'+floorLabel(b, l.name)+(l.id === ed.level ? ' \u270E' : '')+'</button>';
+  }).join('')+'<button class="chip" data-action="map-add-level">+ Add '+locPrefix(b).toLowerCase()+'</button>';
+  if (!has) return;
+  document.getElementById('map-tools').innerHTML = MAP_TOOLS.map(function(t){ return '<button class="chip'+(t[0] === ed.tool ? ' chip-active' : '')+'" data-action="map-tool" data-value="'+t[0]+'">'+t[1]+'</button>'; }).join('');
+  ed.view.show(b, ed.level, keepView);
+  renderMapPanel();
+}
+function tidy(n){ return Math.round(n*10)/10; }
+function remember(){ ed.undo.push(JSON.stringify([ed.b.map.points, ed.b.map.links, ed.b.map.pins, ed.last || null])); if (ed.undo.length > 60) ed.undo.shift(); }
+function undoMap(){
+  const was = ed.undo.pop();
+  if (!was){ showToast('Nothing to undo'); return; }
+  const v = JSON.parse(was);
+  ed.b.map.points = v[0]; ed.b.map.links = v[1]; ed.b.map.pins = v[2]; ed.last = v[3];
+  ed.newAt = ed.first = ed.picked = ed.target = null;
+  mapChanged();
+}
+function mapChanged(){
+  ed.b._graph = null;
+  ed.dirty = true;
+  refreshMap(true);
+  saveMapSoon(700);
+}
+function mapStatus(text){ document.getElementById('map-status').textContent = text; }
+function saveMapSoon(ms){ mapStatus('Saving…'); clearTimeout(ed.timer); ed.timer = setTimeout(saveMap, ms); }
+async function saveMap(){
+  const e = ed;
+  clearTimeout(e.timer);
+  if (e.blocked || !e.dirty) return;
+  if (e.saving) return; // the save under way picks up the rest when it ends
+  e.saving = true; e.dirty = false;
+  try{
+    const r = await apiRequest('/facilities/'+e.b._backendFacilityId+'/map', { method:'PUT', body: JSON.stringify({ version:e.version, data:e.b.map }) });
+    e.version = e.b.mapVersion = r.version;
+    if (!e.dirty) mapStatus('All changes saved');
+  }catch(err){
+    e.dirty = true;
+    if (/changed somewhere else/.test(err.message)){ e.blocked = true; mapStatus('Not saved'); showToast('This map was changed in another window. Go back and open the facility again.'); }
+    else { mapStatus('Not saved yet. Trying again…'); e.saving = false; clearTimeout(e.timer); e.timer = setTimeout(saveMap, 5000); return; }
+  }
+  e.saving = false;
+  if (e.dirty && !e.blocked) saveMap();
+}
+function setPin(d, at){ // placing something also says which level it is on
+  ed.b.map.pins[d.backendId] = { l:at.l, x:tidy(at.x), y:tidy(at.y) };
+  d.floor = levelById(ed.b.map, at.l).name;
+  ed.b.floors = floorsIn(ed.b.directory);
+}
+function unplaced(){ return ed.b.directory.filter(function(d){ return !pinOf(ed.b, d); }); }
+function nextTarget(){
+  const left = unplaced();
+  if (ed.target && left.some(function(d){ return d.id === ed.target; })) return left.find(function(d){ return d.id === ed.target; });
+  // things listed on this level first
+  const name = levelById(ed.b.map, ed.level).name, next = left.find(function(d){ return d.floor === name; }) || left[0];
+  ed.target = next ? next.id : null;
+  return next;
+}
+function setMapTool(t){ ed.tool = t; ed.last = ed.picked = ed.newAt = ed.first = ed.second = null; ed.ring = false; refreshMap(true); }
+
+function renderMapPanel(){
+  const b = ed.b, t = ed.tool, el = document.getElementById('map-panel');
+  const btn = function(action, text, main, value){ return '<button class="btn btn-sm '+(main ? 'btn-primary' : 'btn-glass')+'" data-action="'+action+'"'+(value ? ' data-value="'+value+'"' : '')+'>'+text+'</button>'; };
+  const say_ = function(x){ return '<p class="body-text">'+x+'</p>'; };
+  const row = function(){ return '<div class="btn-row" style="margin-top:10px;">'+Array.from(arguments).join('')+'</div>'; };
+  const picked = ed.picked && b.map.points.find(function(p){ return p.id === ed.picked; });
+  const nameBox = function(){ return picked ? '<span class="field-label">Name</span><input type="text" id="map-name" class="plain-input" maxlength="80" value="'+picked.name+'">' : ''; };
+  let h = '';
+  if (t === 'place'){
+    const left = unplaced(), next = ed.adding ? null : nextTarget();
+    if (next && !ed.newAt) h = say_('Tap the door of <b>'+next.name+'</b>'+(next.room ? ' ('+unitLabel(b, next.room)+')' : '')+'. <span class="caption">'+left.length+' left to place</span>') + row(btn('map-pick', 'Choose another'), btn('map-skip', 'Skip'), btn('map-new', 'Add new'));
+    else h = say_(ed.newAt ? 'What is here?' : 'Tap a door on the map to add a new place there.')
+      + (ed.newAt ? '<input type="text" id="map-new-name" class="plain-input" maxlength="200" placeholder="Name, e.g. Media Lounge" style="margin-top:8px;"><div class="segmented glass" style="margin-top:10px;">'
+        + Object.keys(catLabels(b)).map(function(c, i){ return '<button data-action="map-new-cat" data-value="'+c+'" class="'+((ed.cat || Object.keys(catLabels(b))[0]) === c ? 'active' : '')+'">'+catLabels(b)[c]+'</button>'; }).join('')+'</div>'+row(btn('map-new-cancel', 'Cancel'), btn('map-new-save', 'Add', true)) : '')
+      + (!ed.newAt && left.length ? row(btn('map-list', 'Place from my list ('+left.length+')')) : '');
+  } else if (t === 'walk'){
+    h = say_(ed.ring ? 'Tap two opposite corners of the ring, as if drawing a box round it.' : ed.last ? 'Keep tapping along the corridor. Tap an existing line to join it.' : 'Tap along the middle of each corridor. Every tap joins to the one before.')
+      + row(ed.last ? btn('map-line-end', 'Finish this corridor', true) : '', !ed.last ? btn('map-ring', ed.ring ? 'Cancel ring' : 'Draw a ring') : '');
+  } else if (t === 'entrance') h = say_(picked ? 'Entrance added. Tap to add another.' : 'Tap each entrance or gate.')+nameBox();
+  else if (t === 'vertical') h = '<div class="segmented glass">'+Object.keys(MAP_KINDS).map(function(k){ return '<button data-action="map-kind" data-value="'+k+'" class="'+(ed.kind === k ? 'active' : '')+'">'+MAP_KINDS[k]+'</button>'; }).join('')+'</div>'
+    + '<div style="margin-top:10px;">'+say_('Tap it on every '+locPrefix(b).toLowerCase()+' it stops at. The same name joins them.')+'</div>'+nameBox();
+  else if (t === 'row') h = say_(ed.first ? 'Now tap the last one. They will be spaced evenly, following the corridor.' : 'For boxes, blocks or numbered rooms. Fill this in, then tap the first one.')
+    + '<div style="display:flex;gap:8px;margin-top:8px;"><input type="text" id="map-row-name" class="plain-input" maxlength="60" placeholder="Name, e.g. Box" style="flex:2;" value="'+(ed.rowName || '')+'"><input type="number" id="map-row-from" class="plain-input" aria-label="First number" style="flex:1;padding-left:12px;padding-right:6px;" value="'+(ed.rowFrom || 1)+'"><input type="number" id="map-row-to" class="plain-input" aria-label="Last number" style="flex:1;padding-left:12px;padding-right:6px;" value="'+(ed.rowTo || 10)+'"></div>';
+  else if (t === 'move') h = say_((ed.fromPlan ? 'Names from the plan start in the middle of each room. ' : '')+'Drag a place onto its door, so visitors are sent to the right side. Drag the empty space to move the map.');
+  else if (t === 'erase') h = say_('Tap a place, corridor point or lift to take it off the map. Places stay in your directory.');
+  else if (t === 'scale'){
+    const l = levelById(b.map, ed.level);
+    h = say_(ed.first && ed.second ? 'How far apart are those two spots?' : ed.first ? 'Now tap the other end.' : 'Tap two spots you know the distance between, such as both ends of a corridor. Visitors then see metres and minutes.'+(l.metres ? ' <b>Already set.</b>' : ''))
+      + (ed.second ? '<input type="number" id="map-metres" class="plain-input" min="1" placeholder="Metres" style="margin-top:8px;">'+row(btn('map-scale-save', 'Save', true)) : '');
+  } else if (t === 'sign') h = say_('Tap an entrance or place to print a "You are here" sign for it. Visitors who scan it get directions from that exact spot.');
+  el.innerHTML = h;
+}
+/* A point on the walkway network here: an existing one, one put into a line, or new. */
+function walkPointAt(p){
+  const map = ed.b.map, h = ed.view.hit(p, 16, ['point']);
+  if (h) return h.id;
+  const by = {}; map.points.forEach(function(x){ by[x.id] = x; });
+  let best = null;
+  map.links.forEach(function(k, i){ if (by[k[0]].l === ed.level){ const on = projectOn(p, by[k[0]], by[k[1]]); if (on.dist < 12*ed.view.k() && (!best || on.dist < best.on.dist)) best = { i:i, on:on, k:k }; } });
+  const id = newId('n');
+  if (best){
+    map.points.push({ id:id, l:ed.level, x:tidy(best.on.x), y:tidy(best.on.y), kind:'walk', name:'' });
+    map.links.splice(best.i, 1, [best.k[0], id], [id, best.k[1]]);
+    return id;
+  }
+  const from = ed.last && by[ed.last], q = { x:p.x, y:p.y };
+  if (from && from.l === ed.level){ // nearly straight becomes straight
+    const dx = Math.abs(q.x-from.x), dy = Math.abs(q.y-from.y);
+    if (dy < dx*0.12) q.y = from.y; else if (dx < dy*0.12) q.x = from.x;
+  }
+  map.points.push({ id:id, l:ed.level, x:tidy(q.x), y:tidy(q.y), kind:'walk', name:'' });
+  return id;
+}
+function letterName(kind){ // Lift A, Lift B…
+  const used = {}; ed.b.map.points.forEach(function(p){ if (p.kind === kind) used[p.name.toLowerCase()] = 1; });
+  for (let i=0;i<500;i++){ const n = MAP_KINDS[kind]+' '+(i < 26 ? String.fromCharCode(65+i) : i+1); if (!used[n.toLowerCase()]) return n; }
+}
+function mapTap(p){
+  const map = ed.b.map, w = levelById(map, ed.level).w, at = { l:ed.level, x:p.x, y:p.y };
+  if (ed.tool === 'place'){
+    const d = ed.adding ? null : nextTarget();
+    if (d && !ed.newAt){ remember(); setPin(d, at); ed.target = null; mapChanged(); if (!unplaced().length) showToast('Everything on your list is placed'); return; }
+    ed.newAt = at; refreshMap(true);
+    const box = document.getElementById('map-new-name'); if (box) box.focus();
+  } else if (ed.tool === 'walk'){
+    if (ed.ring){
+      if (!ed.first){ ed.first = at; refreshMap(true); return; }
+      remember(); addRing(ed.first, at); ed.first = null; ed.ring = false; mapChanged(); return;
+    }
+    remember();
+    const id = walkPointAt(p), from = ed.last;
+    if (from && from !== id && !map.links.some(function(k){ return (k[0] === from && k[1] === id) || (k[1] === from && k[0] === id); })) map.links.push([from, id]);
+    ed.last = from === id ? null : id;
+    mapChanged();
+  } else if (ed.tool === 'entrance' || ed.tool === 'vertical'){
+    const h = ed.view.hit(p, 20, ['point']), old = h && map.points.find(function(x){ return x.id === h.id && x.kind !== 'walk'; });
+    if (old){ ed.picked = old.id; refreshMap(true); return; }
+    remember();
+    const kind = ed.tool === 'entrance' ? 'entrance' : ed.kind;
+    let name;
+    if (kind === 'entrance'){ const n = map.points.filter(function(x){ return x.kind === 'entrance'; }).length; name = n ? 'Entrance '+(n+1) : 'Main entrance'; }
+    else { // in the same spot on another level: it's the same lift
+      const twin = map.points.filter(function(x){ return x.kind === kind && x.l !== ed.level && Math.hypot(x.x/levelById(map, x.l).w-p.x/w, x.y/levelById(map, x.l).w-p.y/w) < 0.06
+        && !map.points.some(function(y){ return y.kind === kind && y.l === ed.level && y.name.toLowerCase() === x.name.toLowerCase(); }); })[0];
+      name = twin ? twin.name : letterName(kind);
+    }
+    ed.picked = newId('n');
+    map.points.push({ id:ed.picked, l:ed.level, x:tidy(p.x), y:tidy(p.y), kind:kind, name:name });
+    mapChanged();
+  } else if (ed.tool === 'row'){
+    if (!readRow()) return;
+    if (!ed.first){ ed.first = at; refreshMap(true); return; }
+    const a = ed.first; ed.first = null; addRow(a, at);
+  } else if (ed.tool === 'erase'){
+    const h = ed.view.hit(p, 22);
+    if (!h){ showToast('Tap closer to what you want to remove'); return; }
+    remember();
+    if (h.kind === 'pin') delete map.pins[h.id];
+    else { map.points = map.points.filter(function(x){ return x.id !== h.id; }); map.links = map.links.filter(function(k){ return k[0] !== h.id && k[1] !== h.id; }); }
+    mapChanged();
+  } else if (ed.tool === 'scale'){
+    if (!ed.first || ed.second){ ed.first = at; ed.second = null; } else ed.second = at;
+    refreshMap(true);
+    const m = document.getElementById('map-metres'); if (m) m.focus();
+  } else if (ed.tool === 'sign'){
+    const h = ed.view.hit(p, 26), q = h && h.kind === 'point' && map.points.find(function(x){ return x.id === h.id; });
+    if (!h || (q && q.kind === 'walk')){ showToast('Tap an entrance or a place'); return; }
+    const id = h.kind === 'pin' ? 'p'+h.id : h.id;
+    openPrintQR('here', { node:id, name:startNodeName(ed.b, id) });
+  }
+}
+function addRing(a, c){
+  const cx = (a.x+c.x)/2, cy = (a.y+c.y)/2, rx = Math.abs(a.x-c.x)/2, ry = Math.abs(a.y-c.y)/2, ids = [], n = 36;
+  for (let i=0;i<n;i++){ const t = i/n*2*Math.PI, id = newId('n'); ids.push(id); ed.b.map.points.push({ id:id, l:ed.level, x:tidy(cx+rx*Math.cos(t)), y:tidy(cy+ry*Math.sin(t)), kind:'walk', name:'' }); }
+  ids.forEach(function(id, i){ ed.b.map.links.push([id, ids[(i+1)%n]]); });
+}
+function readRow(){
+  const v = function(id){ return document.getElementById(id).value.trim(); };
+  ed.rowName = cleanServerText(v('map-row-name')); ed.rowFrom = parseInt(v('map-row-from'), 10); ed.rowTo = parseInt(v('map-row-to'), 10);
+  if (!ed.rowName){ showToast('Type a name first, such as Box'); return false; }
+  if (!(ed.rowFrom >= 0) || !(ed.rowTo >= 0) || ed.rowFrom === ed.rowTo){ showToast('Check the first and last numbers'); return false; }
+  if (Math.abs(ed.rowTo-ed.rowFrom) > 499){ showToast('Up to 500 at a time'); return false; }
+  return true;
+}
+/* n spots from a to z: along the corridor between them when there is one, else in a straight line. */
+function spotsBetween(a, z, n){
+  const map = ed.b.map, near = levelById(map, ed.level).w*0.15;
+  const tmp = { levels:map.levels, points:map.points, links:map.links, pins:{ a:a, z:z } }, g = buildGraph(tmp);
+  const path = shortestPath(g, 'pa', 'pz'), line = [];
+  if (path && !path.some(function(p){ return p.via; })) path.slice(1, -1).forEach(function(p){ line.push(g.nodes[p.id]); });
+  const total = lengthOf(line), out = [], first = line[0], end = line[line.length-1];
+  if (total > 0 && Math.hypot(first.x-a.x, first.y-a.y) < near && Math.hypot(end.x-z.x, end.y-z.y) < near){
+    const side = function(p, q, x){ return ((q.x-p.x)*(x.y-p.y)-(q.y-p.y)*(x.x-p.x))/(Math.hypot(q.x-p.x, q.y-p.y) || 1); };
+    const oa = side(line[0], line[1], a), oz = side(line[line.length-2], end, z);
+    for (let i=0;i<n;i++){
+      let go = total*i/(n-1), s = 1;
+      while (s < line.length-1 && go > Math.hypot(line[s].x-line[s-1].x, line[s].y-line[s-1].y)){ go -= Math.hypot(line[s].x-line[s-1].x, line[s].y-line[s-1].y); s++; }
+      const p = line[s-1], q = line[s], len = Math.hypot(q.x-p.x, q.y-p.y) || 1, off = oa+(oz-oa)*i/(n-1), ux = (q.x-p.x)/len, uy = (q.y-p.y)/len;
+      out.push({ l:ed.level, x:p.x+ux*go-uy*off, y:p.y+uy*go+ux*off });
+    }
+    return out;
+  }
+  for (let i=0;i<n;i++) out.push({ l:ed.level, x:a.x+(z.x-a.x)*i/(n-1), y:a.y+(z.y-a.y)*i/(n-1) });
+  return out;
+}
+async function addRow(a, z){
+  const step = ed.rowTo > ed.rowFrom ? 1 : -1, n = Math.abs(ed.rowTo-ed.rowFrom)+1, spots = spotsBetween(a, z, n);
+  await addPlaces(spots.map(function(s, i){ return { name:ed.rowName+' '+(ed.rowFrom+i*step), at:s }; }));
+}
+/*
+ * Adds many places at once. Something already in the directory under that name
+ * or number is placed rather than added twice.
+ */
+async function addPlaces(list){
+  const e = ed, b = e.b, base = '/facilities/'+b._backendFacilityId+'/directory';
+  const free = b.directory.filter(function(d){ return !pinOf(b, d); });
+  const take = function(test){ const i = free.findIndex(test); return i === -1 ? null : free.splice(i, 1)[0]; };
+  const cats = Object.keys(catLabels(b)), fresh = [];
+  remember();
+  list.forEach(function(p){
+    p.name = cleanServerText(p.name);
+    const floor = levelById(b.map, p.at.l).name, same = function(d){ return fold(d.name) === fold(p.name); };
+    const d = take(function(d){ return same(d) && d.floor === floor; }) || take(same) || (p.room && take(function(d){ return d.room && fold(d.room) === fold(p.room); }));
+    if (d) setPin(d, p.at); else fresh.push(p);
+  });
+  const placed = list.length-fresh.length;
+  mapStatus('Adding…');
+  try{
+    for (let i=0;i<fresh.length;i+=500){
+      const part = fresh.slice(i, i+500);
+      await apiRequest(base+'/bulk', { method:'POST', body: JSON.stringify({ items:part.map(function(p){
+        const cat = p.cat || cats[0];
+        return { name:p.name, floor:levelById(b.map, p.at.l).name, room:p.room || '', category:cat, icon:typeCfg(b).icons[cat] };
+      }) }) });
+    }
+    if (fresh.length){
+      const known = {}; b.directory.forEach(function(d){ known[d.id] = d; });
+      const now = (await apiGetDirectory(b._backendFacilityId)).map(itemFromServer);
+      b.directory = now.map(function(d){ return known[d.id] || d; }).sort(byName);
+      setGoods(b);
+      const added = {}; b.directory.forEach(function(d){ if (!known[d.id]) (added[fold(d.name)+'|'+d.floor] = added[fold(d.name)+'|'+d.floor] || []).push(d); });
+      fresh.forEach(function(p){ const d = (added[fold(p.name)+'|'+levelById(b.map, p.at.l).name] || []).shift(); if (d) setPin(d, p.at); });
+    }
+    showToast(dotJoin([fresh.length ? fresh.length+' added' : '', placed ? placed+' placed from your list' : '']));
+  }catch(err){ showToast("Couldn't add them all: "+err.message); }
+  if (ed === e) mapChanged();
+}
+async function saveNewPlace(){
+  const name = document.getElementById('map-new-name').value.trim(), at = ed.newAt;
+  if (!name){ showToast('Type a name first'); return; }
+  ed.newAt = null; ed.adding = true;
+  await addPlaces([{ name:name, at:at, cat:ed.cat }]);
+}
+function saveScale(){
+  const m = parseFloat(document.getElementById('map-metres').value), gap = Math.hypot(ed.first.x-ed.second.x, ed.first.y-ed.second.y);
+  if (!(m > 0) || !(gap > 0)){ showToast('Type the distance in metres'); return; }
+  const l = levelById(ed.b.map, ed.level);
+  l.metres = m/gap;
+  // plans of one building are nearly always drawn to one scale
+  ed.b.map.levels.forEach(function(x){ if (!x.metres && x.w === l.w && x.h === l.h) x.metres = l.metres; });
+  ed.first = ed.second = null;
+  showToast('Scale saved'); mapChanged();
+}
+function renameMapPoint(name){
+  const p = ed.b.map.points.find(function(x){ return x.id === ed.picked; });
+  if (!p) return;
+  p.name = cleanServerText(name).slice(0, 80);
+  ed.b._graph = null; ed.dirty = true; ed.view.draw(); ed.view.labels(); saveMapSoon(900);
+}
+
+/* ---- Levels and floor plans ---- */
+function openLevelSheet(id){
+  const l = id && levelById(ed.b.map, id);
+  ed.editLevel = l ? l.id : null;
+  const used = ed.b.map.levels.map(function(x){ return x.name; });
+  const next = ed.b.floors.filter(function(f){ return ed.b.directory.some(function(d){ return d.floor === f; }) && used.indexOf(f) === -1; })[0] || ['G','1','2','3','4','5','6','7','8','9'].find(function(f){ return used.indexOf(f) === -1; }) || '';
+  document.getElementById('level-title').textContent = (l ? 'Edit ' : 'Add ')+locPrefix(ed.b).toLowerCase();
+  document.getElementById('level-name').value = l ? l.name : next;
+  document.getElementById('level-plan').textContent = l && l.image ? 'Change the floor plan' : 'Choose a floor plan';
+  document.getElementById('level-blank').textContent = l ? 'Save name' : 'No plan? Use a blank page';
+  document.getElementById('level-delete').style.display = l ? '' : 'none';
+  document.getElementById('level-delete').textContent = 'Remove this '+locPrefix(ed.b).toLowerCase();
+  document.getElementById('level-status').textContent = 'PDF, JPG or PNG. From a PDF, find-me also reads the room names.';
+  openSheet('level');
+}
+function levelNameFrom(text, fallback){
+  const m = /\b(?:level|floor)\s*(-?\d{1,2}|[a-z])\b/i.exec(text) || /\bL(\d{1,2})\b/.exec(text);
+  if (/\bground\s+(floor|level)\b/i.test(text)) return 'G';
+  if (/\bbasement\b/i.test(text)) return 'B1';
+  return m ? m[1].toUpperCase() : fallback;
+}
+function freeLevelName(name, skip){
+  const used = ed.b.map.levels.filter(function(l){ return l.id !== skip; }).map(function(l){ return l.name.toLowerCase(); });
+  let n = name, i = 2; while (used.indexOf(n.toLowerCase()) !== -1) n = name+' ('+(i++)+')';
+  return n;
+}
+function renameLevel(l, name){
+  l.name = name;
+  ed.b.directory.forEach(function(d){ const p = pinOf(ed.b, d); if (p && p.l === l.id) d.floor = name; });
+  ed.b.floors = floorsIn(ed.b.directory);
+}
+function saveBlankLevel(){
+  const name = freeLevelName(cleanServerText(document.getElementById('level-name').value.trim()) || 'G', ed.editLevel);
+  if (ed.editLevel) renameLevel(levelById(ed.b.map, ed.editLevel), name);
+  else { const l = { id:newId('l'), name:name, image:null, w:1400, h:1000, metres:null }; ed.b.map.levels.push(l); ed.level = l.id; }
+  closeSheet('level'); ed.last = null; ed.undo = []; ed.view.vb = null; mapChanged();
+}
+let sureLevel = null;
+function deleteLevel(){
+  const btn = document.getElementById('level-delete'), id = ed.editLevel, map = ed.b.map;
+  if (sureLevel !== id){ sureLevel = id; btn.textContent = 'Tap again to remove it and everything drawn on it'; return; }
+  sureLevel = null;
+  const gone = {}; map.points.forEach(function(p){ if (p.l === id) gone[p.id] = 1; });
+  map.levels = map.levels.filter(function(l){ return l.id !== id; });
+  map.points = map.points.filter(function(p){ return !gone[p.id]; });
+  map.links = map.links.filter(function(k){ return !gone[k[0]] && !gone[k[1]]; });
+  Object.keys(map.pins).forEach(function(k){ if (map.pins[k].l === id) delete map.pins[k]; });
+  ed.level = map.levels[0] ? map.levels[0].id : null; ed.undo = []; ed.last = null;
+  closeSheet('level'); mapChanged();
+}
+async function uploadPlan(canvas){
+  let blob, q = 0.85;
+  do { blob = await new Promise(function(ok){ canvas.toBlob(ok, 'image/jpeg', q); }); q -= 0.2; } while (blob && blob.size > 3800000 && q > 0.2);
+  if (!blob) throw new Error("This plan couldn't be read");
+  const id = (await apiRequest('/facilities/'+ed.b._backendFacilityId+'/map/images', { method:'POST', body:blob, headers:{ 'Content-Type':'image/jpeg' } })).id;
+  return { image:id, w:canvas.width, h:canvas.height };
+}
+function planCanvas(w, h){ const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); return c; }
+const PLAN_SIDE = 2200; // longest side in pixels: sharp when zoomed on a phone, still quick to load
+async function readPlanFile(file){
+  const status = function(t){ document.getElementById('level-status').textContent = t; };
+  const wanted = freeLevelName(cleanServerText(document.getElementById('level-name').value.trim()) || 'G', ed.editLevel), editing = ed.editLevel && levelById(ed.b.map, ed.editLevel);
+  const buttons = document.querySelectorAll('#level-sheet-overlay button'); buttons.forEach(function(x){ x.disabled = true; });
+  try{
+    const pages = [];
+    if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf'){
+      status('Opening the PDF…');
+      const pdfjs = await loadPdfReader();
+      const job = pdfjs.getDocument({ data:await file.arrayBuffer() });
+      let doc;
+      try{ doc = await job.promise; }
+      catch(e){ throw new Error(e && e.name === 'PasswordException' ? 'That PDF is locked with a password. Save a copy without one.' : "That PDF couldn't be opened."); }
+      const count = editing ? 1 : doc.numPages;
+      if (count > 40) throw new Error('That PDF has '+count+' pages. Save just the floor plans as a smaller PDF.');
+      for (let n=1;n<=count;n++){
+        status(count > 1 ? 'Reading page '+n+' of '+count+'…' : 'Reading the plan…');
+        const page = await doc.getPage(n), one = page.getViewport({ scale:1 }), view = page.getViewport({ scale:PLAN_SIDE/Math.max(one.width, one.height) });
+        const canvas = planCanvas(view.width, view.height);
+        await page.render({ canvasContext:canvas.getContext('2d'), canvas:canvas, viewport:view }).promise;
+        const text = labelsFrom(await page.getTextContent(), view);
+        pages.push(Object.assign(await uploadPlan(canvas), { name:count === 1 ? wanted : levelNameFrom(text.all, String(n)), labels:text.labels }));
+        page.cleanup();
+      }
+      job.destroy();
+    } else {
+      status('Reading the picture…');
+      let pic;
+      try{ pic = await createImageBitmap(file, { imageOrientation:'from-image' }); }
+      catch(e){ throw new Error('That file type isn\'t supported. Use a PDF, JPG or PNG.'); }
+      const s = Math.min(1, PLAN_SIDE/Math.max(pic.width, pic.height)), canvas = planCanvas(pic.width*s, pic.height*s);
+      canvas.getContext('2d').drawImage(pic, 0, 0, canvas.width, canvas.height);
+      pages.push(Object.assign(await uploadPlan(canvas), { name:wanted, labels:[] }));
+    }
+    const map = ed.b.map;
+    pages.forEach(function(p, i){
+      if (editing){ // the drawing on top is stretched to the new picture
+        const fx = p.w/editing.w, fy = p.h/editing.h;
+        map.points.forEach(function(q){ if (q.l === editing.id){ q.x = tidy(q.x*fx); q.y = tidy(q.y*fy); } });
+        Object.keys(map.pins).forEach(function(k){ const q = map.pins[k]; if (q.l === editing.id){ q.x = tidy(q.x*fx); q.y = tidy(q.y*fy); } });
+        if (editing.metres) editing.metres /= fx;
+        renameLevel(editing, wanted); editing.image = p.image; editing.w = p.w; editing.h = p.h; p.id = editing.id;
+      } else { p.id = newId('l'); map.levels.push({ id:p.id, name:freeLevelName(p.name), image:p.image, w:p.w, h:p.h, metres:null }); }
+      if (!i) ed.level = p.id;
+    });
+    ed.undo = []; ed.last = null; ed.view.vb = null;
+    closeSheet('level'); mapChanged();
+    const found = []; pages.forEach(function(p){ p.labels.forEach(function(x){ found.push(Object.assign({ level:p.id }, x)); }); });
+    if (found.length) openFound(found); else showToast('Plan added');
+  }catch(e){ status(e.message); }
+  buttons.forEach(function(x){ x.disabled = false; });
+  document.getElementById('level-file').value = '';
+}
+let pdfReader = null;
+function loadPdfReader(){ // only fetched when an owner opens a PDF
+  if (!pdfReader) pdfReader = import(new URL('pdf-reader.js', window.location.href.split(/[?#]/)[0]).href).then(function(m){
+    m.GlobalWorkerOptions.workerSrc = new URL('pdf-reader-worker.js', window.location.href.split(/[?#]/)[0]).href;
+    return m;
+  }).catch(function(){ pdfReader = null; throw new Error("The PDF reader couldn't load. Check your connection and try again."); });
+  return pdfReader;
+}
+
+/* ---- Names already written on a PDF plan ---- */
+const PLAN_NOISE = /^(scale|rev(ision)?|drawing|drawn|checked|approved|date|project|client|title|sheet|north|n|key|legend|notes?|copyright|architects?|do not scale|floor plan|plan|section|elevation|up|dn|down|void|issue|status|job)\b[\s:.]*|©|^(ground|basement)$|^(level|floor) \w{1,3}$|\b(floor|level|site|roof) plan\b|^(ground|lower|upper|first|second|third|fourth|basement)( ground)? (floor|level)$/i;
+function nameCase(t){ // "DIRECTORS' LOUNGE" reads better as "Directors' Lounge"; WC and VIP stay
+  if (t !== t.toUpperCase() || ((t.match(/[A-Z]/g) || []).length < 5 && !/[A-Z]{4}/.test(t))) return t;
+  return t.split(' ').map(function(w, i){ return /^(VIP|WC|TV|PA|IT|HQ|GP|AV|ATM|CCTV|MRI|ICU|II|III|IV)S?$/.test(w) || w.length < 2 ? w : i && /^(AND|OF|THE|FOR|TO|IN|AT|DE|LA)$/.test(w) ? w.toLowerCase() : w.charAt(0)+w.slice(1).toLowerCase(); }).join(' ');
+}
+function labelsFrom(content, view){
+  const v = view.transform, bits = content.items.filter(function(i){ return i.str && i.str.trim(); }).map(function(i){
+    const t = i.transform, a = v[0]*t[0]+v[2]*t[1], c = v[1]*t[0]+v[3]*t[1], x = v[0]*t[4]+v[2]*t[5]+v[4], y = v[1]*t[4]+v[3]*t[5]+v[5];
+    const size = Math.hypot(t[2], t[3])*view.scale || Math.hypot(a, c), ang = Math.atan2(c, a), w = i.width*view.scale;
+    return { s:i.str.replace(/\s+/g, ' '), x:x, y:y, w:w, h:size, ang:ang, flat:Math.abs(ang) < 0.05 };
+  });
+  const all = bits.map(function(b){ return b.s; }).join(' ');
+  const lines = [];
+  bits.filter(function(b){ return b.flat; }).sort(function(p, q){ return Math.abs(p.y-q.y) > Math.min(p.h, q.h)*0.4 ? p.y-q.y : p.x-q.x; }).forEach(function(b){
+    const l = lines.find(function(l){ return Math.abs(l.y-b.y) < b.h*0.4 && Math.abs(l.h-b.h) < b.h*0.3 && b.x-(l.x+l.w) < b.h*0.75 && b.x-(l.x+l.w) > -b.h*0.5; });
+    if (l){ l.s += (b.x-(l.x+l.w) > b.h*0.12 && !/\s$/.test(l.s) ? ' ' : '')+b.s; l.w = b.x+b.w-l.x; } else lines.push(Object.assign({}, b));
+  });
+  // a name written over two or three lines, and a room number above or below it
+  const blocks = [];
+  lines.forEach(function(l){
+    l.s = l.s.trim(); l.cx = l.x+l.w/2;
+    const up = blocks.find(function(k){ const gap = l.y-k.y; return gap > 0 && gap < l.h*1.6 && Math.abs(k.cx-l.cx) < Math.max(k.w, l.w)*0.35+l.h*0.3 && Math.abs(k.h-l.h) < l.h*0.35 && k.lines.length < 4; });
+    if (up){ up.lines.push(l.s); up.y = l.y; up.w = Math.max(up.w, l.w); } else blocks.push({ lines:[l.s], x:l.x, y:l.y, top:l.y-l.h, w:l.w, h:l.h, cx:l.cx });
+  });
+  bits.filter(function(b){ return !b.flat; }).forEach(function(b){ blocks.push({ lines:[b.s.trim()], cx:b.x+Math.cos(b.ang)*b.w/2, mid:b.y+Math.sin(b.ang)*b.w/2 }); });
+  const code = /^(?=.*\d)[A-Z]{0,3}[-. ]?\d{1,4}([-./]\d{1,4})?[A-Z]?$/i, size = /^[\d.,\s]+(m|mm|cm|m2|m²|sqm|sq\.? ?m|sf|ft²?|sq\.? ?ft)\.?$|^1\s*:\s*\d+$|^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$|^[\d.,']+"?$/i;
+  const count = {}, out = [];
+  blocks.forEach(function(k){
+    let room = '';
+    const words = k.lines.filter(function(s){ if (/^\d+[.,]\d+$/.test(s) || (size.test(s) && !code.test(s))) return false; if (code.test(s) && !room){ room = s; return false; } return true; });
+    let name = nameCase(words.join(' ').replace(/\s+/g, ' ').trim());
+    if (!name && !room) return;
+    const kind = /^(lift|elevator)s?\b/i.test(name) ? 'lift' : /^(stairs?|staircase|stairwell)\b/i.test(name) ? 'stairs' : /^escalators?\b/i.test(name) ? 'escalator' : /\bentrance\b|^(main )?entry$|^gate [a-z0-9]{1,3}$|^turnstiles?\b/i.test(name) ? 'entrance' : 'place';
+    const letters = (name.match(/\p{L}/gu) || []).length;
+    out.push({ name:name, room:room, kind:kind, x:k.cx, y:k.mid !== undefined ? k.mid : (k.top+k.y)/2,
+      on:name ? letters >= 2 && name.length <= 45 && !PLAN_NOISE.test(name) : false });
+  });
+  // the same word many times ("WC") gets a number, so each can be found
+  out.forEach(function(o){ const key = fold(o.name)+'|'+o.kind; if (!o.name || o.room) return; count[key] = (count[key] || 0)+1; if (count[key] > 1) o.name += ' '+count[key]; });
+  return { labels:out, all:all };
+}
+function openFound(list){
+  const b = ed.b, left = b.directory.filter(function(d){ return !pinOf(b, d); });
+  // a bare number is only useful when it matches something already in the directory
+  ed.foundList = list.filter(function(f){
+    f.match = f.kind === 'place' ? left.find(function(d){ return (f.name && fold(d.name) === fold(f.name)) || (f.room && d.room && fold(d.room) === fold(f.room)); }) : null;
+    if (f.match) f.on = true; else if (!f.name) f.name = unitLabel(b, f.room);
+    return true;
+  });
+  document.getElementById('found-title').textContent = 'Found '+list.length+' name'+(list.length === 1 ? '' : 's')+' on the plan';
+  renderFound();
+  openSheet('found');
+}
+function renderFound(){
+  const b = ed.b, many = b.map.levels.length > 1, what = { lift:'Lift', stairs:'Stairs', escalator:'Escalator', entrance:'Entrance' };
+  document.getElementById('found-list').innerHTML = ed.foundList.map(function(f, i){
+    return '<label class="found-row"><input type="checkbox" data-found="'+i+'"'+(f.on ? ' checked' : '')+'><span class="found-name">'+escapeHTML(f.match ? f.match.name : f.name)+'</span><span class="caption">'
+      + dotJoin([f.match ? 'In your list' : what[f.kind], f.name !== unitLabel(b, f.room) && f.room ? escapeHTML(unitLabel(b, f.room)) : '', many ? floorLabel(b, levelById(b.map, f.level).name) : ''])+'</span></label>';
+  }).join('');
+  countFound();
+}
+function countFound(){ const n = ed.foundList.filter(function(f){ return f.on; }).length; document.getElementById('found-add').textContent = n ? 'Add '+n+' to the map' : 'Add none'; }
+async function addFound(){
+  const picked = ed.foundList.filter(function(f){ return f.on; }), map = ed.b.map;
+  closeSheet('found');
+  picked.filter(function(f){ return f.kind !== 'place'; }).forEach(function(f){
+    const vertical = f.kind !== 'entrance', bare = /^\S+$/.test(f.name);
+    map.points.push({ id:newId('n'), l:f.level, x:tidy(f.x), y:tidy(f.y), kind:f.kind, name:cleanServerText(vertical && bare ? twinName(f) : f.name).slice(0, 80) });
+  });
+  const places = picked.filter(function(f){ return f.kind === 'place'; }).map(function(f){ return { name:(f.match ? f.match.name : f.name).slice(0, 200), room:f.room.slice(0, 60), at:{ l:f.level, x:f.x, y:f.y } }; });
+  if (places.length) await addPlaces(places); else mapChanged();
+  ed.fromPlan = true; ed.tool = 'walk'; refreshMap(true);
+}
+function twinName(f){ // a plan that just says "LIFT": match it to the one above or below
+  const map = ed.b.map, w = levelById(map, f.level).w;
+  const t = map.points.find(function(p){ return p.kind === f.kind && p.l !== f.level && Math.hypot(p.x/levelById(map, p.l).w-f.x/w, p.y/levelById(map, p.l).w-f.y/w) < 0.06; });
+  return t ? t.name : letterName(f.kind);
+}
+
+/* ---- Is it ready for visitors? ---- */
+function openMapCheck(){
+  const b = ed.b, c = checkMap(b), names = function(list){ return list.slice(0, 4).map(function(d){ return d.name; }).join(', ')+(list.length > 4 ? ' and '+(list.length-4)+' more' : ''); };
+  const total = b.directory.length, ok = total-c.missing.length-c.cut.length, lvl = locPrefix(b).toLowerCase();
+  const rows = [];
+  if (!c.gates) rows.push(['Mark an entrance', 'Visitors start from there unless they scan a sign inside.', 'entrance']);
+  if (!b.map.links.length) rows.push(['Draw the corridors', 'Tap along each one. Routes follow them.', 'walk']);
+  if (c.missing.length) rows.push([c.missing.length+' not placed yet', names(c.missing), 'place']);
+  if (c.gates && b.map.links.length && c.cut.length) rows.push([c.cut.length+" can't be reached", names(c.cut)+'. Join their corridor to the rest, or mark a lift or stairs on both '+lvl+'s.', 'walk']);
+  if (c.apart.length) rows.push([c.apart.length+' entrance'+(c.apart.length === 1 ? '' : 's')+' cut off from the rest', names(c.apart)+'. Join the corridors, unless people really can\'t walk between them.', 'walk']);
+  if (b.map.links.length && b.map.levels.some(function(l){ return !l.metres; })) rows.push(['Set the scale', 'Then AR counts the metres and moves on by itself at each turn.', 'scale']);
+  if (c.lonely.length) rows.push([c.lonely.length+' lift or stairs on one '+lvl+' only', names(c.lonely)+'. Mark it on the other '+lvl+' with the same name.', 'vertical']);
+  if (c.far.length) rows.push([c.far.length+' far from any corridor', names(c.far)+'. Draw a corridor closer.', 'walk']);
+  if (c.noStairFree.length) rows.push([c.noStairFree.length+' reached only by stairs', names(c.noStairFree)+'. Visitors who need step-free routes will be told so.', 'vertical']);
+  document.getElementById('check-title').textContent = !rows.length || (rows.length === 1 && c.noStairFree.length) ? 'Ready for visitors' : 'Not finished yet';
+  document.getElementById('check-sub').textContent = (c.gates ? ok : 0)+' of '+total+' places have directions';
+  document.getElementById('check-list').innerHTML = rows.map(function(r){ return '<button class="sheet-row" data-action="map-fix" data-value="'+r[2]+'" style="width:100%;text-align:left;"><div style="flex:1;"><div class="label-strong">'+r[0]+'</div><div class="caption" style="margin-top:2px;">'+r[1]+'</div></div><span class="item-chevron">'+icon('chevron')+'</span></button>'; }).join('')
+    || '<p class="body-text">Every place has a route from the entrance and from every other place.</p>';
+  openSheet('check');
+}
+async function previewMap(){ closeSheet('check'); if (ed.dirty) await saveMap(); selectBuilding(ed.b.id); }
+function openPlaceList(){ document.getElementById('pick-search').value = ''; renderPlaceList(); openSheet('pick'); }
+function renderPlaceList(){
+  const q = fold(document.getElementById('pick-search').value.trim()), b = ed.b;
+  const rows = b.directory.filter(function(d){ return !q || fold(d.name+' '+d.room).indexOf(q) !== -1; }).sort(function(x, y){ return !!pinOf(b, x)-!!pinOf(b, y); });
+  document.getElementById('pick-list').innerHTML = rows.slice(0, 60).map(function(d){ return '<button class="list-item glass" data-action="map-pick-one" data-id="'+d.id+'" style="width:100%;text-align:left;"><div class="item-body"><div class="item-title">'+d.name+'</div><div class="item-meta">'+dotJoin([pinOf(b, d) ? 'Placed' : 'Not placed yet', placeLabel(b, d)])+'</div></div></button>'; }).join('') || emptyStateHTML('Nothing found', 'Try a shorter word.');
+}
+function pickPlace(id){
+  closeSheet('pick');
+  const d = ed.b.directory.find(function(x){ return x.id === id; }), p = pinOf(ed.b, d);
+  if (!p){ ed.target = id; ed.adding = false; refreshMap(true); return; }
+  ed.level = p.l; ed.tool = 'move'; ed.picked = 'p'+d.backendId; refreshMap(false);
+  ed.view.setBox(p.x-levelById(ed.b.map, p.l).w*0.15, p.y-levelById(ed.b.map, p.l).w*0.15, levelById(ed.b.map, p.l).w*0.3);
+}
+function mapAction(action, data){
+  if (action === 'map-level'){ if (data.id === ed.level){ openLevelSheet(data.id); return; } ed.level = data.id; ed.last = ed.picked = ed.newAt = ed.first = ed.second = null; refreshMap(false); }
+  else if (action === 'map-add-level') openLevelSheet(null);
+  else if (action === 'map-tool') setMapTool(data.value);
+  else if (action === 'map-undo') undoMap();
+  else if (action === 'map-pick') openPlaceList();
+  else if (action === 'map-pick-one') pickPlace(data.id);
+  else if (action === 'map-skip'){ const l = unplaced(), i = l.findIndex(function(d){ return d.id === ed.target; }); ed.target = l[(i+1)%l.length].id; renderMapPanel(); }
+  else if (action === 'map-new'){ ed.adding = true; renderMapPanel(); }
+  else if (action === 'map-list'){ ed.adding = false; renderMapPanel(); }
+  else if (action === 'map-new-cat'){ ed.cat = data.value; document.querySelectorAll('[data-action="map-new-cat"]').forEach(function(x){ x.classList.toggle('active', x.dataset.value === data.value); }); }
+  else if (action === 'map-new-cancel'){ ed.newAt = null; refreshMap(true); }
+  else if (action === 'map-new-save') saveNewPlace();
+  else if (action === 'map-line-end'){ ed.last = null; refreshMap(true); }
+  else if (action === 'map-ring'){ ed.ring = !ed.ring; ed.first = null; refreshMap(true); }
+  else if (action === 'map-kind'){ ed.kind = data.value; ed.picked = null; refreshMap(true); }
+  else if (action === 'map-scale-save') saveScale();
+  else if (action === 'map-check') openMapCheck();
+  else if (action === 'map-fix'){ closeSheet('check'); setMapTool(data.value); }
+  else if (action === 'map-preview') previewMap();
+  else if (action === 'level-plan') document.getElementById('level-file').click();
+  else if (action === 'level-blank') saveBlankLevel();
+  else if (action === 'level-delete') deleteLevel();
+  else if (action === 'found-add') addFound();
+  else if (action === 'found-none'){ const on = !ed.foundList.some(function(f){ return f.on; }); ed.foundList.forEach(function(f){ f.on = on; }); renderFound(); }
+}
+document.addEventListener('input', function(e){
+  if (e.target.id === 'map-name') renameMapPoint(e.target.value);
+  else if (e.target.id === 'here-search') renderHereList();
+  else if (e.target.id === 'pick-search') renderPlaceList();
+  else if (e.target.dataset && e.target.dataset.found){ ed.foundList[+e.target.dataset.found].on = e.target.checked; countFound(); }
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.id === 'map-new-name') saveNewPlace(); });
+window.addEventListener('beforeunload', function(e){ if (ed && (ed.dirty || ed.saving) && !ed.blocked){ saveMap(); e.preventDefault(); } });
 
 /* ============================================================
    FIND AN ITEM (real malls)
@@ -9302,7 +10753,7 @@ function openGoodsItem(id){
   const listed = state.shoppingList.some(function(i){ return i.key === goodsKey(p); });
   // Without directions from the mall there is no turn for AR to point at.
   document.getElementById('goods-sheet-actions').innerHTML =
-    '<button class="btn btn-primary" data-action="'+(d.directions ? 'goods-ar' : 'goods-directions')+'">'+(d.directions ? 'Show Me the Way in AR' : 'Get Directions')+'</button>'
+    '<button class="btn btn-primary" data-action="'+(canGuide(b, d) ? 'goods-ar' : 'goods-directions')+'">'+(canGuide(b, d) ? 'Show Me the Way in AR' : 'Get Directions')+'</button>'
     + '<button class="btn btn-glass" style="margin-top:10px;" data-action="'+(listed ? 'goods-open-list' : 'goods-add')+'">'+(listed ? 'On Your List. View List' : 'Add to Shopping List')+'</button>';
   openSheet('goods');
 }
@@ -9416,6 +10867,10 @@ function beginTrip(order){
  */
 function realTripSteps(b, store){
   const last = state.shoppingTripIndex && state.shoppingTripOrder[state.shoppingTripIndex-1];
+  state.tripRoute = last && last.storeId === store.id ? null : routeFor(b, store, state.tripFrom || (last ? 'p'+last.storeId.slice(1) : null));
+  state.tripFrom = null;
+  if (state.tripRoute){ state.tripArrows = true; return state.tripRoute.steps; }
+  if (!last && hasRoutes(b) && state.hereId === 'p'+store.backendId){ state.tripArrows = false; return []; } // already there
   state.tripArrows = !last && !!store.directions;
   if (!last) return realDirections(b, store);
   if (last.storeId === store.id) return [];
@@ -9457,8 +10912,8 @@ function renderShoppingTripLeg(){
   document.getElementById('ar-precision-wrap').classList.remove('show');
   document.getElementById('ar-instruction-text').textContent = step.text;
   document.getElementById('ar-next-btn').textContent = (state.shoppingTripStepIndex === state.shoppingTripSteps.length-1) ? "I'm Here" : 'Next Step';
-  showARArrow(isReal(currentBuilding()) && !state.tripArrows ? null : bearingForIcon(step.icon));
-  sayTripStep();
+  pointAR(step, isReal(currentBuilding()) && !state.tripArrows ? null : stepTurn(step));
+  if (!state.arAligning) sayTripStep();
 }
 function advanceShoppingTripStep(){
   if (state.shoppingTripStepIndex < state.shoppingTripSteps.length - 1){
@@ -9482,6 +10937,8 @@ function confirmShoppingItemGot(){
 function completeShoppingTrip(){
   const got = state.shoppingTripOrder.map(function(i){ return i.key; });
   const single = got.length === 1;
+  const end = state.shoppingTripOrder[state.shoppingTripOrder.length-1];
+  if (isReal(currentBuilding())) state.hereId = 'p'+end.storeId.slice(1);
   closeARView();
   state.shoppingTripActive = false;
   state.shoppingList = state.shoppingList.filter(function(i){ return got.indexOf(i.key) === -1; });
@@ -9858,6 +11315,8 @@ function handleAction(action, data){
     case 'admin-delete-tap': adminDeleteTap(data.type, data.id); break;
     case 'open-ar-view': openARView(); break;
     case 'close-ar-view': closeARView(); break;
+    case 'ar-back': arBack(); break;
+    case 'ar-realign': realignAR(); break;
     case 'ar-next-step': handleARNextStep(); break;
     case 'open-shoplist-picker': openShoplistPickerSheet(); break;
     case 'add-to-shoplist': addToShoplist(data.value); break;
@@ -9883,6 +11342,12 @@ function handleAction(action, data){
     case 'trigger-print': triggerPrint(); break;
     case 'listen': break; // needs the button itself: see the click handler
     case 'toggle-voice': toggleVoice(); break;
+    case 'open-map': openMapEditor(); break;
+    case 'open-here': openHereSheet(); break;
+    case 'set-here': setHere(data.id); break;
+    case 'scan-here': scanForHere(); break;
+    case 'found-add': case 'found-none': case 'level-blank': case 'level-delete': case 'level-plan': case 'map-add-level': case 'map-check': case 'map-fix': case 'map-kind': case 'map-level': case 'map-line-end': case 'map-list': case 'map-new': case 'map-new-cancel': case 'map-new-cat': case 'map-new-save': case 'map-pick': case 'map-pick-one': case 'map-preview': case 'map-ring': case 'map-scale-save': case 'map-skip': case 'map-tool': case 'map-undo':
+      mapAction(action, data); break;
     case 'open-goods': state.goodsQuery = ''; switchScreen('goods'); break;
     case 'open-goods-item': openGoodsItem(data.id); break;
     case 'goods-ar': case 'goods-directions': case 'goods-add': case 'goods-open-list': goodsAction(action); break;
@@ -9954,6 +11419,7 @@ document.getElementById('facility-code-input').addEventListener('keydown', funct
 document.getElementById('import-file').addEventListener('change', function(e){
   if (e.target.files[0]) readImportFile(e.target.files[0]);
 });
+document.getElementById('level-file').addEventListener('change', function(e){ if (e.target.files[0]) readPlanFile(e.target.files[0]); });
 document.getElementById('goods-import-file').addEventListener('change', function(e){
   if (e.target.files[0]) readGoodsFile(e.target.files[0]);
 });
@@ -10018,6 +11484,12 @@ function openPrintQR(type, payload){
     heading = payload.dept;
     sub = 'Scan to see everyone in this department and how to reach them.';
     urlLabel = APP_URL_DISPLAY + '/?facility=' + b.id;
+  } else if (type === 'here'){
+    url = buildingDeepLink(b.id, { at: payload.node });
+    eyebrow = 'YOU ARE HERE';
+    heading = payload.name;
+    sub = 'Scan for directions from this spot to anywhere in ' + b.name + '.';
+    urlLabel = APP_URL_DISPLAY + '/?facility=' + b.id;
   } else {
     url = buildingDeepLink(b.id);
     eyebrow = isReal(b) ? b.name.toUpperCase() : 'FACILITY ENTRANCE';
@@ -10081,13 +11553,23 @@ async function handleDeepLink(){
 async function openLinkParams(params){
   const facilityParam = params.get('facility');
   if (!facilityParam) return false;
+  const at = params.get('at'), resume = state.resumeDest;
+  state.resumeDest = null;
+  if (at && resume && resume.b === facilityParam && state.buildingId === facilityParam){ // scanned a sign on the way
+    stopCamera();
+    state.hereId = at;
+    state.selectedDestId = resume.d;
+    state.screenHistory = ['directory'];
+    startNavigation();
+    return true;
+  }
 
   if (BUILDINGS[facilityParam]){
-    selectBuilding(facilityParam, { viaGlobal:true });
+    selectBuilding(facilityParam, { viaGlobal:true, at:at });
   } else {
     try{
       const loadedId = await withLoadingScreen(loadBackendFacilityIntoBuildings(facilityParam));
-      selectBuilding(loadedId, { viaGlobal:true });
+      selectBuilding(loadedId, { viaGlobal:true, at:at });
     }catch(e){
       showToast("Couldn't open that facility: "+e.message);
       return false;
@@ -10112,7 +11594,7 @@ async function openLinkParams(params){
     setStaffDept(deptParam);
   } else if (itemParam && b.directory.some(function(d){ return d.id === itemParam; })){
     openDetail(itemParam);
-  }
+  } else if (at && startNodeName(b, currentStart(b)) && state.hereId === at) showToast("You're at "+startNodeName(b, at));
   return true;
 }
 
