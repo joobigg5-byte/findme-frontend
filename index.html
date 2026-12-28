@@ -9768,7 +9768,7 @@ function handleARNextStep(){
   nextStep();
 }
 
-const APP_BUILD = '2.2.0';
+const APP_BUILD = '2.2.1';
 /* ============================================================
    MAP: ROUTES
    The owner marks walkways, entrances, lifts and where things are. From
@@ -10193,6 +10193,7 @@ MapView.prototype = {
     }).join('')+mine.filter(function(p){ return p.kind !== 'walk'; }).map(function(p){
       return pin((p.id === ends[0] ? 'here' : p.id === picked ? 'on' : '')+' big', p.id, p, p.name, MAP_GLYPHS[p.kind], MAP_COLOURS[p.kind]);
     }).join('')+(o.extra ? o.extra() : '');
+    this.labels(); // or every name shows until the map next moves
   },
   /* Show as many names as fit without touching. Zooming in shows more. */
   labels:function(){
@@ -11408,7 +11409,7 @@ GV.job = W({ title:function(){ return GM.data ? 'Job '+GM.data.number : 'Job'; }
       <div class="gcard"><div class="g-${s[1]}">${gTag(s[1], s[0], true)}<span class="g-${p[1]}">${gTag(p[1], p[0])}</span>${j.late ? gTag('red', 'Late', true) : ''}</div><h3 style="margin-top:12px">${j.title}</h3>${j.detail && j.detail !== j.title ? H`<p style="white-space:pre-line">${j.detail}</p>` : ''}${gPic(j.photo)}
         ${gKV([['Where', j.place], ['Team', j.team], ['Given to', j.assignee || (open && !gTenant() ? 'Nobody yet' : '')], ['Due', open && gWhen(j.due_at)], ['From', [j.by, { visitor:'visitor', tenant:'shop', checklist:'checklist' }[j.source]].filter(Boolean).join(', ')], ['Contact', j.contact], ['Sent', gWhen(j.at)], ['Finished', j.done_at && gWhen(j.done_at)], ['Checked by', j.checked_by], ['Check', open && j.wants_check && 'The manager looks at the result'], ['Rating', j.rating && j.rating+' out of 5'+(j.rating_note ? ': '+j.rating_note : '')]])}
         ${j.place_id && gPlaceName(j.place_id) || tel || mail ? H`<div class="gact">${j.place_id && gPlaceName(j.place_id) ? gBtn('Show me the way', 'way', j.place_id, 'line g-ink') : ''}${tel ? H`<a class="gb line g-ink" style="text-decoration:none" href="tel:${j.contact.replace(/[^\d+]/g, '')}">${gi('phone')}Call</a>` : ''}${mail ? H`<a class="gb line g-ink" style="text-decoration:none" href="mailto:${encodeURIComponent(j.contact).replace('%40', '@')}">${gi('mail')}Email</a>` : ''}</div>` : ''}</div>
-      ${j.to_check ? H`<div class="gcard g-orange" style="border-left:7px solid var(--g)"><h3>${gLead() ? 'Is it done well?' : 'Your manager will check this'}</h3>${gBoss() ? H`<div class="gact">${gBtn('Yes, accept', 'jcheck', { id:j.id, ok:true }, 'g-olive', 'check')}${gBtn('Send back', 'jcheck', { id:j.id, ok:false }, 'line g-red')}</div>` : ''}</div>` : ''}${j.kind === 'feedback' ? '' : act}
+      ${j.to_check ? H`<div class="gcard g-orange" style="border-left:7px solid var(--g)"><h3>${gLead() ? 'Is it done well?' : 'Your manager will check this'}</h3>${gLead() ? H`<div class="gact">${gBtn('Yes, accept', 'jcheck', { id:j.id, ok:true }, 'g-olive', 'check')}${gBtn('Send back', 'jcheck', { id:j.id, ok:false }, 'line g-red')}</div>` : ''}</div>` : ''}${j.kind === 'feedback' ? '' : act}
       <div class="gact">${gBtn(j.source === 'visitor' && !gTenant() ? 'Reply to the visitor' : 'Add a note', 'jnote', { id:j.id, pub:j.source === 'visitor' }, 'line g-blue', 'chat')}${j.source === 'visitor' && !gTenant() ? gBtn('Private note', 'jnote', { id:j.id, pub:false }, 'line g-ink') : ''}</div>
       ${j.events.length ? H`<div class="gline g-blue">${j.events.map(function(e){ return H`<div><small>${e.who}, ${gWhen(e.at)}${e.kind === 'note' && !gTenant() && j.source !== 'staff' ? (e.public ? ', seen by the '+(j.source === 'tenant' ? 'shop' : 'visitor') : ', private') : ''}</small>${e.kind === 'note' ? H`<div class="said">${e.text}${gPic(e.photo)}</div>` : e.text}</div>`; })}</div>` : ''}
       ${j.kind === 'incident' && gBoss() ? gBtn('Post a public notice about this', 'jnotice', undefined, 'line g-red wide') : ''}`;
@@ -11439,7 +11440,7 @@ GV.desk = W({ title:'Desk', area:'olive', load:function(){ return gToday(); }, d
   ${c.bookings ? gSign('blue', c.bookings.pending || 'calendar', 'Bookings', c.bookings.pending ? c.bookings.pending+' to answer' : c.bookings.today+' today', 'go', ['bookings']) : ''}
   ${c.permits ? gSign('orange', c.permits.requested || 'tool', 'Work permits', c.permits.requested ? c.permits.requested+' to answer' : c.permits.active+' in progress', 'go', ['permits']) : ''}
   ${gSign('ink', c.found || 'search', 'Lost and found', plural(c.found, 'thing')+' kept', 'go', ['found'])}
-  ${gBoss() && !(c.lines && c.bookings && c.permits && c.visitors) ? H`<p class="ghint" style="margin-top:18px">More can be switched on under More, Set-up.</p>` : ''}`; } });
+  ${gBoss() && !(c.lines && c.bookings && c.permits && c.visitors) ? H`<p class="ghint" style="margin-top:18px">More can be switched on under Office, Set-up.</p>` : ''}`; } });
 
 GV.visitors = W({ title:function(){ return gTenant() ? 'My guests' : 'Visitors'; }, area:'olive', load:function(){ return gApi('/work/visits'); },
   draw:function(d){ const row = function(v, acts){ return H`<div class="gcard" style="padding:14px 16px"><b style="font:700 16.5px var(--font-display);color:var(--ink-900)">${v.name}</b>${v.company ? ', '+v.company : ''}${gKV([['For', v.host], ['Why', v.purpose], ['Contact', v.contact], ['Expected', v.expected_at && gWhen(v.expected_at)], ['Since', v.in_at && gWhen(v.in_at)]])}<div class="gact">${acts}</div></div>`; };
@@ -11920,7 +11921,7 @@ Object.assign(GA_MORE, {
       const r = await gAsk({ title:'Turn on two-step sign-in', sub:'Use an authenticator app, such as Google Authenticator or Microsoft Authenticator.', col:'olive', ok:'Turn it on', fields:[{ type:'raw', html:H`<div class="gcard" style="text-align:center"><p><b>1.</b> Scan this with the app</p><div class="gqr">${raw(renderRealQR(s.link))}</div><p class="ghint">On this same phone?</p><a class="gb line g-ink wide" style="text-decoration:none" href="${s.link}">Open my authenticator app</a>${gCopyBtn(s.secret, 'Copy the key instead')}</div>` }, { k:'code', label:'2. Type the 6 digits it shows', req:true, max:8, num:true }], save:function(v){ return gPost('/work/two-step/on', { secret:s.secret, code:v.code }); } });
       GM.me.two_step = true; gRefresh();
       const t = r.spare.join('\n');
-      gAsk({ title:'Keep these spare codes', sub:'If you lose your phone, each one lets you in once.', col:'orange', ok:'I have kept them', fields:[{ type:'raw', html:H`<div class="gcard gspare">${t}</div>${gCopyBtn(t, 'Copy them')}` }, { k:'ok', type:'check', req:true, label:'I have written them down or saved them somewhere safe' }] });
+      gAsk({ title:'Keep these spare codes', sub:'If you lose your phone, each one lets you in once.', col:'orange', ok:'I have kept them', fields:[{ type:'raw', html:H`<div class="gcard gspare">${t}</div>${gCopyBtn(t, 'Copy them')}` }, { k:'kept', type:'check', req:true, label:'I have written them down or saved them somewhere safe' }] });
     }catch(e){ showToast(e.message); } },
   twooff:function(){ gAsk({ title:'Turn it off?', sub:'Your password alone will be enough again.', col:'red', ok:'Turn it off', fields:[{ k:'p', type:'password', label:'Your password', req:true }], save:function(v){ return gPost('/work/two-step/off', { password:v.p }); } }).then(function(){ showToast('Two-step sign-in is off'); gRefresh(); }); },
   twoback:function(id){ GA.closeform(); gSure('Reset their two-step sign-in?', 'For someone who lost their phone and the spare codes. Be sure it is really them. They are signed out everywhere.', 'Reset it', function(){ return gPost('/work/members/'+id+'/two-step/reset'); }).then(function(){ showToast('Done'); GM.kept = {}; gRefresh(); }); },
