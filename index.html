@@ -7170,6 +7170,22 @@ function own(b, text){
 }
 const START_LINE = 'Start at the main entrance, facing in.';
 const CAN_SPEAK = 'speechSynthesis' in window;
+/* ---------- a woman's voice, in every language the phone has one ----------
+   Phones don't say whether a voice is a woman's, so it goes by the names the makers give them. */
+const VOICE_SHE = /female|\b(samantha|karen|moira|tessa|fiona|kate|serena|allison|ava|susan|zoe|nicky|martha|catherine|victoria|vicki|veena|isha|zira|hazel|linda|heera|jenny|aria|sonia|libby|maisie|natasha|neerja|michelle|ana|emma|emily|clara|molly|leah|luna|yan|rosa|ezinne|asilia|imani|eva|aurora|joelle|noelle|siri|am[eé]lie|audrey|aur[eé]lie|marie|virginie|chantal|hortense|julie|caroline|denise|eloise|vivienne|sylvie|charline|ariane|coralie|jacqueline|josephine|brigitte|celeste|m[oó]nica|paulina|marisol|ang[eé]lica|soledad|francisca|catalina|isabela|jimena|helena|laura|sabina|elvira|dalia|elena|paloma|salome|ximena|abril|luciana|joana|fernanda|catarina|maria|heloisa|raquel|thalita|brenda|leticia|laila|mariam|amira|hoda|salma|zariyah|fatima|sana|layla|anna|petra|hedda|katja|amala|ingrid|leni|seraphina|alice|federica|paola|elsa|isabella|fabiola|kyoko|o-?ren|haruka|ayumi|nanami|mei-?jia|ting-?ting|sin-?ji|huihui|yaoyao|hanhan|tracy|xiaoxiao|xiaoyi|xiaohan|hsiaochen|hiumaan|yuna|heami|sunhi|sora|milena|katya|irina|svetlana|dariya|lekha|kalpana|swara|ellen|claire|fenna|colette|zosia|ewa|paulina|zofia|agnieszka|alva|klara|sofie|satu|noora|sara|christel|nora|pernille|yelda|filiz|emel|damayanti|gadis|linh|hoaimy|kanya|premwadee|melina|athina|carmit|hila|iveta|zuzana|vlasta|lesya|polina|ioana|alina|mariska|noemi|zuri|rehema|thando|mekdes|google (us english|fran[cç]ais|deutsch|italiano|espa[nñ]ol|portugu[eê]s|bahasa|nederlands|polski))\b|google (日本語|한국의|普通话|國語|粤語|हिन्दी|русский)|-x-(sfg|tpf|tpc|iob|iog|gba|gbc|gbg|fra|frc|vlf|cab|caa|afs|ptd|esc|esf|eea|eec|sfb|nfh|deb|dea|ita|itb|jab|htm|ruc|rue|hia|hic|arz|arc)\b/i;
+const VOICE_HE = /\bmale\b|\b(daniel|alex|fred|aaron|arthur|gordon|oliver|tom|evan|nathan|lee|rishi|eddy|rocko|reed|grandpa|ralph|albert|junior|bruce|david|mark|george|ryan|guy|james|ravi|sean|richard|william|brian|andrew|christopher|eric|roger|steffan|liam|thomas|abeo|chilemba|elimu|jacques|nicolas|paul|claude|henri|antoine|jean|gerard|jerome|remy|fabrice|juan|jorge|diego|carlos|pablo|raul|alvaro|enrique|felipe|joaquim|antonio|duarte|maged|majed|tarik|naayf|hamed|shakir|stefan|conrad|markus|yannick|martin|killian|luca|cosimo|otoya|hattori|ichiro|keita|kangkang|yunxi|yunyang|yunjian|li-?mu|injoon|minsu|yuri|dmitry|pavel|xander|frank|maarten|krzysztof|adam|marek)\b/i;
+const VOICE_ODD = /\b(grandma|flo|sandy|shelley|bells|bubbles|cellos|boing|whisper|zarvox|trinoids|organ|superstar|jester|wobble|bahh|good news|bad news|deranged|hysterical|princess|kathy|agnes|compact|espeak)\b/i;
+/* Returns { voice, pitch }: when no woman's voice can be found, a higher pitch is the next best thing. */
+function herVoice(all, lang, other){
+  const want = String(lang || 'en').toLowerCase().replace('_', '-'), base = want.slice(0, 2), home = (navigator.language || '').toLowerCase();
+  const score = function(v){ const l = v.lang.toLowerCase().replace('_', '-'), n = v.name+' '+(v.voiceURI || ''); return (VOICE_SHE.test(n) && !/\bmale\b/i.test(n) ? 100 : VOICE_HE.test(n) ? -100 : 0)+(VOICE_ODD.test(n) ? -40 : 0)+(l === want ? 9 : l === home ? 8 : /^(en-us|en-gb|fr-fr|es-es|es-us|pt-br|ar-|ar$)/.test(l) ? 5 : 0)+(/natural|premium|enhanced|neural/i.test(n) ? 12 : 0)+(v.localService ? 1 : 0)+(v.default ? 2 : 0); };
+  const list = Array.from(all || []).filter(function(v){ return v.lang.slice(0, 2).toLowerCase() === base && (navigator.onLine !== false || v.localService); }).map(function(v){ return { v:v, s:score(v) }; }).sort(function(a, b){ return b.s-a.s; });
+  if (!list.length) return { voice:null, pitch:1.12 };
+  const hers = list.filter(function(x){ return x.s >= 50; }), pick = other && hers.length > 1 ? hers[1] : list[0];
+  return { voice:pick.v, pitch:pick.s >= 50 ? (other && hers.length < 2 ? 1.12 : 1) : pick.s > -50 ? 1.12 : 1.45 };
+}
+const phoneVoices = function(){ return CAN_SPEAK && window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []; };
+phoneVoices(); // some browsers only start fetching their voices when asked
 document.body.classList.toggle('no-voice', !CAN_SPEAK);
 function stepSpeech(step){ return step.own ? own(currentBuilding(), step.text) : step.text; }
 function hush(){
@@ -7188,6 +7204,8 @@ function say(text, opts){
     const u = new SpeechSynthesisUtterance(part.replace(/\u0001/g, ''));
     u.lang = part[0] === OWN ? place.language : 'en';
     u.rate = 0.98;
+    const her = herVoice(phoneVoices(), u.lang); u.pitch = her.pitch;
+    if (her.voice){ u.voice = her.voice; u.lang = her.voice.lang; }
     if (opts.done && i === all.length-1) u.onend = u.onerror = opts.done;
     window.speechSynthesis.speak(u);
   });
@@ -9845,7 +9863,7 @@ function handleARNextStep(){
   nextStep();
 }
 
-const APP_BUILD = '2.3.1';
+const APP_BUILD = '2.3.2';
 /* ============================================================
    MAP: ROUTES
    The owner marks walkways, entrances, lifts and where things are. From
@@ -12731,7 +12749,7 @@ const mSpot = function(){ return M.view === 'spot' ? M.card.head : M.head || {};
 function mAll(){ return M.view === 'spot' || (M.view === 'live' && M.s && M.s.kind === 'spot' && M.s.no !== 1) ? [{ no:0, n:mSpot().c ? mTitle(mSpot()) : mSpot().n || 'The place', y:+mSpot().y, x:+mSpot().x, a:+mSpot().a || 10, on:true, age:0, seen:0, fixed:true, at:Date.now() }] : M.view === 'live' ? M.people.filter(function(p){ return p.state === 'in'; }) : []; }
 function mTarget(){ const on = mAll().filter(function(p){ return p.on; }); return on.find(function(p){ return p.no === M.pick; }) || (M.fix ? on.slice().sort(function(a, b){ return mFar(M.fix, a)-mFar(M.fix, b); })[0] : on[0]) || null; }
 function mUpdate(){ // only the moving parts, so nothing jumps under a finger
-  mStrip(); if (state.screen !== 'meet') return;
+  mStrip(); if (state.screen !== 'meet' || (M.view === 'live' && !M.s)) return; // the code is just being ended
   const q = function(id){ return document.getElementById(id); }, s = M.s, f = M.fix, all = mAll(), t = mTarget();
   const sec = function(p){ return p.age+Math.round((Date.now()-p.at)/1000); };
   if (q('mt-left')){ const until = M.view === 'spot' ? Date.now()+M.card.left*1000 : s.until; q('mt-left').textContent = 'Ends in '+mLeft((until-Date.now())/1000)+(s && s.no === 1 ? ' \u00b7 '+(s.count > 1 ? plural(s.count-1, 'person', 'people')+' on it' : 'nobody yet') : ''); }
