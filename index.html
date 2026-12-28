@@ -1020,6 +1020,7 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
 .mt-please{border-left:7px solid var(--g-blue);}
 .mt-steps{list-style:decimal;margin:0 0 10px 22px;font-size:15px;line-height:1.6;color:var(--ink-700);}
 .mt-got p:first-child{margin:0;}.mt-got h3{font-size:26px;margin-top:4px;overflow-wrap:anywhere;}.mt-addr{margin-top:12px;padding:11px 12px;border-radius:8px;background:#F1EADC;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;user-select:text;-webkit-user-select:text;}
+#mt-screen b{font-weight:inherit;}#mt-screen .gt small{font-weight:500;}
 .wrap-chips{flex-wrap:wrap;overflow:visible;}
 #admin-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
 #admin-tabs::-webkit-scrollbar{display:none;}
@@ -1108,7 +1109,7 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
     </div>
     <div class="scan-status" id="scan-status">Point your camera at the entrance QR code</div>
 
-    <div class="mt-door"><button class="gsign g-orange" data-mt="open" style="margin-top:0"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="gt">Share my location<small>Live, or just this spot, by QR code</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><label class="gsign g-blue" style="cursor:pointer"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/></svg></span><span class="gt">Scan from this phone<small>A code in any app: choose its screenshot</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><input type="file" accept="image/*" data-mtfile hidden></label></div>
+    <div class="mt-door"><button class="gsign g-orange" data-mt="open" style="margin-top:0"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="gt">Share my location<small>Live, or just this spot, by QR code</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button class="gsign g-blue" data-mt="scan"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/></svg></span><span class="gt" id="mt-door">Scan from this phone<small>A code on a web page or in any app</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
     <div class="demo-section">
       <div class="demo-label">No QR code handy? Try a preview location</div>
       <div id="demo-grid"></div>
@@ -9863,7 +9864,7 @@ function handleARNextStep(){
   nextStep();
 }
 
-const APP_BUILD = '2.3.2';
+const APP_BUILD = '2.3.3';
 /* ============================================================
    MAP: ROUTES
    The owner marks walkways, entrances, lifts and where things are. From
@@ -12555,14 +12556,38 @@ function mReadQR(src, w, h, most, inv, cut){
   const x = c.getContext('2d', { willReadFrequently:true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height);
   const d = x.getImageData(0, 0, c.width, c.height), hit = jsQR(d.data, d.width, d.height, { inversionAttempts:inv }); return hit && hit.data || '';
 }
+async function mFindCode(im, w, h){
+  if (window.BarcodeDetector) try{ const hit = await new BarcodeDetector({ formats:['qr_code'] }).detect(im); if (hit.length) return hit[0].rawValue; }catch(e){}
+  for (const most of [1000, 600, 1600, 350]){ const t = mReadQR(im, w, h, most, 'attemptBoth'); if (t) return t; await wait(0); }
+  for (const n of [2, 4]) for (let y = 0; y <= 2*n-2; y++) for (let x = 0; x <= 2*n-2; x++){ if (n === 4 && Math.max(w, h) < 1500) break; const t = mReadQR(im, w, h, 900, 'attemptBoth', [w*x/(2*n), h*y/(2*n), w/n, h/n]); if (t) return t; await wait(0); } // a small code on a big page
+  return '';
+}
+/* Computers can show find-me one tab or window. It looks until it sees a code, then lets go at once. */
+async function mScreen(){
+  if (M.look) return mLookEnd(); let st; const o = { video:{ frameRate:5 }, audio:false };
+  try{ if (window.CaptureController){ o.controller = new CaptureController(); } const ask = navigator.mediaDevices.getDisplayMedia(o); st = await ask; try{ if (o.controller) o.controller.setFocusBehavior('no-focus-change'); }catch(e){} }catch(e){ if (e.name !== 'NotAllowedError' && e.name !== 'AbortError') showToast('Your browser can\u2019t show the screen here. Copy the picture instead.'); return; }
+  const v = document.createElement('video'), t0 = Date.now(), look = M.look = { st:st }; v.muted = true; v.srcObject = st; st.getVideoTracks()[0].addEventListener('ended', function(){ if (M.look === look) mLookEnd(); });
+  const say1 = function(t){ const b = document.getElementById('mt-screen'); if (b) b.querySelector('b').textContent = t; }; say1('Looking\u2026 Tap to stop');
+  try{ await v.play(); }catch(e){}
+  while (M.look === look && M.view === 'scan' && Date.now()-t0 < 25000){
+    if (v.videoWidth){ const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); const t = await mFindCode(c, c.width, c.height); if (M.look !== look) return; if (t){ mLookEnd(); mGot(t); return; } }
+    await wait(400);
+  }
+  if (M.look === look){ mLookEnd(); showToast('No code seen. Make it bigger on the page, then try again.'); mTalk('I could not see a code. Make it bigger on the page, then try again.'); }
+}
+function mLookEnd(){ const l = M.look; M.look = null; if (l) l.st.getTracks().forEach(function(t){ t.stop(); }); const b = document.getElementById('mt-screen'); if (b) b.querySelector('b').textContent = 'Scan my screen'; }
+/* Ctrl + V, or a picture dropped on the page */
+const mTakes = function(){ return state.screen === 'scan' || (state.screen === 'meet' && /^(home|scan|got|over)$/.test(M.view)); };
+document.addEventListener('paste', function(e){
+  if (!mTakes() || !e.clipboardData) return; const f = Array.from(e.clipboardData.files || []).find(function(x){ return /^image\//.test(x.type); });
+  if (f){ e.preventDefault(); mLookAt(f); return; } if (e.target.closest && e.target.closest('input,textarea')) return; const t = e.clipboardData.getData('text/plain').trim(); if (t){ e.preventDefault(); mGot(t); }
+});
+document.addEventListener('dragover', function(e){ if (mTakes() && Array.from(e.dataTransfer.types).indexOf('Files') !== -1) e.preventDefault(); });
+document.addEventListener('drop', function(e){ if (!mTakes()) return; const f = Array.from(e.dataTransfer.files || []).find(function(x){ return /^image\//.test(x.type); }); if (f){ e.preventDefault(); mLookAt(f); } });
 async function mPictureCode(file){
   const url = URL.createObjectURL(file);
   try{
-    const im = new Image(); await new Promise(function(ok, no){ im.onload = ok; im.onerror = no; im.src = url; }); const w = im.naturalWidth, h = im.naturalHeight;
-    if (window.BarcodeDetector) try{ const hit = await new BarcodeDetector({ formats:['qr_code'] }).detect(im); if (hit.length) return hit[0].rawValue; }catch(e){}
-    for (const most of [1000, 600, 1600, 350]){ const t = mReadQR(im, w, h, most, 'attemptBoth'); if (t) return t; await wait(0); }
-    for (const y of [0, 0.25, 0.5]) for (const x of [0, 0.25, 0.5]){ const t = mReadQR(im, w, h, 900, 'attemptBoth', [w*x, h*y, w/2, h/2]); if (t) return t; await wait(0); } // a small code in a big photo
-    return '';
+    const im = new Image(); await new Promise(function(ok, no){ im.onload = ok; im.onerror = no; im.src = url; }); return await mFindCode(im, im.naturalWidth, im.naturalHeight);
   } finally { URL.revokeObjectURL(url); }
 }
 /* What a code, a picture or a pasted link says. find-me codes open at once. Everything else is
@@ -12664,17 +12689,27 @@ const MV = {
     const spots = (mGet('spots') || []).filter(function(s){ return s.until > Date.now(); }), k = M.kind === 'now' ? 'now' : 'me'; M.kind = k; if (!mTimes(k).some(function(t){ return t[0] === M.mins; })) M.mins = k === 'now' ? 1440 : 60;
     return ['Share my location', 'By QR code', H`<div class="mt-two" role="radiogroup" aria-label="Which location">${['me', 'now'].map(function(x){ const v = MKIND[x]; return H`<button class="mt-kind g-${v.col}${x === k ? ' on' : ''}" role="radio" aria-checked="${x === k ? 'true' : 'false'}" data-mt="kind" data-x="${x}"><span class="gc">${gi(v.ic)}</span><b>${v.t}</b><small>${v.s}</small></button>`; })}</div>
     ${mForm(k)}${mListen('Share my location. Choose live location, and they see you as you move. Or choose current location, for just this spot. Write your name, choose how long, and tap Make my Q R code. Whoever scans it is guided to you, with no app and no account. You can stop at any moment.')}
-    <button class="gsign g-ink" data-mt="scan" style="margin-top:20px"><span class="gc">${gi('scan')}</span><span class="gt">Scan a code<small>From any app: camera, screenshot or link</small></span>${gi('arrow')}</button>
+    <button class="gsign g-ink" data-mt="scan" style="margin-top:20px"><span class="gc">${gi('scan')}</span><span class="gt">Scan a code<small>From a web page, any app, or the camera</small></span>${gi('arrow')}</button>
     ${spots.length ? H`${gHead('Places I shared')}${spots.map(function(s){ return H`<button class="grow g-ink" data-mt="spot" data-x="${s.id}"><span class="gm"><b>${s.n}</b><span>${mLeft((s.until-Date.now())/1000)} left</span></span>${gi('chevron')}</button>`; })}` : ''}
     ${gHead('More ways')}${['group', 'ask', 'spot'].map(function(x){ const v = MKIND[x]; return H`<button class="gsign g-${v.col}" data-mt="new" data-x="${x}"><span class="gc">${gi(v.ic)}</span><span class="gt">${v.t}<small>${v.s}</small></span>${gi('arrow')}</button>`; })}
     <div class="gcard mt-safe"><h3>You are in charge</h3><p>Only people with the code can see the place. It ends by itself, and you can stop it at any moment. Your name and place are scrambled on your phone, so find-me can\u2019t read them, and no trail of where you walked is kept.</p></div>`];
   },
   make:function(){ const k = M.kind, spot = k === 'spot'; return [MKIND[k].t, spot ? 'Stand right at the place' : '', H`${mListen(spot ? 'Stand right at the place. Write its name, and how people will know it. You can add a picture. Then tap Make the code.' : 'Write your name. If you like, add a few words that help. Choose when it ends. Then tap Make the code, and say yes when your phone asks to use your location.')}${mForm(k)}`]; },
-  scan:function(){ return ['Scan a code', 'From any app', H`<div class="mt-cam"><video id="mt-video" autoplay playsinline muted></video><i></i></div><p class="mt-small" id="mt-seen" style="text-align:center" role="status">Point the camera at the code</p>
-    ${gHead('Is the code on this phone?')}<ol class="mt-steps"><li>In the other app, take a screenshot of the code.</li><li>Come back here and choose it. The picture stays on your phone.</li></ol><label class="gsign g-blue" style="cursor:pointer"><span class="gc">${gi('image')}</span><span class="gt">Choose the picture<small>A screenshot, or a picture you were sent</small></span>${gi('arrow')}<input type="file" accept="image/*" data-mtfile hidden></label>
-    ${navigator.clipboard && navigator.clipboard.read ? mBtn('Paste a copied picture or link', 'pasteit', '', 'wide line g-ink') : ''}
-    <form id="mt-paste"><label class="glab" for="mt-url">Or type or paste the link</label><div style="display:flex;gap:7px"><input class="gin" id="mt-url" inputmode="url" autocomplete="off" placeholder="https://\u2026" style="flex:1;min-width:0"><button class="gb g-ink" style="flex:0 0 auto">Open</button></div></form>
-    ${mListen('Point the camera at the code. If the code is in another app on this phone, take a screenshot of it, come back here, and tap Choose the picture. I tell you where the code leads before anything opens.')}`]; },
+  scan:function(){
+    const pc = mPC(), paste = navigator.clipboard && navigator.clipboard.read, cam = H`<div class="mt-cam"><video id="mt-video" autoplay playsinline muted></video><i></i></div><p class="mt-small" id="mt-seen" style="text-align:center" role="status">Point the camera at the code</p>`;
+    const pick = H`<label class="gsign g-${pc ? 'ink' : 'blue'}" style="cursor:pointer"><span class="gc">${gi('image')}</span><span class="gt">Choose the picture<small>A screenshot, or a picture you were sent</small></span>${gi('arrow')}<input type="file" accept="image/*" data-mtfile hidden></label>`;
+    const link = H`<form id="mt-paste"><label class="glab" for="mt-url">Or type or paste the link</label><div style="display:flex;gap:7px"><input class="gin" id="mt-url" inputmode="url" autocomplete="off" placeholder="https://\u2026" style="flex:1;min-width:0"><button class="gb g-ink" style="flex:0 0 auto">Open</button></div></form>`;
+    if (pc) return ['Scan a code', 'On this computer', H`<button class="gsign g-orange" data-mt="screen" id="mt-screen"><span class="gc">${gi('screen')}</span><span class="gt"><b>Scan my screen</b><small>For a code on a web page or in any window</small></span>${gi('arrow')}</button>
+      <ol class="mt-steps" style="margin-top:12px"><li>Open the page with the code, so it can be seen.</li><li>Tap Scan my screen, and choose that tab or window.</li></ol><p class="mt-small">find-me looks only until it finds the code. The picture stays on this computer.</p>
+      ${gHead('Other ways')}<p class="mt-lead">Right-click the code, choose <b>Copy image</b>, then press <b>Ctrl + V</b> here. Or drop a picture onto this page.</p>
+      ${paste ? mBtn('Paste a copied picture or link', 'pasteit', '', 'wide line g-ink') : ''}${pick}${link}
+      ${M.camOn ? cam : mBtn('Use this computer\u2019s camera', 'camon', '', 'wide line g-ink', 'cam')}
+      ${mListen('If the code is on a web page or in another window, tap Scan my screen, and choose that tab or window. Or right-click the code, choose Copy image, and press Control V here. I tell you where the code leads before anything opens.')}`];
+    return ['Scan a code', 'From any app or web page', H`${cam}
+      ${gHead('Is the code on this phone?')}<p class="mt-lead" style="margin-bottom:8px"><b>On a web page:</b> hold your finger on the code, choose <b>Copy image</b>, and come back here.</p>${paste ? mBtn('Paste it', 'pasteit', '', 'wide g-orange', 'image') : ''}
+      <p class="mt-lead" style="margin:16px 2px 8px"><b>In another app:</b> take a screenshot, and come back here. The picture stays on your phone.</p>${pick}${link}
+      ${mListen('Point the camera at the code. If the code is on a web page on this phone, hold your finger on it, choose Copy image, come back here and tap Paste it. If it is in another app, take a screenshot, come back here, and tap Choose the picture. I tell you where the code leads before anything opens.')}`];
+  },
   got:function(){ const g = M.got; return ['Scan a code', 'What this code does', H`<div class="gcard mt-got"><p>${g.t}</p>${g.big ? H`<h3>${g.big}</h3>` : ''}${g.sub ? H`<div class="mt-addr">${g.sub}</div>` : ''}</div>
     ${(g.warn || []).map(function(w){ return H`<div class="gcard g-red mt-warn"><b>Be careful.</b> ${w}</div>`; })}${g.hint ? H`<p class="mt-small">${g.hint}</p>` : ''}
     ${g.acts.map(function(a, i){ const c = 'gb wide '+(i ? 'line g-ink' : g.warn && g.warn.length ? 'g-ink' : 'g-olive'); return a[1] === 'link' ? H`<a class="${c}" style="text-decoration:none;min-height:56px" href="${a[2]}"${raw(/^https?:/i.test(a[2]) ? ' target="_blank"' : '')} rel="noopener noreferrer">${a[0]}</a>` : mBtn(a[0], 'got'+a[1], i, c); })}
@@ -12703,6 +12738,7 @@ const MV = {
     return [title, '', H`${tabs}<div id="mt-ask"></div>${M.head && M.head.t && !maker ? H`<p class="mt-note">${M.head.t}</p>` : ''}${spot && !maker ? mPic(M.head.p) : ''}<div id="mt-people"></div><div id="mt-radar"></div>${mTools()}${mWords(maker)}${stop}`];
   }
 };
+const mPC = function(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !/Android|iPhone|iPad/.test(navigator.userAgent)); };
 const mPlace = function(k){ return k === 'spot' || k === 'now'; };
 const mTitle = function(h){ return h.c ? h.n+'\u2019s location' : h.n || 'A place'; };
 function mTimes(k){ return k === 'spot' ? [[1440, '1 day'], [10080, '1 week'], [43200, '1 month'], [525600, '1 year']] : k === 'now' ? [[60, '1 hour'], [480, '8 hours'], [1440, '1 day'], [10080, '1 week']] : [[15, '15 min'], [60, '1 hour'], [240, '4 hours'], [480, '8 hours']]; }
@@ -12739,7 +12775,7 @@ function mDraw(){
   document.getElementById('meet-title').textContent = v[0]; document.getElementById('meet-sub').textContent = v[1];
   el.innerHTML = gEsc(v[2]); const pg = M.view+(M.view === 'live' ? M.tab+(M.s && M.s.state) : ''); if (M.page !== pg && state.screen === 'meet') window.scrollTo(0, 0); M.page = pg; const r = document.getElementById('mt-radar'); if (r) r.innerHTML = mRadar();
   const f = document.getElementById('mt-form'); if (f) f.onsubmit = mMake;
-  if (M.view === 'scan') mScanOn(); else mScanOff(); const g = document.getElementById('mt-paste'); if (g) g.onsubmit = function(e){ e.preventDefault(); const t = document.getElementById('mt-url').value; if (t.trim()) mGot(t); };
+  if (M.view === 'scan'){ if (!mPC() || M.camOn) mScanOn(); } else { mScanOff(); if (M.look) mLookEnd(); M.camOn = false; } const g = document.getElementById('mt-paste'); if (g) g.onsubmit = function(e){ e.preventDefault(); const t = document.getElementById('mt-url').value; if (t.trim()) mGot(t); };
   const p = document.getElementById('mt-photo'); if (p) p.onchange = function(){ mPhoto(p.files[0]); };
   mUpdate(); mStrip();
 }
@@ -12797,7 +12833,7 @@ function mSpeak(t, m, near, way){
   M.spoke[t.no] = { b:b, t:Date.now() }; if (near && navigator.vibrate) navigator.vibrate([80, 60, 80]);
   mTalk(near ? mName(t)+' is very close. Look around you.' : mName(t)+' is about '+mDist(m).replace(' km', ' kilometres').replace(/ m$/, ' metres')+' away'+(way === null ? '.' : ', '+mWay(way).toLowerCase()+'.'));
 }
-function mStrip(){ if (M.scanS && state.screen !== 'meet') mScanOff(); const el = document.getElementById('meet-strip'), on = !!M.s && M.s.on && state.screen !== 'meet'; el.classList.toggle('show', on); if (on) el.innerHTML = '<i></i><span>'+(M.fix ? 'You are showing where you are' : 'Your code is on')+'</span><b>Open</b>'; }
+function mStrip(){ if (state.screen !== 'meet'){ if (M.scanS) mScanOff(); if (M.look) mLookEnd(); } const el = document.getElementById('meet-strip'), on = !!M.s && M.s.on && state.screen !== 'meet'; el.classList.toggle('show', on); if (on) el.innerHTML = '<i></i><span>'+(M.fix ? 'You are showing where you are' : 'Your code is on')+'</span><b>Open</b>'; }
 
 /* ---------- camera and coloured screen ---------- */
 function mCam(on){
@@ -12860,13 +12896,14 @@ const MA = {
   gotcopy:async function(x){ const t = M.got.acts[+x][2]; try{ await navigator.clipboard.writeText(t === undefined ? M.got.raw : t); showToast('Copied'); }catch(e){ showToast('Hold your finger on the text to copy it'); } },
   gotfile:function(x){ const p = M.got.acts[+x][2].split('|'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([p.slice(2).join('|')], { type:p[1] })); a.download = p[0]; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000); },
   gotgeo:function(x){ const p = M.got.acts[+x][2].split(','); M.card = { kind:'spot', head:{ n:'The place', y:+p[0], x:+p[1] }, left:0 }; M.view = 'spot'; M.going = true; M.spoke = {}; mSense(); mWatch(); mAwake(); mDraw(); mBeep(); },
+  screen:function(){ mScreen(); }, camon:function(){ M.camOn = true; mDraw(); },
   pasteit:async function(){ let l; try{ l = await navigator.clipboard.read(); }catch(e){ return showToast('Allow pasting, or choose the picture instead'); } for (const i of l){ const k = i.types.find(function(t){ return /^image\//.test(t); }); if (k) return mLookAt(await i.getType(k)); } for (const i of l) if (i.types.indexOf('text/plain') !== -1){ const t = await (await i.getType('text/plain')).text(); if (t.trim()) return void mGot(t); } showToast('Nothing to paste. Copy the picture or link first.'); },
-  open:function(){ openMeet(); }, scan:function(){ stopCamera(); M.view = 'scan'; mDraw(); window.scrollTo(0, 0); }, picture:function(){ return mPicture(); },
+  open:function(){ openMeet(); }, scan:function(){ stopCamera(); const door = state.screen !== 'meet'; if (door){ M.door = true; M.view = 'scan'; switchScreen('meet'); } M.view = 'scan'; mDraw(); window.scrollTo(0, 0); }, picture:function(){ return mPicture(); },
   sense:function(){ mSense(); }, talk:function(){ return mRecord(); }, chirp:function(){ if (M.ring) mHushChirp(); else mChirp(30); },
   play:function(x){ return mPlay(M.people.find(function(p){ return p.no === +x; }), true); },
   snd:function(x, b){ M.snd[x] = !M.snd[x]; mSet('sound', M.snd); b.classList.toggle('on', M.snd[x]); b.setAttribute('aria-pressed', M.snd[x]); if (x === 'voice'){ if (M.snd.voice){ M.spoke = {}; mUpdate(); } else hush(); } else if (M.snd.beeps) mBeep(); },
   ringthem:function(){ const t = mTarget() || M.people.find(function(p){ return p.state === 'in'; }); if (!t) return showToast('There is nobody to ring yet'); M.s.bell = [t.no, ((M.s.bell || [])[1] || Date.now()%1e6)+1]; showToast('Ringing '+mName(t)+'. It works while their page is open.'); mTick(); },
-  home:function(){ M.view = 'home'; M.kind = 'me'; M.retry = null; M.typed = null; mDraw(); },
+  home:function(){ M.view = 'home'; M.door = false; M.kind = 'me'; M.retry = null; M.typed = null; mDraw(); },
   live:function(){ if (state.screen !== 'meet') switchScreen('meet'); M.view = 'live'; mDraw(); },
   'new':function(x){ M.kind = x; M.mins = x === 'spot' ? 43200 : 60; M.photo = null; M.view = 'make'; mDraw(); window.scrollTo(0, 0); if (x === 'spot') mWatch(); },
   kind:function(x){ M.typed = document.getElementById('mt-name').value; M.kind = x; M.mins = x === 'now' ? 1440 : 60; M.photo = null; if (x === 'now') mWatch(); else if (!M.s) mRest(); mDraw(); },
@@ -12897,7 +12934,7 @@ const MA = {
 };
 async function mStop(){ const maker = M.s.no === 1, was = [M.s.id, M.s.k], done = await mLeave(); M.over = done ? [maker ? 'Your code has ended' : 'You have left', 'Nobody on it can see where you are.'] : ['No connection', 'This phone has stopped sending your place. The code itself is removed as soon as you are online again.']; M.view = 'over'; M.retry = maker ? null : was; mDraw(); mTalk(M.over.join('. '), true); }
 async function mDecide(no, st){ const s = M.s, d = await mApi('PUT', '/'+s.id+'/people/'+no, { state:st }, s.p); if (M.s === s) await mTake(s, d); mDraw(); }
-function mBack(){ if (M.view === 'live' && M.s && M.s.kind === 'spot' && M.s.no === 1){ mLeave(); MA.home(); return; } if (M.view === 'make' || M.view === 'scan' || M.view === 'got' || (M.view === 'spot' && M.card.mine)){ if (M.s && M.view !== 'spot'){ M.view = 'live'; mDraw(); return; } if (!M.s) mRest(); MA.home(); return; } if (!M.s) mRest(); const scan = !state.screenHistory.length || state.screenHistory[state.screenHistory.length-1] === 'scan'; if (scan){ state.screenHistory = []; switchScreen('scan', { isBack:true }); tryCamera(); } else goBack(); M.view = M.s ? 'live' : 'home'; }
+function mBack(){ if (M.view === 'live' && M.s && M.s.kind === 'spot' && M.s.no === 1){ mLeave(); MA.home(); return; } if (M.view === 'got'){ MA.scan(); return; } if (M.view === 'make' || (M.view === 'scan' && !M.door) || (M.view === 'spot' && M.card.mine)){ if (M.s && M.view !== 'spot'){ M.view = 'live'; mDraw(); return; } if (!M.s) mRest(); MA.home(); return; } if (!M.s) mRest(); const scan = !state.screenHistory.length || state.screenHistory[state.screenHistory.length-1] === 'scan'; if (scan){ state.screenHistory = []; switchScreen('scan', { isBack:true }); tryCamera(); } else goBack(); M.view = M.s ? 'live' : 'home'; }
 document.addEventListener('click', async function(e){
   const b = e.target.closest('[data-mt]'); if (!b || (b.type === 'checkbox' && b.dataset.mt !== 'mine')) return;
   mAudio(); if (M.s && b.dataset.mt !== 'stop' || M.view === 'spot' && M.going) mSense(); // needs a touch, also after the page was closed
@@ -12906,10 +12943,10 @@ document.addEventListener('click', async function(e){
   b.disabled = true; const er = document.getElementById('mt-err'); if (er) er.hidden = true;
   try{ await r; }catch(x){ const now = document.getElementById('mt-err'); if (now){ now.textContent = x.message; now.hidden = false; } else showToast(x.message); } b.disabled = false;
 });
-function openMeet(){ stopCamera(); M.view = M.s ? 'live' : 'home'; switchScreen('meet'); mDraw(); }
+function openMeet(){ stopCamera(); M.door = false; M.view = M.s ? 'live' : 'home'; switchScreen('meet'); mDraw(); }
 /* On opening the app: a scanned code, the feature's own address, or one still running. */
 function mArrive(){
-  const p = new URLSearchParams(window.location.search), l = mGet('live'); mUndone();
+  const p = new URLSearchParams(window.location.search), l = mGet('live'), d = document.getElementById('mt-door'); mUndone(); if (d && mPC()) d.firstChild.textContent = 'Scan from this computer';
   if (l && l.until > Date.now()){ M.s = l; if (l.h) M.head = l.h; delete l.h; M.quiet = true; M.tab = l.no === 1 ? 'code' : 'find'; M.view = 'live'; mWatch(); mTick(); } else if (l) mSet('live', null);
   if (p.has('me')){ const id = p.get('me'); if (M.s && M.s.id === id){ switchScreen('meet'); mDraw(); } else mOpen(id, window.location.hash.slice(1)); return true; }
   if (p.has('in')){ mShared(); return true; }
