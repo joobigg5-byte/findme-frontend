@@ -960,6 +960,66 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
 .gnote{background:var(--g-olive);color:#fff;border-radius:12px;padding:18px 22px;font:700 22px var(--font-display);margin:16px 0;}.gnote.bad{background:var(--g-red);}
 .gpin{width:100%;max-width:360px;margin:20px auto;text-align:center;}.gpin p{font:600 18px/1.4 var(--font-body);}.gdots{font-size:34px;letter-spacing:8px;min-height:54px;margin-top:10px;}.gkeys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}.gkeys button{min-height:74px;border-radius:12px;background:#FFFDF8;border:1px solid #DDD3C2;font:700 27px var(--font-display);color:var(--ink-900);}.gkeys .ok{background:var(--g-olive);color:#fff;}
 @media (prefers-reduced-motion:reduce){.grec i{animation:none;}}
+/* ---------- where I am ---------- */
+#meet-body{padding-bottom:60px;}
+.mt-lead{font-size:16px;line-height:1.5;color:var(--ink-700);margin:4px 2px 14px;}
+.mt-small{font-size:13.5px;line-height:1.5;color:var(--ink-500);margin:14px 2px 0;}
+.mt-note{font:600 16.5px/1.45 var(--font-body);color:var(--ink-900);margin:10px 2px;overflow-wrap:anywhere;}
+.mt-check{display:flex;gap:12px;align-items:flex-start;background:#FFFDF8;border:1px solid #E6DECF;border-radius:10px;padding:14px;margin-top:12px;font:600 15px/1.4 var(--font-body);color:var(--ink-900);}
+.mt-check input{width:24px;height:24px;flex-shrink:0;accent-color:var(--g-olive);}.mt-check small{display:block;font-weight:400;font-size:13.5px;color:var(--ink-500);}
+.mt-fix{background:#FFFDF8;border:1px solid #E6DECF;border-radius:10px;padding:14px;margin-top:16px;font-size:14.5px;line-height:1.45;color:var(--ink-700);}.mt-fix b,.mt-fix span{display:block;}.mt-fix b{color:var(--ink-900);font:700 16px var(--font-display);}
+.mt-tabs{margin-bottom:12px;}.mt-tabs .gchip{flex:1;}
+.mt-qr{background:#fff;border-radius:16px;padding:14px 14px 18px;text-align:center;border:1px solid #E6DECF;}
+.mt-qrbox{max-width:300px;margin:0 auto;aspect-ratio:1;}.mt-qrbox svg{display:block;}
+.mt-qr b{display:block;font:800 18px var(--font-display);color:var(--ink-900);}.mt-qr span{display:block;font-size:14px;color:var(--ink-500);margin-top:4px;}
+.mt-radar{max-width:340px;margin:12px auto 0;}.mt-radar svg{display:block;width:100%;overflow:visible;}
+.mt-radar .r{fill:rgba(255,253,248,.7);stroke:#D9CDB8;stroke-width:1.5;}.mt-radar .v{fill:#C9481A;opacity:.13;}.mt-radar .i{fill:var(--ink-900);}
+.mt-radar text{text-anchor:middle;font:700 13px var(--font-display);fill:var(--ink-900);paint-order:stroke;stroke:#F6F1E8;stroke-width:4px;}
+#mt-n{transform-origin:150px 150px;}#mt-n text{fill:var(--ink-500);}
+.mt-radar .d circle{fill:#23408F;stroke:#fff;stroke-width:3;}.mt-radar .d.on circle{fill:#C9481A;}.mt-radar .d.old circle{fill:#948C7C;}
+.mt-far{text-align:center;font:800 46px/1.05 var(--font-display);letter-spacing:-.035em;color:var(--ink-900);margin-top:12px;}
+.mt-dir{text-align:center;font:600 17px/1.4 var(--font-body);color:var(--ink-700);min-height:24px;margin-top:5px;}
+.mt-s{flex:0 0 auto !important;min-height:42px;padding:0 12px;font-size:14px;}
+.grow .gm[data-mt]{text-align:left;}.grow.mt-pick{background:#F1F3E2;}
+.mt-on{display:flex;gap:12px;align-items:flex-start;background:#EEF1DD;border-radius:10px;padding:13px 14px;margin-top:12px;font-size:14px;line-height:1.45;color:var(--ink-700);}.mt-on b{display:block;color:#3F4A10;font-family:var(--font-display);}
+.mt-on i,#meet-strip i{width:12px;height:12px;border-radius:50%;background:#5F6E1C;flex-shrink:0;margin-top:4px;box-shadow:0 0 0 4px rgba(95,110,28,.22);}
+.mt-warn{border-left:7px solid var(--g-red);}
+#meet-strip{position:fixed;left:50%;bottom:calc(108px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:44;display:none;align-items:center;gap:12px;background:#33302B;color:#fff;border-radius:26px;padding:0 8px 0 18px;min-height:50px;font:600 14.5px var(--font-body);white-space:nowrap;box-shadow:var(--shadow-card);}
+#meet-strip.show{display:flex;}#meet-strip i{background:#C3D36A;margin:0;box-shadow:0 0 0 4px rgba(195,211,106,.25);}#meet-strip b{background:#fff;color:#33302B;border-radius:18px;padding:8px 14px;font-family:var(--font-display);}
+#meet-cam,#meet-flash{position:fixed;inset:0;z-index:86;display:none;background:#1c1a17;color:#fff;}#meet-cam.show{display:block;}
+#meet-cam video{width:100%;height:100%;object-fit:cover;}
+.mc-tag{position:absolute;top:40%;transform:translate(-50%,-50%);background:#C9481A;color:#fff;border-radius:14px;padding:11px 18px;text-align:center;transition:left .12s linear;max-width:70vw;}
+.mc-tag b{display:block;font:800 21px/1.2 var(--font-display);overflow-wrap:anywhere;}.mc-tag span{font:600 16px var(--font-body);}
+.mc-tag::after{content:'';position:absolute;left:50%;bottom:-13px;margin-left:-13px;border:13px solid transparent;border-top-color:#C9481A;border-bottom:0;}
+.mc-arrow{position:absolute;left:50%;top:40%;width:120px;height:120px;margin:-60px;}.mc-arrow svg{width:100%;height:100%;fill:#C9481A;stroke:#fff;stroke-width:1.2;}
+.mc-t{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center;background:rgba(28,26,23,.78);border-radius:14px;padding:13px;font:700 17px/1.4 var(--font-display);}
+#meet-cam button{position:absolute;left:16px;right:16px;bottom:calc(22px + env(safe-area-inset-bottom));min-height:56px;border-radius:28px;background:#fff;color:#2B2925;font:700 16px var(--font-display);}
+#meet-flash.show{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;}
+#meet-flash b{font:800 min(62vw,330px)/.95 var(--font-display);letter-spacing:-.05em;}#meet-flash span{font:600 18px/1.45 var(--font-body);max-width:320px;margin-top:20px;}#meet-flash em{font:500 15px var(--font-body);margin-top:26px;}
+@media print{#meet-strip,#meet-cam,#meet-flash{display:none !important;}}
+.mt-dir{display:block;width:100%;}
+#mt-talk{border-radius:33px 6px 6px 33px;}#mt-talk b{font-weight:inherit;}#mt-talk.rec{background:var(--g-red);}#mt-talk.rec .gc{color:var(--g-red);}
+.mt-play{width:46px;height:46px;border-radius:50%;background:var(--g-blue);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.mt-play svg{width:22px;height:22px;}
+#mt-chirp b{font-weight:inherit;}
+.mt-two{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.mt-kind{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#FFFDF8;border:2px solid #DDD3C2;border-radius:14px;padding:14px;min-height:134px;color:var(--ink-900);}
+.mt-kind .gc{width:46px;height:46px;border-radius:50%;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:auto;}.mt-kind .gc svg{width:24px;height:24px;}
+.mt-kind b{font:800 18px/1.2 var(--font-display);margin-top:12px;}.mt-kind small{font:500 14px/1.35 var(--font-body);color:var(--ink-500);margin-top:2px;}
+.mt-kind.on{background:var(--g);border-color:var(--g);color:#fff;}.mt-kind.on .gc{background:#fff;}.mt-kind.on small{color:#fff;}
+#meet-body .mt-two+.mt-lead{margin-top:14px;}
+.mt-more{margin-top:14px;}.mt-more summary{font:700 15px var(--font-display);color:var(--ink-900);padding:11px 2px;cursor:pointer;}
+.mt-roads{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.mt-roads a{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center;background:#FFFDF8;border:1px solid #E6DECF;border-radius:10px;padding:11px 12px;color:var(--ink-900);text-decoration:none;}
+.mt-roads svg{width:28px;height:28px;grid-row:1/3;color:var(--g-blue);}.mt-roads b{font:700 15px/1.2 var(--font-display);}.mt-roads small{font:400 12.5px/1.3 var(--font-body);color:var(--ink-500);}
+.mt-roads a:last-child:nth-child(odd){grid-column:1/3;}
+.mt-cam{position:relative;max-width:300px;aspect-ratio:1;margin:6px auto 0;border-radius:26px;overflow:hidden;background:#33302B;}.mt-cam video{width:100%;height:100%;object-fit:cover;display:block;}
+.mt-cam i{position:absolute;inset:24px;border:3px solid rgba(255,255,255,.85);border-radius:16px;}
+.mt-door{margin:18px 20px 0;}.mt-door .gsign+.gsign{margin-top:7px;}
+.grow .gm .mt-trip{display:block;margin-top:7px;}.mt-trip>div{height:9px;border-radius:5px;background:#E3DAC8;overflow:hidden;}.mt-trip i{display:block;height:100%;background:#5F6E1C;border-radius:5px;transition:width .6s;}
+.grow .gm .mt-trip span{display:block;font-weight:600;color:var(--ink-700);margin-top:5px;}.mt-trip.old i{background:#948C7C;}.mt-trip.here i{background:#2F6B3A;}
+.mt-please{border-left:7px solid var(--g-blue);}
+.mt-steps{list-style:decimal;margin:0 0 10px 22px;font-size:15px;line-height:1.6;color:var(--ink-700);}
+.mt-got p:first-child{margin:0;}.mt-got h3{font-size:26px;margin-top:4px;overflow-wrap:anywhere;}.mt-addr{margin-top:12px;padding:11px 12px;border-radius:8px;background:#F1EADC;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;user-select:text;-webkit-user-select:text;}
 .wrap-chips{flex-wrap:wrap;overflow:visible;}
 #admin-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
 #admin-tabs::-webkit-scrollbar{display:none;}
@@ -1048,6 +1108,7 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
     </div>
     <div class="scan-status" id="scan-status">Point your camera at the entrance QR code</div>
 
+    <div class="mt-door"><button class="gsign g-orange" data-mt="open" style="margin-top:0"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="gt">Share my location<small>Live, or just this spot, by QR code</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><label class="gsign g-blue" style="cursor:pointer"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/></svg></span><span class="gt">Scan from this phone<small>A code in any app: choose its screenshot</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><input type="file" accept="image/*" data-mtfile hidden></label></div>
     <div class="demo-section">
       <div class="demo-label">No QR code handy? Try a preview location</div>
       <div id="demo-grid"></div>
@@ -1704,6 +1765,7 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
         </button>
       </div>
 
+      <div class="section"><button class="gsign g-orange" data-mt="open" style="margin-top:0"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="gt">Share my location<small>Live, or just this spot, by QR code</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
       <div class="section">
         <div class="section-title">Privacy</div>
         <button class="glass" data-action="open-privacy" style="width:100%;text-align:left;padding:16px 18px;display:flex;align-items:center;gap:12px;">
@@ -1733,7 +1795,7 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
           <div class="item-icon" style="flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4.5"></path></svg></div>
           <div>
             <div class="label-strong">Stays on your device</div>
-            <p class="caption" style="margin-top:4px;line-height:1.5;">Nothing below is uploaded or shared with anyone. It's gone when you close this page.</p><p class="caption real-only" style="margin-top:8px;">What you send in Get-Me (requests, bookings, visits) goes to this building, so it can help you. This phone keeps the list of what you sent, and Clear All My Data removes that list.</p>
+            <p class="caption" style="margin-top:4px;line-height:1.5;">Nothing below is uploaded or shared with anyone. It's gone when you close this page.</p><p class="caption real-only" style="margin-top:8px;">What you send in Get-Me (requests, bookings, visits) goes to this building, so it can help you. This phone keeps the list of what you sent, and Clear All My Data removes that list.</p><p class="caption" style="margin-top:8px;">Share my location: your name and place are scrambled on this phone before they are sent, and only people with your code can read them. Only the latest place is kept, never a trail, and it is deleted when the code ends. Clear All My Data ends your codes.</p>
           </div>
         </div>
       </div>
@@ -1756,6 +1818,17 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
     </div>
   </section>
 
+
+  <!-- ============== WHERE I AM ============== -->
+  <section id="screen-meet" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn" data-mt="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+        <div class="top-bar-info"><div class="top-bar-name" id="meet-title"></div><div class="top-bar-sub" id="meet-sub"></div></div>
+      </div>
+    </header>
+    <div class="page-scroll" id="meet-body"></div>
+  </section>
 
   <!-- ============== GET-ME: OPERATIONS ============== -->
   <section id="screen-gm" class="screen">
@@ -2921,6 +2994,9 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
       <div id="gm-form-body"></div>
     </div>
   </div>
+  <button id="meet-strip" data-mt="live"></button>
+  <div id="meet-cam" role="dialog" aria-label="Camera"><video autoplay playsinline muted></video><div class="mc-tag"><b></b><span></span></div><div class="mc-arrow"><svg viewBox="0 0 24 24"><path d="M12 2l7 9h-4v10H9V11H5z"/></svg></div><div class="mc-t" aria-live="polite"></div><button data-mt="camoff">Back to the radar</button></div>
+  <button id="meet-flash" data-mt="flashoff"></button>
   <button id="gm-strip" onclick="document.getElementById('gm-alarm').classList.add('show')"></button>
   <div id="gm-alarm" role="alertdialog" aria-label="Emergency message"></div>
   <div id="gm-screen"></div>
@@ -6390,7 +6466,7 @@ function switchScreen(name, opts){
   if (name === 'admin-item-form') renderAdminItemForm();
   if (name === 'admin-staff-form') renderAdminStaffForm();
   if (name === 'gm' && opts.isBack && GM.view) gDraw(true);
-  gDock();
+  gDock(); if (name === 'meet') mUpdate(); else mStrip();
 }
 function goBack(){
   const prev = state.screenHistory.pop();
@@ -6463,8 +6539,9 @@ function handleScannedCode(text){
     const url = new URL(text);
     if (url.origin === new URL(APP_URL_BASE).origin) params = url.searchParams;
   }catch(e){ /* not a link */ }
+  if (params && params.get('me')){ scanIgnore = null; mOpen(params.get('me'), new URL(text).hash.slice(1)); return; }
   if (!params || !params.get('facility')){
-    showToast("That isn't a find-me code");
+    scanIgnore = null; mGot(text);
     return;
   }
   clearInterval(scanTimer);
@@ -9768,7 +9845,7 @@ function handleARNextStep(){
   nextStep();
 }
 
-const APP_BUILD = '2.2.1';
+const APP_BUILD = '2.3.1';
 /* ============================================================
    MAP: ROUTES
    The owner marks walkways, entrances, lifts and where things are. From
@@ -12222,6 +12299,608 @@ function gInstallable(slug, name){
 }
 
 /* ============================================================
+   WHERE I AM: find a person, or a place without an address, by QR code.
+   Stands apart from buildings and accounts. Names, notes and positions are
+   encrypted on this phone; the key is only in the code itself (after the #,
+   which browsers never send), so the server can't read them.
+   A web page can only read the position while it is open, and says so.
+   ============================================================ */
+const MKIND = {
+  me:{ col:'orange', ic:'arrow', t:'Live location', s:'Moves with me', d:'They see where you are as you move, until the time is up.' },
+  now:{ col:'blue', ic:'pin', t:'Current location', s:'Just this spot', d:'They are guided to the spot where you are now. It stays there when you move on.' },
+  group:{ col:'olive', ic:'people', t:'Find each other', s:'A family, a tour, a crew. Everyone sees everyone', d:'Everyone who scans and shares is on the same radar.' },
+  ask:{ col:'olive', ic:'search', t:'Where are you?', s:'Ask someone to show me where they are', d:'Whoever scans is asked to show you where they are. Only you see it.' },
+  spot:{ col:'ink', ic:'flag', t:'Mark a place', s:'My gate, my stall, the car, our tent. It stays put', d:'Whoever scans is guided to this place.' }
+};
+const MSAY = { me:['I see you', 'Wait there', 'I am coming to you', 'Look up, I am waving'], to:['On my way', 'I am here', 'I can\u2019t see you', 'Stay there'] };
+const MCOL = [['Blue', '#23408F'], ['Orange', '#C9481A'], ['Green', '#2F6B3A'], ['Red', '#BF1F27'], ['Purple', '#6A3D8F'], ['Black', '#1F1D1A']];
+Object.assign(GICONS, { play:'<path d="M8 5l11 7-11 7z"/>', scan:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/>', image:'<rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/>', flag:'<path d="M6 21V4M6 5h11l-2.500 4 2.500 4H6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>' });
+const M = { view:'home', s:null, head:null, people:[], fix:null, way:null, off:null, watch:null, timer:null, tab:'find', pick:null, sent:null, lost:0, spoke:{}, heard:{}, gen:0 };
+const mGet = function(k){ try{ return JSON.parse(localStorage.getItem('meet:'+k)); }catch(e){ return null; } };
+const mSet = function(k, v){ try{ if (v === null) localStorage.removeItem('meet:'+k); else localStorage.setItem('meet:'+k, JSON.stringify(v)); }catch(e){} };
+const mLink = function(s){ return APP_URL_BASE+'/?me='+s.id+'#'+s.k; };
+const mBtn = function(label, act, x, cls, ic){ return H`<button class="gb ${cls||''}" data-mt="${act}" data-x="${x === undefined ? '' : x}">${ic ? gi(ic) : ''}${label}</button>`; };
+const mName = function(p){ return p.n || (p.no === 1 ? 'The person who made this code' : 'Someone'); };
+
+/* ---------- encryption ---------- */
+const m64 = function(b){ let s = ''; new Uint8Array(b).forEach(function(c){ s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const mBytes = function(t){ return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), function(c){ return c.charCodeAt(0); }); };
+const mKey = function(k){ return crypto.subtle.importKey('raw', mBytes(k), 'AES-GCM', false, ['encrypt', 'decrypt']); };
+async function mHide(k, o){ const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv:iv }, await mKey(k), new TextEncoder().encode(JSON.stringify(o)))), all = new Uint8Array(12+c.length); all.set(iv); all.set(c, 12); return m64(all); }
+async function mShow(k, t){ try{ const b = mBytes(t); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:b.slice(0, 12) }, await mKey(k), b.slice(12)))) || {}; }catch(e){ return null; } }
+async function mApi(method, path, body, key){
+  let r; const h = {}; if (body) h['Content-Type'] = 'application/json'; if (key) h['X-Key'] = key;
+  try{ r = await fetch(API_BASE_URL+'/meet'+path, { method:method, headers:h, body:body ? JSON.stringify(body) : undefined, keepalive:method === 'DELETE' }); }
+  catch(e){ const x = new Error('No connection. Check your internet and try again.'); x.status = 0; throw x; }
+  if (r.status === 204) return null;
+  const d = await r.json().catch(function(){ return {}; });
+  if (!r.ok){ const x = new Error(typeof d.detail === 'string' ? d.detail : r.status === 429 ? 'Too many tries. Wait a moment.' : 'That didn\u2019t work. Try again.'); x.status = r.status; throw x; }
+  return d;
+}
+
+/* ---------- distance and direction ---------- */
+function mFar(a, b){ return haversineKm(a.y, a.x, b.y, b.x)*1000; }
+function mBear(a, b){ const r = Math.PI/180, d = (b.x-a.x)*r; return (Math.atan2(Math.sin(d)*Math.cos(b.y*r), Math.cos(a.y*r)*Math.sin(b.y*r)-Math.sin(a.y*r)*Math.cos(b.y*r)*Math.cos(d))/r+360)%360; }
+function mDist(m){ return m < 1000 ? (m < 20 ? Math.max(1, Math.round(m)) : m < 100 ? Math.round(m/5)*5 : Math.round(m/10)*10)+' m' : (m < 10000 ? (m/1000).toFixed(1) : Math.round(m/1000))+' km'; }
+function mWay(rel){ const a = Math.abs(rel), side = rel > 0 ? 'right' : 'left'; return a <= 20 ? 'Straight ahead' : a <= 65 ? 'Ahead, to your '+side : a <= 120 ? 'To your '+side : a <= 160 ? 'Behind you, to your '+side : 'Behind you'; }
+function mNear(a, b){ return Math.max(12, Math.min(35, ((a.a || 10)+(b.a || 10))/2)); }
+const M8 = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+function mAge(s){ return s < 25 ? 'now' : s < 90 ? Math.round(s/10)*10+' seconds ago' : s < 5400 ? Math.round(s/60)+' min ago' : Math.round(s/3600)+' hours ago'; }
+function mLeft(sec){ const m = Math.max(0, Math.round(sec/60)); return m < 60 ? m+' min' : m < 2880 ? Math.floor(m/60)+' h'+(m%60 ? ' '+m%60+' min' : '') : Math.round(m/1440)+' days'; }
+/* Which way the phone points, from north. */
+function mTurn(e){
+  if (e.alpha === null || e.alpha === undefined || isNaN(e.alpha)) return;
+  const cam = cameraHeading(e), raw = cam === null ? -e.alpha : cam;
+  if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0){ // iPhone: the compass is only true while the phone lies fairly flat, so learn the difference then
+    if (M.off === null || Math.abs(e.beta || 0) < 55){ const d = spin(e.webkitCompassHeading+e.alpha); M.off = M.off === null ? d : spin(M.off+0.2*spin(d-M.off)); }
+  } else if (e.type === 'deviceorientationabsolute' || e.absolute === true) M.off = 0;
+  else return; // turns without knowing where north is
+  const h = spin(raw+M.off); M.way = M.way === null ? h : spin(M.way+0.3*spin(h-M.way));
+  if (!M.paint) M.paint = setTimeout(function(){ M.paint = 0; mUpdate(); }, 80);
+}
+function mSense(){
+  if (M.sensing) return; M.sensing = true;
+  const on = function(){ window.addEventListener('deviceorientationabsolute', mTurn); window.addEventListener('deviceorientation', mTurn); };
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission(true).then(function(r){ if (r === 'granted') on(); else { M.sensing = false; M.noway = true; } mUpdate(); }).catch(function(){ M.sensing = false; mUpdate(); });
+  else on();
+}
+function mWatch(){
+  if (M.watch !== null) return;
+  if (!navigator.geolocation){ M.denied = 'This phone can\u2019t tell where it is.'; mUpdate(); return; }
+  M.denied = null;
+  M.watch = navigator.geolocation.watchPosition(function(p){
+    const c = p.coords, was = M.fix; M.denied = null;
+    if (was && Date.now()-was.t < 15000 && c.accuracy > 60 && c.accuracy > was.a*3) return; // a stray, much worse reading
+    M.fix = { y:c.latitude, x:c.longitude, a:Math.round(c.accuracy), t:Date.now() };
+    if (!was) mTick(); mUpdate();
+  }, function(e){
+    if (e.code === 1){ navigator.geolocation.clearWatch(M.watch); M.watch = null; M.denied = 'Location is off for this page. Allow it in the browser\u2019s settings for find-me, then try again.'; }
+    else if (!M.fix) M.denied = 'Your phone can\u2019t find its place yet. Go near a window or outside.';
+    mUpdate();
+  }, { enableHighAccuracy:true, maximumAge:2000, timeout:30000 });
+}
+function mRest(){ // nothing needs the sensors any more
+  if (M.watch !== null){ navigator.geolocation.clearWatch(M.watch); M.watch = null; }
+  window.removeEventListener('deviceorientationabsolute', mTurn); window.removeEventListener('deviceorientation', mTurn); M.sensing = false; M.way = M.off = null; M.fix = null;
+  clearTimeout(M.timer); M.timer = null; clearTimeout(M.bt); M.bt = null; clearInterval(M.ring); M.ring = null; if (M.rec) try{ M.rec.stop(); }catch(e){} if (M.wake){ M.wake.release().catch(function(){}); M.wake = null; }
+}
+function mAwake(){ if (navigator.wakeLock && !M.wake && !document.hidden) navigator.wakeLock.request('screen').then(function(l){ M.wake = l; l.addEventListener('release', function(){ M.wake = null; }); if (!M.s && !(M.view === 'spot' && M.going)) l.release(); }).catch(function(){}); }
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && (M.s || (M.view === 'spot' && M.going))){ mAwake(); if (M.s) mTick(); } });
+
+/* ---------- sound: speech, beeps, a loud chirp, and short voice messages ---------- */
+M.snd = Object.assign({ voice:true, beeps:false }, mGet('sound'));
+function mTalk(t, now){ if (M.snd.voice && !M.rec) say(t, { queue:!now, always:true }); }
+const mListen = function(t){ return raw(listenBtnHTML(t)); };
+function mAudio(){ // phones only allow sound after a touch, so this runs on every tap until it works
+  if (!M.ac){ const C = window.AudioContext || window.webkitAudioContext; if (C) M.ac = new C(); }
+  if (M.ac && M.ac.state !== 'running') M.ac.resume().catch(function(){});
+  if (!M.au){ M.au = new Audio(); M.au.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; const q = M.au.play(); if (q) q.catch(function(){}); }
+}
+function mTone(hz, at, len, loud, side){
+  const c = M.ac; if (!c || c.state !== 'running') return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime+at; let end = g; o.type = loud > 0.5 ? 'square' : 'sine'; o.frequency.value = hz;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud, t+0.012); g.gain.setValueAtTime(loud, t+len-0.03); g.gain.linearRampToValueAtTime(0, t+len);
+  if (c.createStereoPanner){ end = c.createStereoPanner(); end.pan.value = side || 0; g.connect(end); } o.connect(g); end.connect(c.destination); o.start(t); o.stop(t+len+0.02);
+}
+/* Beeps: faster when closer, higher when facing the right way, and from the side they are on. */
+function mBeep(){
+  clearTimeout(M.bt); M.bt = null; if (!M.snd.beeps || !(M.s || (M.view === 'spot' && M.going))) return;
+  const t = mTarget(), f = M.fix; let wait = 1500;
+  if (t && f && !document.hidden && !M.rec && !M.playing && !M.ring && !(CAN_SPEAK && window.speechSynthesis.speaking)){
+    const m = mFar(f, t), way = M.way === null ? null : spin(mBear(f, t)-M.way), ahead = way !== null && Math.abs(way) <= 20;
+    wait = m <= mNear(f, t) ? 220 : Math.min(1700, 300+m*7); mTone(ahead ? 1040 : 600, 0, 0.09, 0.3, way === null ? 0 : Math.sin(way*Math.PI/180)); M.beeps = (M.beeps || 0)+1;
+  }
+  M.bt = setTimeout(mBeep, wait);
+}
+/* A bird-like chirp that is easy to hear and to walk towards. */
+function mChirp(sec){
+  mAudio(); clearInterval(M.ring); const end = Date.now()+sec*1000, one = function(){ if (Date.now() > end || !M.ring) return mHushChirp(); [1800, 2400, 3000].forEach(function(h, i){ mTone(h, i*0.11, 0.1, 0.8); }); if (navigator.vibrate) navigator.vibrate([120, 60, 120]); };
+  M.ring = setInterval(one, 700); one(); mUpdate();
+}
+function mHushChirp(){ clearInterval(M.ring); M.ring = null; mUpdate(); }
+async function mRecord(){
+  mAudio(); if (M.rec) return M.rec.stop();
+  if (!(window.MediaRecorder && navigator.mediaDevices)) return showToast('This phone can\u2019t record here');
+  let st; try{ st = await navigator.mediaDevices.getUserMedia({ audio:true }); }catch(e){ return showToast('Allow the microphone to send your voice'); }
+  hush(); const s = M.s, type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/ogg;codecs=opus'].find(function(t){ return MediaRecorder.isTypeSupported(t); }), o = { audioBitsPerSecond:32000 }, parts = [], t0 = Date.now(); if (type) o.mimeType = type;
+  if (!s){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
+  const r = M.rec = new MediaRecorder(st, o), left = setInterval(function(){ const n = Math.max(0, 10-Math.floor((Date.now()-t0)/1000)), e = document.getElementById('mt-talk'); if (e) e.querySelector('b').textContent = 'Listening\u2026 '+n+'. Tap to send'; if (n <= 0 && r.state === 'recording') r.stop(); }, 200);
+  r.ondataavailable = function(e){ if (e.data.size) parts.push(e.data); };
+  r.onstop = async function(){
+    clearInterval(left); st.getTracks().forEach(function(t){ t.stop(); }); M.rec = null; mTalkBtn();
+    const b = new Blob(parts, { type:r.mimeType || type || 'audio/mp4' }); if (Date.now()-t0 < 700 || !b.size) return showToast('Too short. Tap, talk, tap again.');
+    try{ await mApi('PUT', '/'+s.id+'/me/voice', { voice:await mHide(s.k, { m:b.type.split(';')[0], b:m64(await b.arrayBuffer()) }) }, s.p); showToast('Your voice was sent'); }catch(e){ showToast(e.message); }
+  };
+  r.start(); mTalkBtn();
+}
+function mTalkBtn(){ const e = document.getElementById('mt-talk'); if (!e) return; e.classList.toggle('rec', !!M.rec); e.querySelector('b').textContent = M.rec ? 'Listening\u2026 10. Tap to send' : 'Send your voice'; }
+async function mPlay(p, asked){
+  const s = M.s; if (!s) return;
+  try{
+    const d = await mApi('GET', '/'+s.id+'/people/'+p.no+'/voice', null, s.p), o = await mShow(s.k, d.voice); if (!o || !/^audio\/(mp4|webm|ogg|aac|mpeg)$/.test(o.m)) throw new Error('That message can\u2019t be played.');
+    mAudio(); hush(); if (M.au.dataset.url) URL.revokeObjectURL(M.au.dataset.url); const u = URL.createObjectURL(new Blob([mBytes(o.b)], { type:o.m }));
+    M.au.dataset.url = u; M.au.src = u; M.playing = true; M.au.onended = M.au.onpause = function(){ M.playing = false; }; await M.au.play(); M.played = (M.played || 0)+1;
+  }catch(e){ M.playing = false; if (asked) showToast(e.status || !e.name || e.name === 'Error' ? e.message : 'This phone can\u2019t play that message'); }
+}
+
+/* ---------- my own code, or one I joined ---------- */
+function mShares(){ return !!(M.s && M.s.on); }
+function mSave(){ mSet('live', M.s && !(M.s.kind === 'spot' && M.s.no === 1) ? { id:M.s.id, k:M.s.k, p:M.s.p, kind:M.s.kind, no:M.s.no, n:M.s.n, on:M.s.on, until:M.s.until, d0:M.s.d0, h:M.s.kind === 'spot' ? M.head : undefined } : null); }
+async function mTick(){
+  const s = M.s; if (!s || M.busy) { if (s) M.again = true; return; }
+  M.busy = true; clearTimeout(M.timer);
+  const f = M.fix, on = s.on && f && s.state === 'in', o = { n:s.n }, goal = s.no !== 1 && s.kind !== 'group' && f && mTarget(); if (goal && !s.d0){ s.d0 = Math.round(mFar(f, goal)); mSave(); }
+  if (on){ o.y = +f.y.toFixed(6); o.x = +f.x.toFixed(6); o.a = f.a; }
+  if (s.word){ o.s = s.word; o.q = s.wordNo; }
+  if (M.flash) o.f = 1; if (s.bell) o.r = s.bell; if (s.askSee) o.w = s.askSee; if (on && s.d0) o.d = s.d0;
+  const old = M.sent, moved = !old || old.on !== !!on || old.w !== s.wordNo || old.f !== !!M.flash || old.r !== (s.bell || [])[1] || old.k !== (s.askSee || [])[1] || (on && (mFar(old, f) > 3 || Date.now()-old.t > 12000 || f.a < old.a*0.7));
+  try{
+    let d;
+    if (moved && (on || old || s.word || M.flash || s.bell || s.askSee || s.no !== 1)){
+      const now = { y:on ? f.y : 0, x:on ? f.x : 0, a:on ? f.a : 9999, on:!!on, w:s.wordNo, f:!!M.flash, r:(s.bell || [])[1], k:(s.askSee || [])[1], t:Date.now() };
+      d = await mApi('PUT', '/'+s.id+'/me', { blob:await mHide(s.k, o), showing:!!on }, s.p); M.sent = now;
+    } else d = await mApi('GET', '/'+s.id, null, s.p);
+    if (M.s === s) await mTake(s, d); M.lost = 0;
+  }catch(e){
+    if (M.s === s){
+      if (e.status === 404){ mOver('This code has ended', 'Nobody can see where you are any more.'); }
+      else if (e.status === 403) mOver('You are no longer on this code', 'Nobody on it can see where you are.');
+      else { M.lost++; if (M.lost === 2) mTalk('No connection. It carries on by itself.'); mUpdate(); }
+    }
+  }
+  M.busy = false;
+  if (M.s){ clearTimeout(M.timer); M.timer = setTimeout(mTick, M.again ? 200 : M.lost ? 6000 : 4000); } M.again = false;
+}
+async function mTake(s, d){
+  const first = s.state !== d.state, had = M.people.length;
+  s.state = d.state; s.approve = d.approve; s.until = Date.now()+d.left*1000; s.count = d.count;
+  if (d.state === 'out'){ mOver('You were taken off this code', 'You can no longer see it, and nobody on it can see you.'); return; }
+  if (!M.head) M.head = await mShow(s.k, d.head) || {};
+  M.people = (await Promise.all(d.people.map(async function(p){
+    const o = p.blob ? await mShow(s.k, p.blob) || {} : {}, ok = p.showing && isFinite(o.y) && isFinite(o.x) && Math.abs(o.y) <= 90 && Math.abs(o.x) <= 180;
+    return { no:p.no, state:p.state, n:String(o.n || (p.no === 1 && M.head.n) || '').slice(0, 60), y:ok ? +o.y : null, x:ok ? +o.x : null, a:ok ? Math.max(1, +o.a || 20) : null, on:ok, say:typeof o.s === 'string' ? o.s.slice(0, 80) : '', q:+o.q || 0, f:!!o.f, d:+o.d > 0 && isFinite(o.d) ? +o.d : 0, w:Array.isArray(o.w) && o.w[0] === s.no ? +o.w[1] || 0 : 0, r:Array.isArray(o.r) && o.r[0] === s.no ? +o.r[1] || 0 : 0, v:p.voice || 0, age:p.age, seen:p.seen, at:Date.now() };
+  })));
+  if (M.s !== s) return;
+  if (s.no === 1) M.people.forEach(mFollow);
+  M.people.forEach(function(p){ // a new person, or a new word, is said aloud
+    const was = M.heard[p.no]; M.heard[p.no] = { q:p.q, st:p.state, f:p.f, v:p.v, r:p.r, w:p.w }; if (M.quiet) return;
+    if (!was && s.no === 1){ const w = p.state === 'waiting' ? mName(p)+' is asking to be let in' : s.kind === 'ask' ? mName(p)+' scanned your code' : mName(p)+(s.kind === 'group' ? ' joined' : ' has your code and is looking for you'); showToast(w); mTalk(w+'.'); if (navigator.vibrate) navigator.vibrate([60, 60, 60]); }
+    if (p.say && (!was || was.q !== p.q)){ showToast(mName(p)+': '+p.say); mTalk(mName(p)+' says: '+p.say+'.'); if (navigator.vibrate) navigator.vibrate(80); }
+    if (p.v && p.v !== (was ? was.v : 0)){ showToast(mName(p)+' sent a voice message'); if (navigator.vibrate) navigator.vibrate(80); mPlay(p); }
+    if (p.r && p.r !== (was ? was.r : 0) && Date.now()-(M.rung || 0) > 9000){ M.rung = Date.now(); showToast(mName(p)+' is ringing you'); mChirp(6); }
+    if (p.w && p.w !== (was ? was.w : 0) && !s.on){ M.asked = true; showToast(mName(p)+' asks to see you coming'); mTalk(mName(p)+' asks to see you coming. Say yes only if you want to.'); }
+    if (p.f && !(was && was.f)) mTalk(mName(p)+' is holding up a '+mColour(s.id).join(' screen, number ')+'.');
+  });
+  M.quiet = false; mSave();
+  if (first && d.state === 'in' && M.waited) mTalk('You are let in.'); M.waited = d.state === 'waiting';
+  if (first || (M.tab === 'code' && had !== M.people.length)) mDraw(); else mUpdate();
+}
+/* The maker's side: how far each person has come, how fast, and whether they have arrived. */
+M.trip = {};
+function mHere(){ return M.head && M.head.y !== undefined && M.s && M.s.kind === 'spot' ? { y:+M.head.y, x:+M.head.x, a:+M.head.a || 10 } : M.fix; }
+function mFollow(p){
+  const me = mHere(); if (!p.on || !me || p.state !== 'in') return;
+  const m = mFar(me, p), t = M.trip[p.no] = M.trip[p.no] || { d0:0, log:[], said:{} }, at = Date.now()-p.age*1000; t.d0 = Math.max(t.d0, p.d || 0, m);
+  if (!t.log.length || at-t.log[t.log.length-1].t > 2500) t.log.push({ t:at, m:m, y:p.y, x:p.x }); while (t.log.length > 2 && at-t.log[0].t > 75000) t.log.shift();
+  const a = t.log[0], b = t.log[t.log.length-1], dt = (b.t-a.t)/1000, first = !t.on; t.on = true; t.m = m; t.speed = dt >= 12 ? (a.m-b.m)/dt : null; t.still = dt >= 40 && mFar(a, b) < 12;
+  t.here = m <= Math.max(18, mNear(me, p)) || (t.here && m < 60); t.part = t.here ? 1 : Math.max(0, Math.min(0.97, 1-m/Math.max(t.d0, 1)));
+  const tell = function(k, w){ if (t.said[k]) return; t.said[k] = 1; if (first && k !== 'here') return; showToast(w); mTalk(w+'.'); if (navigator.vibrate) navigator.vibrate(k === 'here' ? [100, 60, 100, 60, 200] : 80); };
+  if (t.here) tell('here', mName(p)+' has arrived'); else { if (t.d0 > 150 && t.part >= 0.5) tell('half', mName(p)+' is halfway, '+mDist(m)+' to go'); if (m < 110 && t.d0 > 180) tell('near', mName(p)+' is about 100 metres away'); }
+}
+function mTripLine(p, quiet){
+  const t = M.trip[p.no]; if (!t) return '';
+  const min = t.speed > 0.25 ? Math.ceil(t.m*1.25/t.speed/60) : 0; // roads are longer than a straight line
+  const say1 = t.here ? 'Arrived' : quiet ? 'Got to '+mDist(t.m)+' from you, '+mAge(p.age+Math.round((Date.now()-p.at)/1000)) : mDist(t.m)+' to go'+(t.still ? ' \u00b7 standing still' : min && min < 180 ? ' \u00b7 about '+min+' min' : t.speed !== null && t.speed < -0.4 ? ' \u00b7 moving away' : '');
+  return H`<div class="mt-trip${t.here ? ' here' : ''}${quiet ? ' old' : ''}"><div role="img" aria-label="${Math.round(t.part*100)} percent of the way"><i style="width:${Math.round(t.part*100)}%"></i></div><span>${say1}</span></div>`;
+}
+function mColour(id){ let h = 7; for (const c of id) h = (h*31+c.charCodeAt(0))>>>0; return [MCOL[h%MCOL.length][0].toLowerCase(), String(10+h%89)]; }
+function mOver(t, sub){ M.s = null; mSave(); mRest(); mCam(false); mFlash(false); M.people = []; M.retry = null; M.over = [t, sub]; M.view = 'over'; mTalk(t+'. '+sub, true); if (state.screen === 'meet') mDraw(); else { showToast(t); mStrip(); } }
+function mStart(s, tab){ M.s = s; M.sent = null; M.people = []; M.heard = {}; M.trip = {}; M.asked = false; M.spoke = {}; M.pick = null; M.tab = tab; M.lost = 0; M.view = 'live'; mSave(); if (s.on) mWatch(); mAwake(); mTick(); mBeep(); }
+async function mLeave(){ const s = M.s; if (!s) return; if (s.kind === 'spot' && s.no === 1){ M.s = null; mSave(); mRest(); mCam(false); mFlash(false); M.people = []; return true; } M.s = null; mSave(); mRest(); mCam(false); mFlash(false); M.people = []; try{ await mApi('DELETE', '/'+s.id+(s.no === 1 ? '' : '/me'), null, s.p); }catch(e){ if (e.status === 0){ mSet('undone', (mGet('undone') || []).concat([{ id:s.id, p:s.p, no:s.no }]).slice(-20)); return false; } } return true; }
+async function mUndone(){ const l = mGet('undone'); if (!l) return; mSet('undone', null); for (const s of l) try{ await mApi('DELETE', '/'+s.id+(s.no === 1 ? '' : '/me'), null, s.p); }catch(e){ if (e.status === 0) mSet('undone', (mGet('undone') || []).concat([s])); } }
+/* Clear All My Data: end everything first, so nothing keeps showing where this phone was. */
+function mForget(){ mLeave(); (mGet('spots') || []).forEach(function(s){ mApi('DELETE', '/'+s.id, null, s.p).catch(function(){}); }); ['spots', 'name', 'live', 'sound'].forEach(function(k){ mSet(k, null); }); }
+
+/* ---------- the built-in scanner: camera, a picture on this phone, or a pasted link ---------- */
+function mScanOff(){ clearInterval(M.scanT); M.scanT = null; if (M.scanS){ M.scanS.getTracks().forEach(function(t){ t.stop(); }); M.scanS = null; } }
+function mScanOn(){
+  const v = document.getElementById('mt-video'), note = function(t){ const e = document.getElementById('mt-seen'); if (e) e.textContent = t; }; if (!v || M.scanS) return;
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return note('No camera here. Choose a picture or paste the link.');
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }, audio:false }).then(function(st){
+    if (M.view !== 'scan' || state.screen !== 'meet' || M.scanS){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
+    M.scanS = st; v.srcObject = st; v.play().catch(function(){}); M.scanLast = null; clearInterval(M.scanT);
+    M.scanT = setInterval(function(){ if (!v.videoWidth) return; const t = mReadQR(v, v.videoWidth, v.videoHeight, 640, 'dontInvert'); if (t && t !== M.scanLast){ M.scanLast = t; mGot(t); } }, 250);
+  }).catch(function(){ note('The camera is off. Choose a picture or paste the link.'); });
+}
+function mReadQR(src, w, h, most, inv, cut){
+  const c = M.scanC || (M.scanC = document.createElement('canvas')), b = cut || [0, 0, w, h], k = Math.min(1, most/Math.max(b[2], b[3])); c.width = Math.max(1, Math.round(b[2]*k)); c.height = Math.max(1, Math.round(b[3]*k));
+  const x = c.getContext('2d', { willReadFrequently:true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, b[0], b[1], b[2], b[3], 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), hit = jsQR(d.data, d.width, d.height, { inversionAttempts:inv }); return hit && hit.data || '';
+}
+async function mPictureCode(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const im = new Image(); await new Promise(function(ok, no){ im.onload = ok; im.onerror = no; im.src = url; }); const w = im.naturalWidth, h = im.naturalHeight;
+    if (window.BarcodeDetector) try{ const hit = await new BarcodeDetector({ formats:['qr_code'] }).detect(im); if (hit.length) return hit[0].rawValue; }catch(e){}
+    for (const most of [1000, 600, 1600, 350]){ const t = mReadQR(im, w, h, most, 'attemptBoth'); if (t) return t; await wait(0); }
+    for (const y of [0, 0.25, 0.5]) for (const x of [0, 0.25, 0.5]){ const t = mReadQR(im, w, h, 900, 'attemptBoth', [w*x, h*y, w/2, h/2]); if (t) return t; await wait(0); } // a small code in a big photo
+    return '';
+  } finally { URL.revokeObjectURL(url); }
+}
+/* What a code, a picture or a pasted link says. find-me codes open at once. Everything else is
+   explained first, and opens only when the person taps: a QR code hides where it leads. */
+function mGot(text){
+  text = String(text || '').trim(); if (!text) return false;
+  let u = null; try{ u = new URL(text); }catch(e){ if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(text)) try{ u = new URL('https://'+text); }catch(x){} } const ours = u && u.origin === new URL(APP_URL_BASE).origin;
+  if (navigator.vibrate) navigator.vibrate(60);
+  if (ours && u.searchParams.get('me')){ mScanOff(); mOpen(u.searchParams.get('me'), u.hash.slice(1)); return true; }
+  if (ours && u.searchParams.get('facility')){ mScanOff(); stopCamera(); openLinkParams(u.searchParams); return true; }
+  stopCamera(); M.got = mMeans(text, u); M.got.raw = text; M.view = 'got'; if (state.screen !== 'meet') switchScreen('meet'); mDraw(); mTalk(M.got.say || M.got.t+'. '+(M.got.big || '')); return true;
+}
+const MSHORT = /^(www\.)?(bit\.ly|t\.co|tinyurl\.com|goo\.gl|ow\.ly|is\.gd|cutt\.ly|rb\.gy|t\.ly|shorturl\.at|rebrand\.ly|qrco\.de|qr\.link|me-qr\.com|lnkd\.in|s\.id)$/i;
+function mWifi(t){ const o = {}; t.replace(/^WIFI:/i, '').replace(/([A-Z]+):((?:\\.|[^;\\])*);/gi, function(m, k, v){ o[k.toUpperCase()] = v.replace(/\\(.)/g, '$1').replace(/^"(.*)"$/, '$1'); return ''; }); return o; }
+function mCardOf(t){ // a contact: vCard or MECARD
+  const g = function(k){ const m = new RegExp('(?:^|\\n|;|:)'+k+'(?:;[^:\\n]*)?:([^\\n;]*(?:;[^\\n]*)?)', 'i').exec(t); return m ? m[1].trim() : ''; }, me = /^MECARD:/i.test(t), pick = function(k){ const m = new RegExp(k+':((?:\\\\.|[^;])*)', 'i').exec(t); return m ? m[1] : ''; };
+  return me ? { n:pick('N').split(',').reverse().join(' ').trim(), tel:pick('TEL'), mail:pick('EMAIL') } : { n:g('FN') || g('N').split(';').slice(0, 2).reverse().join(' ').trim(), tel:g('TEL').replace(/^tel:/i, ''), mail:g('EMAIL'), org:g('ORG').replace(/;+$/, '') };
+}
+function mMeans(t, u){
+  const copy = ['Copy', 'copy'], web = u && /^https?:$/.test(u.protocol), low = t.toLowerCase(), num = function(x){ return x.replace(/[^\d+*#]/g, ''); };
+  const signin = { t:'This signs in to an account', big:'Only that app\u2019s own scanner can use it', sub:'Codes like this link a computer to your account in WhatsApp, Telegram, Signal or Discord. Use the scanner inside that app, on the phone that is already signed in.', warn:['If somebody sent you this code, don\u2019t use it. Whoever made it could read your messages.'], acts:[] };
+  if (/^\d@[\w+/=,-]{40,}/.test(t) || /^tg:\/\/login/i.test(t) || /^sgnl:\/\/linkdevice/i.test(t) || (web && /(^|\.)discord(app)?\.com$/.test(u.hostname) && /^\/ra\//.test(u.pathname)) || (web && /(^|\.)(t\.me|telegram\.me)$/.test(u.hostname) && /^\/login/.test(u.pathname))) return signin;
+  if (web){
+    const h = u.hostname.replace(/^www\./, ''), w = [];
+    if (u.username || u.password) w.push('The address is written to look like another one. It really goes to '+h+'.');
+    if (/(^|\.)xn--/.test(h)) w.push('The name uses unusual letters that can copy a well-known name.');
+    if (/^\d+(\.\d+){3}$/.test(h) || h[0] === '[') w.push('It goes to a bare number, not to a named website.');
+    if (MSHORT.test(u.hostname)) w.push('This is a short link. It hides the place it finally goes to.');
+    if (u.protocol === 'http:') w.push('The connection isn\u2019t protected. Don\u2019t type a password or card number there.');
+    if (/\.(apk|exe|msi|dmg|ipa|bat|scr)$/i.test(u.pathname)) w.push('It downloads a program. Install apps only from your phone\u2019s own app store.');
+    return { t:'This code opens', big:h, sub:u.href, warn:w, acts:[['Open '+h, 'link', u.href], copy], hint:'Is this the name you expect? If the app opens by itself, that is normal.', say:'This code opens '+h.replace(/\./g, ' dot ')+'.'+(w.length ? ' Be careful. '+w[0] : ' Is that the name you expect?') };
+  }
+  if (/^wifi:/i.test(t)){ const w = mWifi(t); return { t:'Wi-Fi', big:w.S || 'No name', sub:w.P ? 'Password: '+w.P : 'No password', acts:w.P ? [['Copy the password', 'copy', w.P]] : [], hint:'Open Wi-Fi in your phone\u2019s settings, choose '+(w.S || 'this network')+', and paste the password.', say:'This is the Wi-Fi called '+(w.S || 'no name')+'. Copy the password, then paste it in your Wi-Fi settings.' }; }
+  if (/^tel:/i.test(t)){ const n = num(t.slice(4)), odd = /[*#]/.test(n); return { t:'A phone number', big:n, warn:odd ? ['This isn\u2019t an ordinary number. Codes with * or # can change settings or move money.'] : [], acts:[odd ? null : ['Call '+n, 'link', 'tel:'+n], ['Copy', 'copy', n]].filter(Boolean) }; }
+  if (/^(sms|smsto):/i.test(t)){ const m = /^smsto?:([^:?]*)(?:[:?](?:body=)?([\s\S]*))?/i.exec(t) || [], n = num(m[1] || ''); let b = m[2] || ''; try{ b = decodeURIComponent(b); }catch(e){} return { t:'A text message to', big:n, sub:b, warn:['Text messages can cost money. Send it only if you know the number.'], acts:[['Write the message', 'link', 'sms:'+n+(b ? '?&body='+encodeURIComponent(b) : '')], copy] }; }
+  if (/^mailto:/i.test(t) || /^MATMSG:/i.test(t)){ const a = /^matmsg/i.test(t) ? (/TO:([^;]*)/i.exec(t) || [])[1] || '' : t.slice(7).split('?')[0]; return { t:'An email to', big:decodeURIComponent(a), acts:[['Write the email', 'link', /^mailto:/i.test(t) ? t : 'mailto:'+encodeURIComponent(a).replace(/%40/g, '@')], ['Copy', 'copy', decodeURIComponent(a)]] }; }
+  if (/^geo:/i.test(t)){ const m = /^geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i.exec(t), q = /[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i.exec(t), a = m && +m[1] === 0 && +m[2] === 0 && q ? q : m; if (a && Math.abs(a[1]) <= 90 && Math.abs(a[2]) <= 180) return { t:'A place on the map', big:(+a[1]).toFixed(5)+', '+(+a[2]).toFixed(5), acts:[['Show me the way', 'geo', a[1]+','+a[2]], copy] }; }
+  if (/^BEGIN:VCARD/i.test(t) || /^MECARD:/i.test(t)){ const c = mCardOf(t); return { t:'A contact', big:c.n || 'No name', sub:[c.org, c.tel, c.mail].filter(Boolean).join('\n'), acts:[c.tel && ['Call', 'link', 'tel:'+num(c.tel)], c.mail && ['Email', 'link', 'mailto:'+c.mail], /^BEGIN/i.test(t) ? ['Save the contact', 'file', 'contact.vcf|text/vcard|'+t] : null, ['Copy', 'copy', [c.n, c.tel, c.mail].filter(Boolean).join('\n')]].filter(Boolean) }; }
+  if (/BEGIN:VEVENT/i.test(t)){ const n = (/SUMMARY:(.*)/i.exec(t) || [])[1] || 'An event'; return { t:'An event', big:n.trim(), sub:((/LOCATION:(.*)/i.exec(t) || [])[1] || '').trim(), acts:[['Add to my calendar', 'file', 'event.ics|text/calendar|'+(/BEGIN:VCALENDAR/i.test(t) ? t : 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:find-me\r\n'+t.trim()+'\r\nEND:VCALENDAR')]] }; }
+  if (/^otpauth(-migration)?:/i.test(t)) return { t:'A key for sign-in codes', big:'Opens your authenticator app', sub:'It adds an account to the app that makes 6-digit codes.', warn:['Keep it private. Anyone who has this code can make your sign-in codes.'], acts:[['Open my authenticator', 'link', t]] };
+  if (/^000201/.test(t)) return { t:'A payment code', big:((/59(\d\d)(.+)/.exec(t) || [])[2] || '').slice(0, +((/59(\d\d)/.exec(t) || [])[1] || 0)) || 'For your money app', sub:'Only your bank or mobile money app can pay it. In that app, choose Scan, then the option to pick a picture, and choose the same screenshot.', warn:['Check the name and the amount before you pay.'], acts:[copy] };
+  const sch = (/^([a-z][a-z0-9+.-]*):/i.exec(t) || [])[1];
+  if (sch && /^(upi|bitcoin|ethereum|litecoin|solana|tron|lightning|bitcoincash|dogecoin)$/i.test(sch)) return { t:'A payment code', big:'Opens your '+sch.toLowerCase()+' app', sub:t.slice(0, 400), warn:['Check who gets the money, and how much. Payments like this usually can\u2019t be taken back.'], acts:[['Open the app', 'link', t], copy] };
+  if (sch && !/^(javascript|data|vbscript|file|blob|about|intent|view-source|content|chrome|filesystem)$/i.test(sch) && !/\s/.test(t) && (/^[a-z][a-z0-9+.-]*:\/\//i.test(t) || /^(whatsapp|tg|viber|skype|zoommtg|spotify|market)$/i.test(sch))) return { t:'This code opens an app', big:sch.toLowerCase(), sub:t.slice(0, 400), acts:[['Open the app', 'link', t], copy], hint:'Nothing happens if that app isn\u2019t on this phone.' };
+  return { t:'This code is text', big:'', sub:t.slice(0, 2000), acts:[copy], hint:/^[\w=+/-]{20,}$/.test(t) ? 'It may only make sense to the app that made it. Look for a scanner inside that app.' : '', say:'This code is text. '+t.slice(0, 200) };
+}
+/* A picture that another app shared with find-me (Android, when find-me is on the home screen). */
+async function mShared(){
+  M.view = 'scan'; switchScreen('meet'); mDraw(); history.replaceState(null, '', window.location.pathname);
+  let pic = null, text = ''; try{ const c = await caches.open('find-me-v2'), a = await c.match('/shared-picture'), b = await c.match('/shared-text'); if (a){ pic = await a.blob(); await c.delete('/shared-picture'); } if (b){ text = await b.text(); await c.delete('/shared-text'); } }catch(e){}
+  if (pic && pic.size) return mLookAt(pic); const m = /https?:\/\/\S+/.exec(text); if (m) mGot(m[0]); else if (text) mGot(text); else showToast('Nothing came with it. Choose the picture here.');
+}
+async function mLookAt(f){ showToast('Reading the picture\u2026'); let t = ''; try{ t = await mPictureCode(f); }catch(x){} if (t) mGot(t); else { showToast('No code found. Try a clearer picture.'); mTalk('No code found in that picture. Try a clearer one.'); } }
+document.addEventListener('change', async function(e){
+  const i = e.target; if (!i.matches || !i.matches('[data-mtfile]') || !i.files[0]) return; const f = i.files[0]; i.value = '';
+  mLookAt(f);
+});
+/* The code as a picture, to send in any chat. */
+async function mPicture(){
+  const s = M.view === 'spot' ? M.card : M.s, h = M.view === 'spot' ? M.card.head : M.head, c = document.createElement('canvas'), x = c.getContext('2d'), im = new Image(), font = getComputedStyle(document.body).getPropertyValue('--font-display') || 'sans-serif'; c.width = 900; c.height = 1180;
+  await new Promise(function(ok, no){ im.onload = ok; im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(renderRealQR(mLink(s)).replace('<svg ', '<svg width="780" height="780" ')); });
+  const line = function(t, y, size, weight, col){ x.font = weight+' '+size+'px '+font; while (size > 26 && x.measureText(t).width > 800){ size -= 2; x.font = weight+' '+size+'px '+font; } while (x.measureText(t).width > 800) t = t.slice(0, -2)+'\u2026'; x.fillStyle = col; x.textAlign = 'center'; x.fillText(t, 450, y); };
+  x.fillStyle = '#F6F1E8'; x.fillRect(0, 0, 900, 1180); x.fillStyle = '#fff'; x.fillRect(50, 190, 800, 800); x.drawImage(im, 60, 200, 780, 780);
+  line({ me:h.n+' is here', group:h.t || 'Find each other', ask:h.n+' asks where you are', spot:mTitle(h) }[s.kind], 105, 60, 800, '#2B2925'); if (h.t && s.kind !== 'group') line(h.t, 158, 32, 500, '#4B473F');
+  line('Scan it with a phone camera', 1055, 38, 700, '#2B2925'); line('On this phone? Open find-me and tap Scan a code', 1108, 29, 500, '#726B5E');
+  const b = await new Promise(function(ok){ c.toBlob(ok, 'image/png'); }), f = new File([b], 'find-me-code.png', { type:'image/png' });
+  if (navigator.canShare && navigator.canShare({ files:[f] })){ try{ await navigator.share({ files:[f], text:mLink(s) }); return; }catch(e){ if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000); showToast('The picture is saved on your phone');
+}
+
+/* ---------- opening a scanned code ---------- */
+async function mOpen(id, k){
+  stopCamera(); if (state.screen !== 'meet') switchScreen('meet');
+  if (M.s && M.s.id === id){ M.view = 'live'; mDraw(); return; }
+  const mine = (mGet('spots') || []).find(function(s){ return s.id === id; });
+  M.view = 'load'; mDraw();
+  if (!/^[\w-]{10,40}$/.test(id || '') || !/^[\w-]{20,30}$/.test(k || '')){ M.retry = null; M.over = ['This link isn\u2019t complete', 'Scan the code again, or ask for the whole link.']; M.view = 'over'; mDraw(); return; }
+  try{
+    const d = await withLoadingScreen(mApi('GET', '/'+id+'/card')), head = await mShow(k, d.head);
+    if (!head) throw Object.assign(new Error('Scan the code again, or ask for the whole link.'), { status:400 });
+    M.card = { id:id, k:k, kind:d.kind, approve:d.approve, head:head, left:d.left, mine:!!mine };
+    if (d.kind === 'spot'){ if (!isFinite(head.y) || !isFinite(head.x)) throw new Error('This place can\u2019t be read.'); M.view = 'spot'; M.going = false; M.spoke = {}; } else M.view = 'card';
+  }catch(e){ M.over = e.status === 404 ? ['This code has ended', 'Ask for a new one.'] : e.status === 400 ? ['This link isn\u2019t complete', e.message] : ['It couldn\u2019t be opened', e.message]; M.retry = e.status === 0 ? [id, k] : null; M.view = 'over'; }
+  mDraw();
+}
+async function mJoin(share){
+  const c = M.card, n = (document.getElementById('mt-name') || {}).value; if (n !== undefined) mSet('name', n.trim().slice(0, 40) || null);
+  const name = (n || mGet('name') || '').trim().slice(0, 40); mSense();
+  if (M.s) await mLeave();
+  const d = await mApi('POST', '/'+c.id+'/join', { blob:await mHide(c.k, { n:name }), showing:false });
+  M.head = c.head; M.quiet = true; const spot = c.kind === 'spot';
+  const s = { id:c.id, k:c.k, p:d.key, kind:c.kind, no:d.no, n:name, on:share, state:d.state, approve:d.approve, until:Date.now()+d.left*1000 };
+  mStart(s, 'find'); mWatch(); mDraw(); if (s.state === 'waiting'){ M.waited = true; mTalk((c.head.n || 'They')+' is being asked. Wait a moment.'); }
+}
+
+/* ---------- screens ---------- */
+const MV = {
+  home:function(){
+    const spots = (mGet('spots') || []).filter(function(s){ return s.until > Date.now(); }), k = M.kind === 'now' ? 'now' : 'me'; M.kind = k; if (!mTimes(k).some(function(t){ return t[0] === M.mins; })) M.mins = k === 'now' ? 1440 : 60;
+    return ['Share my location', 'By QR code', H`<div class="mt-two" role="radiogroup" aria-label="Which location">${['me', 'now'].map(function(x){ const v = MKIND[x]; return H`<button class="mt-kind g-${v.col}${x === k ? ' on' : ''}" role="radio" aria-checked="${x === k ? 'true' : 'false'}" data-mt="kind" data-x="${x}"><span class="gc">${gi(v.ic)}</span><b>${v.t}</b><small>${v.s}</small></button>`; })}</div>
+    ${mForm(k)}${mListen('Share my location. Choose live location, and they see you as you move. Or choose current location, for just this spot. Write your name, choose how long, and tap Make my Q R code. Whoever scans it is guided to you, with no app and no account. You can stop at any moment.')}
+    <button class="gsign g-ink" data-mt="scan" style="margin-top:20px"><span class="gc">${gi('scan')}</span><span class="gt">Scan a code<small>From any app: camera, screenshot or link</small></span>${gi('arrow')}</button>
+    ${spots.length ? H`${gHead('Places I shared')}${spots.map(function(s){ return H`<button class="grow g-ink" data-mt="spot" data-x="${s.id}"><span class="gm"><b>${s.n}</b><span>${mLeft((s.until-Date.now())/1000)} left</span></span>${gi('chevron')}</button>`; })}` : ''}
+    ${gHead('More ways')}${['group', 'ask', 'spot'].map(function(x){ const v = MKIND[x]; return H`<button class="gsign g-${v.col}" data-mt="new" data-x="${x}"><span class="gc">${gi(v.ic)}</span><span class="gt">${v.t}<small>${v.s}</small></span>${gi('arrow')}</button>`; })}
+    <div class="gcard mt-safe"><h3>You are in charge</h3><p>Only people with the code can see the place. It ends by itself, and you can stop it at any moment. Your name and place are scrambled on your phone, so find-me can\u2019t read them, and no trail of where you walked is kept.</p></div>`];
+  },
+  make:function(){ const k = M.kind, spot = k === 'spot'; return [MKIND[k].t, spot ? 'Stand right at the place' : '', H`${mListen(spot ? 'Stand right at the place. Write its name, and how people will know it. You can add a picture. Then tap Make the code.' : 'Write your name. If you like, add a few words that help. Choose when it ends. Then tap Make the code, and say yes when your phone asks to use your location.')}${mForm(k)}`]; },
+  scan:function(){ return ['Scan a code', 'From any app', H`<div class="mt-cam"><video id="mt-video" autoplay playsinline muted></video><i></i></div><p class="mt-small" id="mt-seen" style="text-align:center" role="status">Point the camera at the code</p>
+    ${gHead('Is the code on this phone?')}<ol class="mt-steps"><li>In the other app, take a screenshot of the code.</li><li>Come back here and choose it. The picture stays on your phone.</li></ol><label class="gsign g-blue" style="cursor:pointer"><span class="gc">${gi('image')}</span><span class="gt">Choose the picture<small>A screenshot, or a picture you were sent</small></span>${gi('arrow')}<input type="file" accept="image/*" data-mtfile hidden></label>
+    ${navigator.clipboard && navigator.clipboard.read ? mBtn('Paste a copied picture or link', 'pasteit', '', 'wide line g-ink') : ''}
+    <form id="mt-paste"><label class="glab" for="mt-url">Or type or paste the link</label><div style="display:flex;gap:7px"><input class="gin" id="mt-url" inputmode="url" autocomplete="off" placeholder="https://\u2026" style="flex:1;min-width:0"><button class="gb g-ink" style="flex:0 0 auto">Open</button></div></form>
+    ${mListen('Point the camera at the code. If the code is in another app on this phone, take a screenshot of it, come back here, and tap Choose the picture. I tell you where the code leads before anything opens.')}`]; },
+  got:function(){ const g = M.got; return ['Scan a code', 'What this code does', H`<div class="gcard mt-got"><p>${g.t}</p>${g.big ? H`<h3>${g.big}</h3>` : ''}${g.sub ? H`<div class="mt-addr">${g.sub}</div>` : ''}</div>
+    ${(g.warn || []).map(function(w){ return H`<div class="gcard g-red mt-warn"><b>Be careful.</b> ${w}</div>`; })}${g.hint ? H`<p class="mt-small">${g.hint}</p>` : ''}
+    ${g.acts.map(function(a, i){ const c = 'gb wide '+(i ? 'line g-ink' : g.warn && g.warn.length ? 'g-ink' : 'g-olive'); return a[1] === 'link' ? H`<a class="${c}" style="text-decoration:none;min-height:56px" href="${a[2]}"${raw(/^https?:/i.test(a[2]) ? ' target="_blank"' : '')} rel="noopener noreferrer">${a[0]}</a>` : mBtn(a[0], 'got'+a[1], i, c); })}
+    ${mBtn('Scan another', 'scan', '', 'wide line g-ink', 'scan')}`]; },
+  load:function(){ return ['Share my location', '', '']; },
+  over:function(){ return ['Share my location', '', H`<div class="gcard" style="margin-top:26px"><h3>${M.over[0]}</h3><p>${M.over[1]}</p></div>${M.retry ? mBtn(M.over[0] === 'You have left' ? 'Open it again' : 'Try again', 'retry', '', 'wide g-blue') : ''}${mBtn('Make a code of my own', 'home', '', 'wide line g-ink')}`]; },
+  card:function(){ // what a scan shows first; nothing is shared yet
+    const c = M.card, n = c.head.n || 'Someone', name = H`<label class="glab" for="mt-name">Your name <small>So ${n} knows who it is</small></label><input class="gin" id="mt-name" maxlength="40" autocomplete="given-name" value="${mGet('name') || ''}">`, note = c.head.t ? H`<p class="mt-note">\u201c${c.head.t}\u201d</p>` : '', end = H`<p class="mt-small">This code ends in ${mLeft(c.left)}.${M.s ? ' Opening it ends the one you have on now.' : ''}</p><div class="gerr" id="mt-err" role="alert" hidden></div>`;
+    if (c.kind === 'me') return [n, 'is showing you where they are', H`<div class="gcard"><h3>Let\u2019s find ${n}</h3>${note}<p>Your phone will point the way. It needs your location for that. ${n} doesn\u2019t see where you are unless you choose it.</p>${mListen(n+' is showing you where they are.'+(c.head.t ? ' '+c.head.t+'.' : '')+' Write your name. '+(c.approve ? 'Then tap Ask to be let in.' : 'Tap the orange button if they may see you coming, or the white one if not.')+' Your phone will point the way, and tell you as you get closer.')}</div>${name}${c.approve ? '' : mBtn('Show me the way, and let '+n+' see me coming', 'joinon', '', 'wide g-orange', 'arrow')}${mBtn(c.approve ? 'Ask to be let in' : 'Only show me the way', 'join', '', c.approve ? 'wide g-orange' : 'wide line g-ink')}${end}`];
+    if (c.kind === 'group') return [c.head.t || 'Find each other', 'Made by '+n, H`<div class="gcard"><h3>Join ${n}\u2019s group</h3><p>Everyone in the group who shares sees everyone else who shares. You can stop at any moment.</p>${mListen('Join '+n+'\u2019s group'+(c.head.t ? ', '+c.head.t : '')+'. Everyone in it who shares sees everyone else who shares. Write your name and tap the blue button. You can stop at any moment.')}</div>${name}${mBtn(c.approve ? 'Ask to join' : 'Share and join', 'joinon', '', 'wide g-blue', 'people')}${end}`];
+    return ['A question for you', 'From '+n, H`<div class="gcard"><h3>${n} asks where you are</h3>${note}<p>If you say yes, only ${n} sees it, until you stop, close this page, or the time is up.</p><p><b>Say yes only if you know who is asking.</b></p>${mListen(n+' asks where you are.'+(c.head.t ? ' '+c.head.t+'.' : '')+' If you say yes, only they see it, until you stop. Say yes only if you know who is asking.')}</div>${name}${mBtn('Yes, show '+n+' where I am', 'joinon', '', 'wide g-olive', 'pin')}${mBtn('No, thank you', 'no', '', 'wide line g-ink')}${end}`];
+  },
+  spot:function(){
+    const c = M.card, h = c.head;
+    return [mTitle(h), h.c && isFinite(h.c) ? 'Shared '+mClock(+h.c) : 'Marked with find-me', H`${mListen(mTitle(h)+'.'+(h.t ? ' '+h.t+'.' : '')+' Tap Show me the way. Your phone will point there, and tell you as you get closer.')}${h.t ? H`<p class="mt-note">${h.t}</p>` : ''}${mPic(h.p)}${M.going ? H`<div id="mt-radar"></div>${mTools(true)}` : c.mine ? H`${mBtn('See who is coming', 'watchspot', '', 'wide g-orange', 'people')}${mBtn('Show me the way there', 'go', '', 'wide line g-ink', 'arrow')}` : H`<label class="glab" for="mt-name">Your name <small>If they may see you coming</small></label><input class="gin" id="mt-name" maxlength="40" autocomplete="given-name" value="${mGet('name') || ''}">${mBtn('Show me the way, and let '+(h.c ? h.n : 'them')+' see me coming', 'joinon', '', 'wide g-orange', 'arrow')}${mBtn('Only show me the way', 'go', '', 'wide line g-ink')}<div class="gerr" id="mt-err" role="alert" hidden></div>`}
+      ${c.mine ? H`${mCodeBox(c)}${mBtn('Remove this place', 'spotend', '', 'wide line g-red')}` : ''}<p class="mt-small">Your phone uses your location to point the way. ${c.mine ? '' : 'Nobody sees you unless you choose the orange button.'}</p>`];
+  },
+  live:function(){
+    const s = M.s, v = MKIND[s.kind], maker = s.no === 1, spot = s.kind === 'spot', host = M.head && M.head.n || 'The person who made it';
+    if (s.state === 'waiting') return [host, 'Waiting', H`<div class="gcard"><h3>${host} is being asked</h3><p>This page opens by itself when you are let in. Your place isn\u2019t shown to anyone.</p></div>${mBtn('Don\u2019t wait', 'stop', '', 'wide line g-red')}`];
+    const code = maker || s.kind === 'group', tabs = code ? H`<div class="gchips g-${v.col} mt-tabs"><button class="gchip${M.tab === 'code' ? ' on' : ''}" data-mt="tab" data-x="code">The code</button><button class="gchip${M.tab === 'find' ? ' on' : ''}" data-mt="tab" data-x="find">${s.kind === 'me' || spot ? 'Who is coming' : s.kind === 'ask' ? 'Where they are' : 'Radar'}</button></div>` : '';
+    const stop = H`<div id="mt-me"></div>${maker && spot ? mBtn('Remove this place', 'spotend', '', 'wide line g-red') : ''}${maker && spot ? mBtn('Close', 'spotclose', '', 'wide g-ink') : mBtn(maker ? 'End it for everyone' : s.on ? 'Stop and leave' : 'Leave', 'stop', '', 'wide g-red', 'x')}`;
+    const title = spot ? mTitle(M.head || {}) : maker ? v.t : s.kind === 'me' ? host : s.kind === 'ask' ? host+' sees you' : M.head && M.head.t || 'Find each other';
+    if (M.tab === 'code' && code) return [title, '', H`${tabs}${mCodeBox(s)}<div id="mt-people"></div>${stop}`];
+    if (s.kind === 'ask' && !maker) return [title, '', H`<div class="gbig g-olive"><span class="hd">${host} can see where you are</span><ul><li>Only ${host}. It ends when you stop, or when the time is up.</li></ul></div><div id="mt-people"></div>${mWords(false)}${mFlashBtn()}${stop}`];
+    return [title, '', H`${tabs}<div id="mt-ask"></div>${M.head && M.head.t && !maker ? H`<p class="mt-note">${M.head.t}</p>` : ''}${spot && !maker ? mPic(M.head.p) : ''}<div id="mt-people"></div><div id="mt-radar"></div>${mTools()}${mWords(maker)}${stop}`];
+  }
+};
+const mPlace = function(k){ return k === 'spot' || k === 'now'; };
+const mTitle = function(h){ return h.c ? h.n+'\u2019s location' : h.n || 'A place'; };
+function mTimes(k){ return k === 'spot' ? [[1440, '1 day'], [10080, '1 week'], [43200, '1 month'], [525600, '1 year']] : k === 'now' ? [[60, '1 hour'], [480, '8 hours'], [1440, '1 day'], [10080, '1 week']] : [[15, '15 min'], [60, '1 hour'], [240, '4 hours'], [480, '8 hours']]; }
+function mForm(k){
+  const v = MKIND[k], spot = k === 'spot', place = mPlace(k), easy = k === 'me' || k === 'now', go = easy ? 'Make my QR code' : 'Make the code';
+  const note = H`<label class="glab" for="mt-note">${k === 'ask' ? 'Why do you ask?' : k === 'group' ? 'What is the group?' : 'How will they know '+(spot ? 'it' : 'you')+'?'} <small>If you like</small></label><input class="gin" id="mt-note" maxlength="140" autocomplete="off" placeholder="${{ me:'Level 2, by the lift. Yellow bag', now:'Level 2, by the lift. Yellow bag', group:'City tour, red flag', ask:'I\u2019m your driver', spot:'Blue gate beside the pharmacy' }[k]}">`;
+  const pic = place ? H`<label class="glab">A picture <small>If you like. Everyone with the code can see it</small></label><label class="gb line wide" style="margin-top:0">${gi('cam')}<span id="mt-plabel">Add a picture</span><input type="file" id="mt-photo" accept="image/*" hidden></label><img id="mt-pview" class="gpic" alt="Your picture" hidden>` : '';
+  const ask = place ? '' : H`<label class="mt-check"><input type="checkbox" id="mt-approve"><span>Ask me before each person gets in<small>Good when the code may be passed on</small></span></label>`;
+  return H`<p class="mt-lead">${v.d}</p><form id="mt-form">
+    <label class="glab" for="mt-name">${spot ? 'What is this place?' : 'Your name'}</label><input class="gin" id="mt-name" maxlength="40" autocomplete="${spot ? 'off' : 'given-name'}" value="${spot ? '' : M.typed || mGet('name') || ''}" placeholder="${spot ? 'For example: my gate' : ''}">
+    ${easy ? '' : H`${note}${pic}`}
+    <div class="glab">${place ? 'Keep it for' : 'End it after'}</div><div class="gchips wrap g-${v.col}" role="radiogroup">${mTimes(k).map(function(x){ return H`<button type="button" role="radio" aria-checked="${x[0] === M.mins ? 'true' : 'false'}" class="gchip${x[0] === M.mins ? ' on' : ''}" data-mt="mins" data-x="${x[0]}">${x[1]}</button>`; })}</div>
+    ${easy ? H`<details class="mt-more"><summary>${place ? 'Add a note or a picture' : 'Add a note, or let people in one by one'}</summary>${note}${pic}${ask}</details>` : ask}
+    ${place ? H`<div class="mt-fix" id="mt-fix"></div>` : ''}
+    <div class="gerr" id="mt-err" role="alert" hidden></div>
+    <button class="gb wide g-${v.col}" id="mt-go" data-label="${go}" style="min-height:60px;margin-top:16px;font-size:17px">${go}</button></form>
+    ${place ? '' : H`<p class="mt-small">Your phone will ask to use your location. ${k === 'ask' ? 'It is only used to show how far away they are.' : 'Keep find-me open on the screen: phones stop sending a page\u2019s place when it is closed or the screen is off.'}</p>`}`;
+}
+const mPic = function(p){ return typeof p === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p) ? H`<img class="gpic" src="${p}" alt="The place">` : ''; };
+const mCodeBox = function(s){ return H`<div class="mt-qr"><div class="mt-qrbox" role="img" aria-label="QR code">${raw(renderRealQR(mLink(s)))}</div><b>Scan me with a phone camera</b><span id="mt-left"></span></div><div class="gact">${mBtn('Send the link', 'send', '', 'g-ink', 'send')}${mBtn('Send as a picture', 'picture', '', 'line g-ink', 'image')}${mBtn('Print it', 'print', '', 'line g-ink')}${s.kind !== 'spot' && s.no === 1 ? mBtn('1 more hour', 'more', '', 'line g-ink') : ''}</div>`; };
+const mFlashBtn = function(){ return H`<div class="gact">${mBtn('Light up my screen', 'flash', '', 'line g-ink', 'bulb')}<button class="gb line g-ink" id="mt-chirp" data-mt="chirp">${gi('bell')}<b>Make a sound</b></button></div>`; };
+const MROAD = [['walk', 'Walk', 'Footpaths, shortest way'], ['drive', 'Drive', 'Traffic, fastest way'], ['moto', 'Motorbike', 'Where Google has it'], ['bus', 'Bus or train', 'Times and stops'], ['street', 'Street View', 'See the street first'], ['traffic', 'Traffic now', 'Slow and busy roads'], ['waze', 'Waze', 'Shortcuts round jams'], ['map', 'On the map', 'The exact spot, streets around it']];
+const mSvg = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'; };
+const MROADI = { walk:mSvg('<circle cx="13" cy="4" r="1.800"/><path d="M9 21l2.500-6-2-3 1-5 3.500 1 1.500 3 3 1M11.500 15l3 2 1 4M10.500 7L7 9.500V13"/>'), drive:mSvg('<path d="M5 16V12l2-5.500h10L19 12v4zM5 12h14M7 16v2.500M17 16v2.500M8 14h.01M16 14h.01"/>'), moto:mSvg('<circle cx="5.500" cy="16.500" r="3"/><circle cx="18.500" cy="16.500" r="3"/><path d="M8.500 16.500h4l3-6H8M15.500 10.500L14 6h-2.500M18.500 13.500l-3-3"/>'), bus:mSvg('<rect x="5" y="4" width="14" height="14" rx="2"/><path d="M5 12h14M8 21v-3M16 21v-3M8.500 15h.01M15.500 15h.01"/>'), street:mSvg('<circle cx="12" cy="5" r="2.200"/><path d="M9 10h6l-1 6h-4zM6 19.500c2 2 10 2 12 0"/>'), traffic:mSvg('<rect x="8" y="3" width="8" height="18" rx="3"/><path d="M12 7.500h.01M12 12h.01M12 16.500h.01"/>'), map:mSvg('<path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2-6-2zM9 4v14M15 6v14"/>'), waze:mSvg('<path d="M4 19c4 0 3-7 7-7s3-7 9-7M16 2.500L20 5l-2.500 4"/>') };
+function mRoads(t){
+  const at = t.y.toFixed(6)+','+t.x.toFixed(6), g = 'https://www.google.com/maps/', dir = function(m){ return g+'dir/?api=1&destination='+encodeURIComponent(at)+'&travelmode='+m; };
+  return { walk:dir('walking'), drive:dir('driving'), moto:dir('two-wheeler'), bus:dir('transit'), street:g+'@?api=1&map_action=pano&viewpoint='+encodeURIComponent(at), traffic:g+'@?api=1&map_action=map&center='+encodeURIComponent(at)+'&zoom=15&layer=traffic', map:g+'search/?api=1&query='+encodeURIComponent(at), waze:'https://waze.com/ul?ll='+encodeURIComponent(at)+'&navigate=yes' };
+}
+const mSound = function(live){ return H`<div class="gh"><span>Sound</span></div><div class="gchips wrap g-olive"><button class="gchip${M.snd.voice ? ' on' : ''}" data-mt="snd" data-x="voice" aria-pressed="${M.snd.voice ? 'true' : 'false'}">Tell me the way</button><button class="gchip${M.snd.beeps ? ' on' : ''}" data-mt="snd" data-x="beeps" aria-pressed="${M.snd.beeps ? 'true' : 'false'}">Beep faster as I get closer</button>${live ? H`<button class="gchip" data-mt="ringthem">Ring their phone</button>` : ''}</div>`; };
+const mTools = function(spot){ return H`<div class="gact" id="mt-tools">${mBtn('Camera', 'cam', '', 'g-ink', 'cam')}</div>${spot ? '' : mFlashBtn()}<div id="mt-roads"><div class="gh"><span>Get there</span></div><div class="mt-roads">${MROAD.map(function(x){ return H`<a data-road="${x[0]}" target="_blank" rel="noopener noreferrer">${raw(MROADI[x[0]])}<b>${x[1]}</b><small>${x[2]}</small></a>`; })}</div><p class="mt-small">Opens Google Maps or Waze.${spot ? '' : ' It goes to where they are at that moment, and doesn\u2019t follow them. Come back here for the last stretch.'}</p></div>${mSound(!spot)}`; };
+const mWords = function(maker){ return H`<div class="gh"><span>Say it quickly</span></div>${window.MediaRecorder ? H`<button class="gsign g-blue" id="mt-talk" data-mt="talk" style="margin:0 0 9px"><span class="gc">${gi('mic')}</span><span class="gt"><b>Send your voice</b><small>Up to 10 seconds. It plays on their phone</small></span></button>` : ''}<div class="gchips wrap">${(maker ? MSAY.me : MSAY.to).map(function(w){ return H`<button class="gchip" data-mt="say" data-x="${w}">${w}</button>`; })}</div>`; };
+function mDraw(){
+  const v = MV[M.view](), el = document.getElementById('meet-body'); M.gen++;
+  document.getElementById('meet-title').textContent = v[0]; document.getElementById('meet-sub').textContent = v[1];
+  el.innerHTML = gEsc(v[2]); const pg = M.view+(M.view === 'live' ? M.tab+(M.s && M.s.state) : ''); if (M.page !== pg && state.screen === 'meet') window.scrollTo(0, 0); M.page = pg; const r = document.getElementById('mt-radar'); if (r) r.innerHTML = mRadar();
+  const f = document.getElementById('mt-form'); if (f) f.onsubmit = mMake;
+  if (M.view === 'scan') mScanOn(); else mScanOff(); const g = document.getElementById('mt-paste'); if (g) g.onsubmit = function(e){ e.preventDefault(); const t = document.getElementById('mt-url').value; if (t.trim()) mGot(t); };
+  const p = document.getElementById('mt-photo'); if (p) p.onchange = function(){ mPhoto(p.files[0]); };
+  mUpdate(); mStrip();
+}
+function mRadar(){ return '<div class="mt-radar"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="r" cx="150" cy="150" r="138"/><circle class="r" cx="150" cy="150" r="92"/><circle class="r" cx="150" cy="150" r="46"/><path class="v" d="M150 150L108 18A138 138 0 0 1 192 18Z"/><g id="mt-n"><text x="150" y="26">N</text></g><g id="mt-dots"></g><path class="i" d="M150 136l11 26-11-6-11 6z"/></svg></div><div class="mt-far" id="mt-far" aria-live="off"></div><button class="mt-dir" id="mt-dir" data-mt="sense"></button>'; }
+const mSpot = function(){ return M.view === 'spot' ? M.card.head : M.head || {}; };
+/* Who the arrow points to, and everyone else on the radar. */
+function mAll(){ return M.view === 'spot' || (M.view === 'live' && M.s && M.s.kind === 'spot' && M.s.no !== 1) ? [{ no:0, n:mSpot().c ? mTitle(mSpot()) : mSpot().n || 'The place', y:+mSpot().y, x:+mSpot().x, a:+mSpot().a || 10, on:true, age:0, seen:0, fixed:true, at:Date.now() }] : M.view === 'live' ? M.people.filter(function(p){ return p.state === 'in'; }) : []; }
+function mTarget(){ const on = mAll().filter(function(p){ return p.on; }); return on.find(function(p){ return p.no === M.pick; }) || (M.fix ? on.slice().sort(function(a, b){ return mFar(M.fix, a)-mFar(M.fix, b); })[0] : on[0]) || null; }
+function mUpdate(){ // only the moving parts, so nothing jumps under a finger
+  mStrip(); if (state.screen !== 'meet') return;
+  const q = function(id){ return document.getElementById(id); }, s = M.s, f = M.fix, all = mAll(), t = mTarget();
+  const sec = function(p){ return p.age+Math.round((Date.now()-p.at)/1000); };
+  if (q('mt-left')){ const until = M.view === 'spot' ? Date.now()+M.card.left*1000 : s.until; q('mt-left').textContent = 'Ends in '+mLeft((until-Date.now())/1000)+(s && s.no === 1 ? ' \u00b7 '+(s.count > 1 ? plural(s.count-1, 'person', 'people')+' on it' : 'nobody yet') : ''); }
+  if (q('mt-fix')) q('mt-fix').innerHTML = gEsc(M.denied ? H`<b>${M.denied}</b>${mBtn('Try again', 'allow', '', 'line g-ink')}` : !f ? H`<b>Finding this place\u2026</b><span>Stand still for a moment, in the open if you can.</span>` : H`<b>Exact to about ${f.a} m</b><span>${f.a <= 12 ? 'Good. Make the code now.' : f.a <= 30 ? 'Wait a little and it often gets better.' : 'Not very exact yet. Wait a little, or step into the open.'}</span>`);
+  if (q('mt-me')){
+    const need = s.on, h = M.denied && (need || s.no !== 1 || s.kind === 'ask') ? H`<div class="gcard g-red mt-warn"><b>${M.denied}</b>${mBtn('Try again', 'allow', '', 'line g-red')}</div>` : M.lost > 1 ? H`<div class="gcard g-red mt-warn"><b>No connection</b> This is the last thing we knew. It carries on by itself.</div>` : need ? H`<div class="mt-on"><i></i><span>${f ? H`<b>You are showing where you are</b> Exact to about ${f.a} m. Keep this page open.` : H`<b>Finding you\u2026</b> Go near a window or outside if it takes long.`}</span></div>` : '';
+    const hn = M.head && M.head.n || 'them', please = M.asked && !s.on && s.no !== 1 ? H`<div class="gcard mt-please"><h3>${hn} asks to see you coming</h3><p>Only they see it, and you can stop at any moment.</p><div class="gact">${mBtn('Yes', 'seeyes', '', 'g-olive')}${mBtn('Not now', 'seeno', '', 'line g-ink')}</div></div>` : '';
+    const sw = s.no !== 1 && (s.kind === 'me' || s.kind === 'spot') ? H`<label class="mt-check"><input type="checkbox" data-mt="mine"${raw(s.on ? ' checked' : '')}><span>Let ${M.head && M.head.n || 'them'} see me coming<small>Only they see it</small></span></label>` : '';
+    const out = gEsc(H`${sw}${h}`), pl = gEsc(please), ak = q('mt-ask'); if (ak && ak.dataset.now !== pl){ ak.dataset.now = pl; ak.innerHTML = pl; if (pl) window.scrollTo(0, 0); } if (q('mt-me').dataset.now !== out){ q('mt-me').dataset.now = out; q('mt-me').innerHTML = out; }
+  }
+  if (q('mt-chirp')) q('mt-chirp').querySelector('b').textContent = M.ring ? 'Stop the sound' : 'Make a sound';
+  if (q('mt-people')){
+    const maker = s.no === 1, list = M.people.filter(function(p){ return maker || p.no === 1 || s.kind === 'group'; }), many = M.tab === 'code' || maker || list.length > 1 || list.some(function(p){ return p.v; });
+    const out = gEsc(!many ? '' : list.length ? H`${list.map(function(p){
+      const far = p.on && f ? mDist(mFar(f, p)) : '', quiet = sec(p) > 45;
+const trip = maker && p.on ? mTripLine(p, quiet) : '';
+      const sub = p.state === 'waiting' ? 'Asks to be let in' : [p.say && '\u201c'+p.say+'\u201d', p.on ? (trip ? '' : quiet ? 'last seen '+mAge(sec(p)) : 'showing now') : p.seen > 60 ? 'has closed the page' : s.kind === 'ask' ? 'hasn\u2019t shared yet' : 'looking for you, place not shown'].filter(Boolean).join(' \u00b7 ');
+      return H`<div class="grow g-${p.state === 'waiting' ? 'orange' : p.on ? quiet ? 'red' : 'olive' : 'ink'}${t && t.no === p.no && M.tab === 'find' ? ' mt-pick' : ''}">${far && !trip ? H`<span class="gn">${far}</span>` : ''}${p.v ? H`<button class="mt-play" data-mt="play" data-x="${p.no}" aria-label="Play the voice message from ${mName(p)}">${gi('play')}</button>` : ''}<button class="gm" data-mt="pick" data-x="${p.no}"><b>${mName(p)}</b>${sub ? H`<span>${sub}</span>` : ''}${trip}</button>${p.state === 'waiting' ? mBtn('Let in', 'letin', p.no, 'g-olive mt-s') : ''}${maker && p.state === 'in' && !p.on && p.seen < 60 && s.kind !== 'ask' && s.kind !== 'group' ? mBtn('Ask to see', 'asksee', p.no, 'g-blue mt-s') : ''}${maker ? mBtn(p.state === 'waiting' ? 'No' : '\u2715', 'out', p.no, 'line g-ink mt-s') : ''}</div>`;
+    })}` : H`<div class="gempty">${s.kind === 'group' && !maker && !s.on ? 'Share where you are to see the others.' : 'Nobody has scanned it yet.'}</div>`);
+    if (q('mt-people').dataset.now !== out){ q('mt-people').dataset.now = out; q('mt-people').innerHTML = out; }
+  }
+  if (q('mt-far')){
+    const show = !!t; q('mt-radar').style.display = q('mt-tools').style.display = show || M.view === 'spot' || !s || s.no !== 1 ? '' : 'none';
+    const up = M.way === null ? 0 : M.way, most = Math.max.apply(null, [30].concat(f ? all.filter(function(p){ return p.on; }).map(function(p){ return mFar(f, p); }) : []));
+    q('mt-n').style.transform = 'rotate('+(-up)+'deg)';
+    q('mt-dots').innerHTML = !f ? '' : all.filter(function(p){ return p.on; }).map(function(p){ const a = (mBear(f, p)-up)*Math.PI/180, r = 26+104*Math.sqrt(Math.min(1, mFar(f, p)/most)), x = 150+Math.sin(a)*r, y = 150-Math.cos(a)*r, me = t && p.no === t.no; return '<g class="d'+(me ? ' on' : '')+(sec(p) > 45 && !p.fixed ? ' old' : '')+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="'+(me ? 13 : 9)+'"/><text y="'+(y < 60 ? 28 : -18)+'">'+gEsc(mName(p).slice(0, 14))+'</text></g>'; }).join('');
+    let far = '', dir = '';
+    if (!t) dir = s && s.kind === 'me' && s.no !== 1 ? mName({ no:1, n:M.head && M.head.n })+' isn\u2019t showing a place right now' : s && s.no !== 1 && !s.on ? 'Share where you are to see the others' : 'Waiting for the others';
+    else if (!f) dir = M.denied || 'Finding where you are\u2026';
+    else {
+      const m = mFar(f, t), near = m <= mNear(f, t), b = mBear(f, t), way = M.way === null ? null : spin(b-M.way);
+      far = near ? 'Very close' : mDist(m); dir = near ? (t.fixed ? 'Look around you' : 'Look around, or light up your screen') : way === null ? 'To the '+M8[Math.round(b/45)%8]+'. '+(M.noway ? 'Your phone isn\u2019t sharing its compass' : M.sensing ? 'Hold your phone up and turn slowly' : 'Tap here to turn on the arrow') : mWay(way);
+      if (!t.fixed && sec(t) > 45) dir += ' \u00b7 last seen '+mAge(sec(t));
+      mSpeak(t, m, near, way); 
+      mCamDraw(t, m, near, way);
+    }
+    q('mt-roads').style.display = t ? '' : 'none'; if (t){ const u = mRoads(t); document.querySelectorAll('#mt-roads a').forEach(function(a){ if (a.getAttribute('href') !== u[a.dataset.road]) a.href = u[a.dataset.road]; }); }
+    if (q('mt-far').textContent !== far) q('mt-far').textContent = far; if (q('mt-dir').textContent !== dir) q('mt-dir').textContent = dir;
+  }
+}
+/* Said aloud at the start, and as they get closer. */
+function mSpeak(t, m, near, way){
+  const was = M.spoke[t.no] || { b:1e9, t:0 }, b = near ? 0 : [25, 50, 100, 200, 500, 1000, 1e8].find(function(x){ return m <= x; });
+  if (b >= was.b || (!near && Date.now()-was.t < 7000) || document.hidden || (way === null && !near && Date.now()-(M.t0 = M.t0 || Date.now()) < 3000)) return;
+  M.spoke[t.no] = { b:b, t:Date.now() }; if (near && navigator.vibrate) navigator.vibrate([80, 60, 80]);
+  mTalk(near ? mName(t)+' is very close. Look around you.' : mName(t)+' is about '+mDist(m).replace(' km', ' kilometres').replace(/ m$/, ' metres')+' away'+(way === null ? '.' : ', '+mWay(way).toLowerCase()+'.'));
+}
+function mStrip(){ if (M.scanS && state.screen !== 'meet') mScanOff(); const el = document.getElementById('meet-strip'), on = !!M.s && M.s.on && state.screen !== 'meet'; el.classList.toggle('show', on); if (on) el.innerHTML = '<i></i><span>'+(M.fix ? 'You are showing where you are' : 'Your code is on')+'</span><b>Open</b>'; }
+
+/* ---------- camera and coloured screen ---------- */
+function mCam(on){
+  const el = document.getElementById('meet-cam'), v = el.querySelector('video'); M.cam = on; el.classList.toggle('show', on);
+  if (!on){ if (M.stream){ M.stream.getTracks().forEach(function(t){ t.stop(); }); M.stream = null; } v.srcObject = null; return; }
+  mSense(); el.querySelector('.mc-t').textContent = 'Hold your phone up and turn slowly'; mUpdate();
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }, audio:false }).then(function(s){ if (!M.cam){ s.getTracks().forEach(function(t){ t.stop(); }); return; } M.stream = s; v.srcObject = s; v.play().catch(function(){}); }).catch(function(){ showToast('Allow the camera to see the way through it'); });
+}
+function mCamDraw(t, m, near, way){
+  if (!M.cam) return;
+  const el = document.getElementById('meet-cam'), tag = el.querySelector('.mc-tag'), ar = el.querySelector('.mc-arrow'), inside = way !== null && Math.abs(way) <= 28;
+  tag.style.display = inside ? '' : 'none'; if (inside) tag.style.left = (50+way/28*42)+'%';
+  tag.querySelector('b').textContent = mName(t); tag.querySelector('span').textContent = near ? 'very close' : mDist(m);
+  ar.style.display = way !== null && !inside ? '' : 'none'; if (way !== null) ar.style.transform = 'rotate('+way+'deg)';
+  el.querySelector('.mc-t').textContent = way === null ? 'This phone can\u2019t sense direction. Go back and use the radar.' : (near ? 'Very close. Look around' : mWay(way)+' \u00b7 '+mDist(m));
+}
+function mFlash(on){
+  const el = document.getElementById('meet-flash'), was = !!M.flash; M.flash = on; el.classList.toggle('show', on);
+  if (on){ const c = mColour(M.s.id), v = MCOL.find(function(x){ return x[0].toLowerCase() === c[0]; }); el.style.background = v[1]; el.innerHTML = '<b>'+c[1]+'</b><span>Hold it up high. The others see the same colour and number.</span><em>Tap to close</em>'; }
+  if (was !== on && M.s) mTick();
+}
+
+/* ---------- making one ---------- */
+const mClock = function(t){ return new Intl.DateTimeFormat(undefined, { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' }).format(new Date(t)); };
+async function mPhoto(file){
+  if (!file) return;
+  try{
+    const url = URL.createObjectURL(file), im = new Image(); await new Promise(function(ok, no){ im.onload = ok; im.onerror = no; im.src = url; });
+    let side = 720, q = 0.62, out;
+    do { const k = Math.min(1, side/Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*k); c.height = Math.round(im.naturalHeight*k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q); side *= 0.82; q -= 0.04; } while (out.length > 64000 && side > 200);
+    URL.revokeObjectURL(url); M.photo = out; const v = document.getElementById('mt-pview'); if (v){ v.src = out; v.hidden = false; document.getElementById('mt-plabel').textContent = 'Change the picture'; }
+  }catch(e){ showToast('That picture couldn\u2019t be used'); }
+}
+function mOwnSpot(c, me){ M.head = c.head; mStart({ id:c.id, k:c.k, p:me.p, kind:'spot', no:1, n:c.head.n, on:false, state:'in', until:Date.now()+c.left*1000, count:1 }, 'code'); mDraw(); }
+async function mMake(e){
+  e.preventDefault();
+  const k = M.kind, val = function(id){ return document.getElementById(id).value.trim(); }, er = document.getElementById('mt-err'), go = document.getElementById('mt-go'), n = val('mt-name'), bad = function(t){ er.textContent = t; er.hidden = false; go.disabled = false; go.textContent = go.dataset.label; };
+  er.hidden = true;
+  if (!n) return bad(k === 'spot' ? 'Give the place a name, so people know they are right.' : 'Write your name, so people know whose code it is.');
+  if (M.s && !mPlace(k)) return gSure('End the one you have on?', 'You can have one live code at a time. Making a new one ends it for everyone on it.', 'End it', async function(){ await mLeave(); setTimeout(function(){ mMake(e); }, 50); });
+  if (mPlace(k)){ // wait for a good reading rather than ask people to try again
+    mSense(); mWatch(); go.disabled = true; go.textContent = 'Finding you\u2026';
+    for (let i = 0; i < 50 && !M.denied && (!M.fix || (M.fix.a > 40 && i < 16)); i++) await wait(500);
+    if (!document.body.contains(go)) return; if (!M.fix) return bad(M.denied || 'Your phone can\u2019t find its place yet. Go near a window or outside, and try again.');
+  }
+  const ap = document.getElementById('mt-approve'), head = { n:n, t:val('mt-note') }, key = m64(crypto.getRandomValues(new Uint8Array(16))), mins = M.mins;
+  if (mPlace(k)) Object.assign(head, k === 'now' ? { c:Date.now() } : {}, { y:+M.fix.y.toFixed(6), x:+M.fix.x.toFixed(6), a:M.fix.a }, M.photo ? { p:M.photo } : {}); else { mSense(); mWatch(); }
+  if (k !== 'spot') mSet('name', n);
+  go.disabled = true; go.textContent = 'Making it\u2026';
+  try{
+    const d = await mApi('POST', '', { kind:mPlace(k) ? 'spot' : k, minutes:mins, approve:!!(ap && ap.checked), head:await mHide(key, head) });
+    if (mPlace(k)){ mSet('spots', [{ id:d.id, k:key, p:d.key, n:mTitle(head)+(head.c ? ' \u00b7 '+mClock(head.c) : ''), until:Date.now()+d.left*1000 }].concat(mGet('spots') || []).slice(0, 50)); M.photo = null; M.card = { id:d.id, k:key, kind:'spot', head:head, left:d.left, mine:true }; M.view = 'spot'; M.going = false; if (M.s) mDraw(); else mOwnSpot(M.card, { p:d.key }); showToast('Your code is ready'); mTalk('Your code is ready. Print it, or send the link.'); return; }
+    if (M.s) await mLeave(); mWatch();
+    M.head = head; mStart({ id:d.id, k:key, p:d.key, kind:k, no:1, n:n, on:k !== 'ask', state:'in', approve:!!(ap && ap.checked), until:Date.now()+d.left*1000, count:1 }, 'code'); mDraw(); mTalk('Your code is ready. Let them scan it with their phone\u2019s camera, or send the link. Keep this page open.');
+  }catch(x){ bad(x.message); }
+}
+
+/* ---------- buttons ---------- */
+const MA = {
+  gotcopy:async function(x){ const t = M.got.acts[+x][2]; try{ await navigator.clipboard.writeText(t === undefined ? M.got.raw : t); showToast('Copied'); }catch(e){ showToast('Hold your finger on the text to copy it'); } },
+  gotfile:function(x){ const p = M.got.acts[+x][2].split('|'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([p.slice(2).join('|')], { type:p[1] })); a.download = p[0]; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000); },
+  gotgeo:function(x){ const p = M.got.acts[+x][2].split(','); M.card = { kind:'spot', head:{ n:'The place', y:+p[0], x:+p[1] }, left:0 }; M.view = 'spot'; M.going = true; M.spoke = {}; mSense(); mWatch(); mAwake(); mDraw(); mBeep(); },
+  pasteit:async function(){ let l; try{ l = await navigator.clipboard.read(); }catch(e){ return showToast('Allow pasting, or choose the picture instead'); } for (const i of l){ const k = i.types.find(function(t){ return /^image\//.test(t); }); if (k) return mLookAt(await i.getType(k)); } for (const i of l) if (i.types.indexOf('text/plain') !== -1){ const t = await (await i.getType('text/plain')).text(); if (t.trim()) return void mGot(t); } showToast('Nothing to paste. Copy the picture or link first.'); },
+  open:function(){ openMeet(); }, scan:function(){ stopCamera(); M.view = 'scan'; mDraw(); window.scrollTo(0, 0); }, picture:function(){ return mPicture(); },
+  sense:function(){ mSense(); }, talk:function(){ return mRecord(); }, chirp:function(){ if (M.ring) mHushChirp(); else mChirp(30); },
+  play:function(x){ return mPlay(M.people.find(function(p){ return p.no === +x; }), true); },
+  snd:function(x, b){ M.snd[x] = !M.snd[x]; mSet('sound', M.snd); b.classList.toggle('on', M.snd[x]); b.setAttribute('aria-pressed', M.snd[x]); if (x === 'voice'){ if (M.snd.voice){ M.spoke = {}; mUpdate(); } else hush(); } else if (M.snd.beeps) mBeep(); },
+  ringthem:function(){ const t = mTarget() || M.people.find(function(p){ return p.state === 'in'; }); if (!t) return showToast('There is nobody to ring yet'); M.s.bell = [t.no, ((M.s.bell || [])[1] || Date.now()%1e6)+1]; showToast('Ringing '+mName(t)+'. It works while their page is open.'); mTick(); },
+  home:function(){ M.view = 'home'; M.kind = 'me'; M.retry = null; M.typed = null; mDraw(); },
+  live:function(){ if (state.screen !== 'meet') switchScreen('meet'); M.view = 'live'; mDraw(); },
+  'new':function(x){ M.kind = x; M.mins = x === 'spot' ? 43200 : 60; M.photo = null; M.view = 'make'; mDraw(); window.scrollTo(0, 0); if (x === 'spot') mWatch(); },
+  kind:function(x){ M.typed = document.getElementById('mt-name').value; M.kind = x; M.mins = x === 'now' ? 1440 : 60; M.photo = null; if (x === 'now') mWatch(); else if (!M.s) mRest(); mDraw(); },
+  mins:function(x, b){ M.mins = +x; b.parentNode.querySelectorAll('.gchip').forEach(function(c){ c.classList.toggle('on', c === b); c.setAttribute('aria-checked', c === b); }); },
+  allow:function(){ M.denied = null; mWatch(); mUpdate(); },
+  retry:function(){ mOpen(M.retry[0], M.retry[1]); },
+  spot:function(x){ const s = (mGet('spots') || []).find(function(i){ return i.id === x; }); return mOpen(s.id, s.k); },
+  watchspot:async function(){ const c = M.card, me = (mGet('spots') || []).find(function(i){ return i.id === c.id; }); if (M.s) await mLeave(); mOwnSpot(c, me); },
+  spotclose:async function(){ await mLeave(); MA.home(); },
+  asksee:function(x){ M.s.askSee = [+x, ((M.s.askSee || [])[1] || Date.now()%1e6)+1]; showToast('Asked. They choose.'); mTick(); },
+  seeyes:function(){ M.asked = false; M.s.on = true; mSave(); mWatch(); showToast('They can see you coming'); mTick(); mUpdate(); }, seeno:function(){ M.asked = false; mUpdate(); },
+  go:function(){ M.going = true; mSense(); mWatch(); mAwake(); mDraw(); mBeep(); },
+  spotend:function(){ const c = M.view === 'live' ? M.s : M.card; gSure('Remove this place?', 'The code stops working for everyone, printed ones too.', 'Remove it', async function(){ const all = mGet('spots') || [], s = all.find(function(i){ return i.id === c.id; }); try{ await mApi('DELETE', '/'+c.id, null, s.p); }catch(e){ if (e.status !== 404) throw e; } mSet('spots', all.filter(function(i){ return i.id !== c.id; })); if (M.s && M.s.id === c.id) await mLeave(); MA.home(); showToast('Removed'); }); },
+  join:function(x, b){ return mJoin(false); }, joinon:function(){ return mJoin(true); },
+  no:function(){ M.retry = null; M.over = ['Nothing was shared', 'You said no. '+(M.card.head.n || 'The person')+' isn\u2019t told that you opened the code.']; M.view = 'over'; mDraw(); },
+  tab:function(x){ M.tab = x; if (x === 'find') mWatch(); mDraw(); },
+  pick:function(x){ M.pick = +x; M.tab = 'find'; mWatch(); mDraw(); },
+  letin:function(x){ return mDecide(x, 'in'); }, out:function(x){ const p = M.people.find(function(i){ return i.no === +x; }); gSure('Take '+mName(p)+' off this code?', 'They see nothing from this moment. Someone who still has the code could scan it again, so end it if you are worried.', 'Take off', function(){ return mDecide(x, 'out'); }); },
+  more:async function(){ const s = M.s, d = await mApi('POST', '/'+s.id+'/more', { minutes:60 }, s.p); const was = s.until; await mTake(s, d); showToast(s.until-was > 60000 ? 'It now ends in '+mLeft(d.left) : 'A code can last one day at most'); },
+  stop:function(){ const s = M.s, maker = s.no === 1; if (!maker || M.people.length === 0) return mStop(); gSure('End it for everyone?', plural(M.people.length, 'person', 'people')+' will no longer see anything.', 'End it', mStop); },
+  say:function(x, b){ const s = M.s; s.word = x; s.wordNo = (s.wordNo || 0)+1; b.classList.add('on', 'g-ink'); setTimeout(function(){ b.classList.remove('on', 'g-ink'); }, 1500); showToast('Sent: '+x); mTick(); },
+  cam:function(){ mCam(true); }, camoff:function(){ mCam(false); }, flash:function(){ mFlash(true); }, flashoff:function(){ mFlash(false); },
+  mine:function(x, b){ M.s.on = b.checked; mSave(); if (b.checked) mWatch(); showToast(b.checked ? 'They can see you coming' : 'They no longer see you'); mTick(); mUpdate(); },
+  send:async function(){ const s = M.view === 'spot' ? M.card : M.s, h = M.view === 'spot' ? M.card.head : M.head, url = mLink(s), text = { me:h.n+' is showing you where they are', group:'Join us and find each other'+(h.t ? ': '+h.t : ''), ask:h.n+' asks where you are', spot:h.c ? h.n+' is here' : 'The way to: '+h.n }[s.kind];
+    if (navigator.share){ try{ await navigator.share({ title:'find-me', text:text, url:url }); }catch(e){} return; } try{ await navigator.clipboard.writeText(text+'\n'+url); showToast('Link copied. Send it only to them.'); }catch(e){ showToast(url); } },
+  print:function(){ const s = M.view === 'spot' ? M.card : M.s, h = M.view === 'spot' ? M.card.head : M.head, p = { qrHTML:renderRealQR(mLink(s)), eyebrow:{ me:'FIND ME', group:'FIND EACH OTHER', ask:'WHERE ARE YOU?', spot:'THE WAY TO' }[s.kind], heading:s.kind === 'ask' ? 'Show '+h.n+' where you are' : s.kind === 'group' && h.t ? h.t : s.kind === 'spot' ? mTitle(h) : h.n, sub:s.kind === 'spot' && h.t ? h.t : 'Scan with your phone\u2019s camera.', urlLabel:APP_URL_DISPLAY };
+    document.getElementById('print-qr-box').innerHTML = p.qrHTML; ['eyebrow', 'heading', 'sub'].forEach(function(k){ document.getElementById('print-qr-'+k).textContent = p[k]; }); document.getElementById('print-qr-url').textContent = p.urlLabel; state.printQRPending = p; switchScreen('print-qr'); }
+};
+async function mStop(){ const maker = M.s.no === 1, was = [M.s.id, M.s.k], done = await mLeave(); M.over = done ? [maker ? 'Your code has ended' : 'You have left', 'Nobody on it can see where you are.'] : ['No connection', 'This phone has stopped sending your place. The code itself is removed as soon as you are online again.']; M.view = 'over'; M.retry = maker ? null : was; mDraw(); mTalk(M.over.join('. '), true); }
+async function mDecide(no, st){ const s = M.s, d = await mApi('PUT', '/'+s.id+'/people/'+no, { state:st }, s.p); if (M.s === s) await mTake(s, d); mDraw(); }
+function mBack(){ if (M.view === 'live' && M.s && M.s.kind === 'spot' && M.s.no === 1){ mLeave(); MA.home(); return; } if (M.view === 'make' || M.view === 'scan' || M.view === 'got' || (M.view === 'spot' && M.card.mine)){ if (M.s && M.view !== 'spot'){ M.view = 'live'; mDraw(); return; } if (!M.s) mRest(); MA.home(); return; } if (!M.s) mRest(); const scan = !state.screenHistory.length || state.screenHistory[state.screenHistory.length-1] === 'scan'; if (scan){ state.screenHistory = []; switchScreen('scan', { isBack:true }); tryCamera(); } else goBack(); M.view = M.s ? 'live' : 'home'; }
+document.addEventListener('click', async function(e){
+  const b = e.target.closest('[data-mt]'); if (!b || (b.type === 'checkbox' && b.dataset.mt !== 'mine')) return;
+  mAudio(); if (M.s && b.dataset.mt !== 'stop' || M.view === 'spot' && M.going) mSense(); // needs a touch, also after the page was closed
+  if (b.dataset.mt === 'back') return mBack(); if (b.disabled) return;
+  const r = MA[b.dataset.mt](b.dataset.x, b); if (!r || !r.then) return;
+  b.disabled = true; const er = document.getElementById('mt-err'); if (er) er.hidden = true;
+  try{ await r; }catch(x){ const now = document.getElementById('mt-err'); if (now){ now.textContent = x.message; now.hidden = false; } else showToast(x.message); } b.disabled = false;
+});
+function openMeet(){ stopCamera(); M.view = M.s ? 'live' : 'home'; switchScreen('meet'); mDraw(); }
+/* On opening the app: a scanned code, the feature's own address, or one still running. */
+function mArrive(){
+  const p = new URLSearchParams(window.location.search), l = mGet('live'); mUndone();
+  if (l && l.until > Date.now()){ M.s = l; if (l.h) M.head = l.h; delete l.h; M.quiet = true; M.tab = l.no === 1 ? 'code' : 'find'; M.view = 'live'; mWatch(); mTick(); } else if (l) mSet('live', null);
+  if (p.has('me')){ const id = p.get('me'); if (M.s && M.s.id === id){ switchScreen('meet'); mDraw(); } else mOpen(id, window.location.hash.slice(1)); return true; }
+  if (p.has('in')){ mShared(); return true; }
+  if (p.has('scan')){ stopCamera(); M.view = 'scan'; switchScreen('meet'); mDraw(); return true; }
+  if (p.has('meet')){ openMeet(); return true; }
+  return false;
+}
+
+/* ============================================================
    FIND AN ITEM (real malls)
    ============================================================ */
 const GOODS_SHOWN = 60;
@@ -12496,7 +13175,7 @@ function confirmClearData(){
   state.dayPlan = [];
   Object.keys(state.favoritesByBuilding).forEach(function(id){ state.favoritesByBuilding[id] = new Set(); });
   state.settings = { accessible:false, voice:true, notifications:true, language:'EN', pace:1 };
-  gStore.clear();
+  gStore.clear(); mForget();
   closeSheet('clear-data');
   renderPrivacyScreen();
   showToast('All your data has been cleared');
@@ -13128,10 +13807,11 @@ async function openLinkParams(params){
 
 function init(){
   renderDemoGrid();
-  tryCamera();
+  if (!/[?&](me|meet|in|scan)(=|&|$)/.test(window.location.search)) tryCamera();
   switchScreen('scan');
   if (openResetLink()) return;
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function(){});
+  if (mArrive()) return;
   const again = gStore.get('last');
   if (!window.location.search && again && window.matchMedia && matchMedia('(display-mode: standalone)').matches) window.location.search = '?facility='+encodeURIComponent(again);
   handleDeepLink().then(function(handled){

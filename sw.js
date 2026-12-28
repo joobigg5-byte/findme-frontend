@@ -8,6 +8,16 @@ self.addEventListener('activate', function(e){
 });
 self.addEventListener('fetch', function(e){
   const r = e.request, u = new URL(r.url);
+  if (r.method === 'POST' && u.origin === self.location.origin && u.pathname === '/share-in'){ // a picture or link another app shared with find-me; it stays on this phone
+    e.respondWith((async function(){
+      try{
+        const f = await r.formData(), pic = f.get('picture'), text = [f.get('url'), f.get('text'), f.get('title')].filter(Boolean).join(' '), c = await caches.open(CACHE);
+        if (pic && pic.size) await c.put('/shared-picture', new Response(pic)); if (text) await c.put('/shared-text', new Response(text));
+      }catch(x){}
+      return Response.redirect('/?in=1', 303);
+    })());
+    return;
+  }
   if (r.method !== 'GET' || u.origin !== self.location.origin || u.pathname.endsWith('/sw.js')) return; // the server's answers are never saved
   const key = r.mode === 'navigate' ? '/' : u.pathname;
   e.respondWith(fetch(r).then(function(res){
