@@ -1056,6 +1056,35 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
 .mt-steps{list-style:decimal;margin:0 0 10px 22px;font-size:15px;line-height:1.6;color:var(--ink-700);}
 .mt-got p:first-child{margin:0;}.mt-got h3{font-size:26px;margin-top:4px;overflow-wrap:anywhere;}.mt-addr{margin-top:12px;padding:11px 12px;border-radius:8px;background:#F1EADC;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;user-select:text;-webkit-user-select:text;}
 #mt-screen b{font-weight:inherit;}#mt-screen .gt small{font-weight:500;}
+/* ---------- phones first: nothing zooms by itself, and every button is easy to hit ---------- */
+/* the Help button always sits above the bottom bar, never on it */
+.fixed-anchor{bottom:0;}.fab{bottom:calc(92px + env(safe-area-inset-bottom));}
+@media (pointer:coarse),(max-width:820px){
+  .nav-item{padding:4px 2px;min-width:54px;min-height:44px;}.nav-item span{font-size:12px;}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px !important;}
+  .search-bar{padding-top:4px;padding-bottom:4px;}.search-bar input{height:44px;}
+  .mic-btn{width:44px;height:44px;}
+  .listen-btn{min-height:44px;padding:0 18px 0 14px;font-size:14.5px;}
+  .gh button{min-width:44px;min-height:44px;padding:8px;margin:-10px -4px -10px 0;}
+  .admin-icon-btn{width:42px;height:42px;}
+  .glink,.help-link,a.support-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+  .gclock .glink{display:flex;}
+  .gmini{gap:10px;margin-top:4px;}.gmini button{min-height:44px;padding:8px 6px 8px 0;}
+  button[data-action=goto-happening]{min-height:44px;padding:8px;margin:-12px -8px -12px 0;font-size:13.5px !important;}
+  button[data-gm=shiftdel],#screen-meet .gb.line{min-width:44px;min-height:44px;}
+  .mt-dir{min-height:44px;}
+  button[data-action=set-admin-tab],button[data-action=set-dir-tab],button[data-action=set-category],button[data-action=set-book-tab],button[data-action=set-admin-item-category],button[data-action=set-admin-item-status]{min-height:44px;min-width:44px;}
+  .switch{position:relative;}.switch::before{content:'';position:absolute;inset:-8px -6px;}
+  #pace-slider{border-top:18px solid transparent;border-bottom:18px solid transparent;height:42px;background-clip:padding-box;}
+  .grow .gm small{font-size:12px;}
+  .stat-label{font-size:12.5px;}
+  #screen-auth-login button,#screen-auth-signup button,#screen-scan a{min-height:44px;}
+  #screen-admin-dashboard .tab-row button{min-width:44px;}#screen-admin-dashboard .tab-row button,#screen-admin-dashboard [id^=admin-tab-btn]{min-height:44px;min-width:44px;}
+}
+/* a little phone */
+@media (max-width:350px){.gdoorhead .hd{font-size:29px;}.gcode{font-size:34px;letter-spacing:.05em;}.gasks{grid-template-columns:1fr;}}
+/* a phone held sideways: the page gets the height, not the bars */
+@media (max-height:430px) and (orientation:landscape){.gstick{bottom:70px;}}
 .wrap-chips{flex-wrap:wrap;overflow:visible;}
 #admin-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
 #admin-tabs::-webkit-scrollbar{display:none;}
@@ -1144,7 +1173,7 @@ body:has(#gm-screen.gtab.show) .app-shell{max-width:none;}
     </div>
     <div class="scan-status" id="scan-status">Point your camera at the entrance QR code</div>
 
-    <div class="mt-door"><button class="gsign g-orange" data-mt="open" style="margin-top:0"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="gt">Share my location<small>Live, or just this spot, by QR code</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button class="gsign g-blue" data-mt="scan"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/></svg></span><span class="gt" id="mt-door">Scan from this phone<small>A code on a web page or in any app</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+    <div class="mt-door"><button class="gsign g-orange" data-mt="open" style="margin-top:0"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="gt">Share my location<small>Live, or just this spot, by QR code</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button class="gsign g-blue" data-mt="scan"><span class="gc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 17.500l5-4.500 3.500 3 3.500-3.500 4.500 4.500"/></svg></span><span class="gt" id="mt-door">Scan a code on my screen<small>On a web page, in a chat or in any app</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
     <div class="demo-section">
       <div class="demo-label">No QR code handy? Try a preview location</div>
       <div id="demo-grid"></div>
@@ -9907,7 +9936,7 @@ function handleARNextStep(){
   nextStep();
 }
 
-const APP_BUILD = '2.4.0';
+const APP_BUILD = '2.4.1';
 /* ============================================================
    MAP: ROUTES
    The owner marks walkways, entrances, lifts and where things are. From
@@ -12653,7 +12682,7 @@ const GA = {
   photo:function(id, e){ const i = document.getElementById(id); i.onchange = function(){ if (i.files[0]){ e.querySelector('span').textContent = 'Photo added. Tap to change'; } }; i.click(); },
   dictate:gDictate,
   // visitors
-  request:gRequest, lost:gLost, idea:gIdea, visit:gVisit, permit:gPermit,
+  request:function(x){ gRequest(typeof x === 'string' ? x : ''); }, lost:gLost, idea:gIdea, visit:gVisit, permit:gPermit,
   team:function(){ if (GM.token) gWork(); else gGo('signin', {}, { root:true }); },
   owner:function(){ const b = BUILDINGS[state.adminBuildingId]; if (!isReal(b)) return; if (GM.slug !== b.id){ GM.guest = null; GM.mark = GM.gmark = null; } GM.slug = b.id; GM.owner = true; GM.me = null; GM.stack = []; GM.view = null; gWork(); },
   forget:function(){ gSure('Forget this list?', 'The building keeps your requests, but this phone can no longer open them.', 'Forget it', async function(){ gStore.set('codes:'+GM.slug, null); }).then(function(){ gGo('mine', {}, { replace:true }); }); },
@@ -13212,7 +13241,7 @@ const MV = {
     return [title, '', H`${tabs}<div id="mt-ask"></div>${M.head && M.head.t && !maker ? H`<p class="mt-note">${M.head.t}</p>` : ''}${spot && !maker ? mPic(M.head.p) : ''}<div id="mt-people"></div><div id="mt-radar"></div>${mTools()}${mWords(maker)}${stop}`];
   }
 };
-const mPC = function(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !/Android|iPhone|iPad/.test(navigator.userAgent)); };
+const mPC = function(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !/Android|iPhone|iPad/.test(navigator.userAgent) && !(navigator.userAgentData && navigator.userAgentData.mobile) && Math.min(screen.width, screen.height) >= 600 && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))); };
 const mPlace = function(k){ return k === 'spot' || k === 'now'; };
 const mTitle = function(h){ return h.c ? h.n+'\u2019s location' : h.n || 'A place'; };
 function mTimes(k){ return k === 'spot' ? [[1440, '1 day'], [10080, '1 week'], [43200, '1 month'], [525600, '1 year']] : k === 'now' ? [[60, '1 hour'], [480, '8 hours'], [1440, '1 day'], [10080, '1 week']] : [[15, '15 min'], [60, '1 hour'], [240, '4 hours'], [480, '8 hours']]; }
@@ -13420,7 +13449,7 @@ document.addEventListener('click', async function(e){
 function openMeet(){ stopCamera(); M.door = false; M.view = M.s ? 'live' : 'home'; switchScreen('meet'); mDraw(); }
 /* On opening the app: a scanned code, the feature's own address, or one still running. */
 function mArrive(){
-  const p = new URLSearchParams(window.location.search), l = mGet('live'), d = document.getElementById('mt-door'); mUndone(); if (d && mPC()) d.firstChild.textContent = 'Scan from this computer';
+  const p = new URLSearchParams(window.location.search), l = mGet('live'), none = mUndone();
   if (l && l.until > Date.now()){ M.s = l; if (l.h) M.head = l.h; delete l.h; M.quiet = true; M.tab = l.no === 1 ? 'code' : 'find'; M.view = 'live'; mWatch(); mTick(); } else if (l) mSet('live', null);
   if (p.has('me')){ const id = p.get('me'); if (M.s && M.s.id === id){ switchScreen('meet'); mDraw(); } else mOpen(id, window.location.hash.slice(1)); return true; }
   if (p.has('in')){ mShared(); return true; }
